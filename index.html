@@ -477,7 +477,7 @@ tailwind.config = {
       </button>
 
       <!-- 1-Page Summary PDF (hidden on mobile, visible on sm+) -->
-      <a href="./docs/resume/Balaji_Palani_Senior_Scrum_Master.pdf" download="Balaji_Palani_Senior_Scrum_Master.pdf" class="hidden md:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md text-xs font-mono font-medium bg-card border border-sand-border text-ink hover:border-[#244B39] hover:text-[#244B39] transition-all shadow-xs shrink-0">
+      <a href="./docs/resume/Balaji_Palani_Senior_Scrum_Master.pdf" download="Balaji_Palani_Senior_Scrum_Master.pdf" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md text-xs font-mono font-medium bg-card border border-sand-border text-ink hover:border-[#244B39] hover:text-[#244B39] transition-all shadow-xs shrink-0">
         <span class="material-symbols-outlined text-[14px] text-[#244B39]">description</span>
         <span>Summary</span>
       </a>
@@ -538,7 +538,7 @@ tailwind.config = {
           Senior Scrum Master &amp; Agile Delivery Architect orchestrating distributed multi-squad transformations across UK BFSI, Global Telecom, and FinTech ecosystems. Former React and AWS cloud engineer bringing technical empathy to eliminate meeting drag, shield developer focus, and guarantee zero-spillover sprint releases.
         </p>
 
-        <div class="flex flex-wrap items-center gap-3 pt-2"><a href="./docs/resume/Balaji_Palani_Executive_Summary_1Page.pdf" download="Balaji_Palani_Executive_Summary_1Page.pdf" class="flex items-center gap-2 px-4 py-2.5 rounded-md text-xs font-mono font-medium bg-card border border-sand-border hover:border-[#244B39] hover:text-[#244B39] text-ink transition-all shadow-xs">
+        <div class="flex flex-wrap items-center gap-3 pt-2"><a href="./docs/resume/Balaji_Palani_Executive_Summary_1Page.pdf" download="Balaji_Palani_Executive_Summary_1Page.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-4 py-2.5 rounded-md text-xs font-mono font-medium bg-card border border-sand-border hover:border-[#244B39] hover:text-[#244B39] text-ink transition-all shadow-xs">
             <span class="material-symbols-outlined text-[16px] text-[#244B39]">download</span>
             <span>Download 1-Page Exec Summary</span>
             <span class="text-[9px] font-mono px-1.5 py-0.2 rounded bg-sage-light border border-sage/20 text-[#244B39] font-bold">PDF</span>
@@ -949,7 +949,7 @@ tailwind.config = {
           <button class="saas-tab px-3 py-1.5 rounded text-xs font-mono font-semibold bg-[#244B39] text-white transition-colors" onclick="filterSaaS('all', this)">All 6 Systems</button>
           <button class="saas-tab px-3 py-1.5 rounded text-xs font-mono font-medium text-ink-muted hover:text-ink transition-colors" onclick="filterSaaS('enterprise', this)">Enterprise SAFe®</button>
           <button class="saas-tab px-3 py-1.5 rounded text-xs font-mono font-medium text-ink-muted hover:text-ink transition-colors" onclick="filterSaaS('estimation', this)">Agile Estimation</button>
-          <button class="saas-tab px-3 py-1.5 rounded text-xs font-mono font-medium text-ink-muted hover:text-ink transition-colors" onclick="filterSaaS('genai', this)">GenAI &amp; Rust</button>
+          <button class="saas-tab px-3 py-1.5 rounded text-xs font-mono font-medium text-ink-muted hover:text-ink transition-colors" onclick="filterSaaS('genai', this)">GenAI &amp; Healthcare SaaS</button>
         </div>
       </div>
 
@@ -1091,26 +1091,29 @@ tailwind.config = {
           </div>
         </div>
 
-        <!-- 6: Dia Studio -->
-        <div class="saas-card cursor-pointer p-5 rounded-lg bg-card border border-sand-border hover:border-terracotta shadow-xs flex flex-col justify-between transition-all group" data-category="genai" onclick="openSaaSModal('dia-studio')">
+        <!-- 6: SlotCraft Health Queue SaaS -->
+        <div class="saas-card cursor-pointer p-5 rounded-lg bg-card border border-sand-border hover:border-terracotta shadow-xs flex flex-col justify-between transition-all group" data-category="genai" onclick="openSaaSModal('slotcraft')">
           <div class="flex flex-col gap-3">
             <div class="flex items-center justify-between">
-              <span class="px-2 py-0.5 rounded-full bg-canvas-warm border border-sand-border font-mono text-[10px] text-ink-muted uppercase">Native Systems</span>
-              <span class="font-mono text-[11px] text-ink-muted">Rust &amp; C FFI</span>
+              <span class="px-2 py-0.5 rounded-full bg-canvas-warm border border-sand-border font-mono text-[10px] text-ink-muted uppercase">Healthcare &amp; Queue SaaS</span>
+              <span class="font-mono text-[11px] text-forest font-semibold">Next.js 16 • SQLite</span>
             </div>
             <div class="h-12 bg-canvas-warm/70 rounded border border-sand-border-subtle p-2 flex items-center justify-between font-mono text-[10px] select-none">
-              <span class="text-ink">cargo run --release</span>
-              <span class="text-sage font-semibold">85MB RSS</span>
+              <div class="flex items-center gap-1.5 text-ink">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>Zero-Wait Token Queue</span>
+              </div>
+              <span class="text-terracotta font-semibold">0ms Local Latency</span>
             </div>
             <div>
-              <h3 class="font-serif text-lg font-medium text-ink group-hover:text-terracotta transition-colors">Dia Studio &amp; BalaStream</h3>
+              <h3 class="font-serif text-lg font-medium text-ink group-hover:text-terracotta transition-colors">SlotCraft Smart Appointment &amp; Queue SaaS</h3>
               <p class="text-xs text-ink-muted leading-relaxed mt-1">
-                Multi-agent orchestration console hosting 43 autonomous subagents, SlideKit dynamic executive carousels, and an ultra-lean 85MB desktop media client.
+                Zero-cloud-fee clinic management suite built for private OPDs. Features real-time self-service token tracking, 80mm POS thermal slips, receptionist caller desk, doctor consult room, and lobby TV display.
               </p>
             </div>
           </div>
           <div class="pt-4 mt-3 flex items-center justify-between border-t border-sand-border text-xs">
-            <span class="flex items-center gap-1.5 font-mono text-sage font-medium text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-sage"></span> 85MB Footprint</span>
+            <span class="flex items-center gap-1.5 font-mono text-sage font-medium text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-sage"></span> Production Suite</span>
             <span class="font-mono text-ink-muted group-hover:text-terracotta flex items-center gap-1 transition-colors">Inspect System →</span>
           </div>
         </div>
@@ -1344,7 +1347,7 @@ tailwind.config = {
               <span class="material-symbols-outlined text-[15px] text-terracotta">content_copy</span>
               <span>Copy +91-7540015522</span>
             </button>
-            <a href="./docs/resume/Balaji_Palani_Executive_Summary_1Page.pdf" download="Balaji_Palani_Executive_Summary_1Page.pdf" class="h-10 px-4 rounded-md bg-[#244B39] hover:bg-[#1B382B] text-white font-mono text-xs font-medium flex items-center gap-2 transition-colors shadow-xs">
+            <a href="./docs/resume/Balaji_Palani_Executive_Summary_1Page.pdf" download="Balaji_Palani_Executive_Summary_1Page.pdf" target="_blank" rel="noopener noreferrer" class="h-10 px-4 rounded-md bg-[#244B39] hover:bg-[#1B382B] text-white font-mono text-xs font-medium flex items-center gap-2 transition-colors shadow-xs">
               <span class="material-symbols-outlined text-[16px]">download</span>
               <span>Download 1-Page Summary (PDF)</span>
             </a>
@@ -1913,7 +1916,7 @@ const saasAppsDatabase = {
       { label: "Sprint Chimes", desc: "Zero-latency Web Audio API chord synthesizers" }
     ],
     launchUrl: "https://layyzee.github.io/scrum-master-career-portal/retro-studio/",
-    sourceUrl: "https://github.com/layyzee/scrum-master-career-portal"
+    sourceUrl: "https://github.com/layyzee/balaboard"
   },
   'specforge': {
     title: "SpecForge AI Requirement Diagnostic Studio",
@@ -1926,7 +1929,7 @@ const saasAppsDatabase = {
       { label: "Test Automation", desc: "Given-When-Then Gherkin scenarios with 1-click export" }
     ],
     launchUrl: "https://layyzee.github.io/scrum-master-career-portal/specforge/",
-    sourceUrl: "https://github.com/layyzee"
+    sourceUrl: "https://github.com/layyzee/scrum-master-career-portal"
   },
   'sprintpoker': {
     title: "SprintPoker Precision Planning",
@@ -1939,7 +1942,7 @@ const saasAppsDatabase = {
       { label: "Synthesizer Chimes", desc: "Web Audio synth chords per round reveal" }
     ],
     launchUrl: "https://layyzee.github.io/scrum-master-career-portal/poker.html",
-    sourceUrl: "https://github.com/layyzee"
+    sourceUrl: "https://github.com/layyzee/SprintPoker"
   },
   'apptracker': {
     title: "AppTracker Pro Enterprise Pipeline CRM",
@@ -1951,7 +1954,7 @@ const saasAppsDatabase = {
       { label: "Pipeline Scale", desc: "77 Real-world verified enterprise applications" },
       { label: "Privacy Protection", desc: "1-Click Client Privacy Shield for live recruiter screen-shares" }
     ],
-    launchUrl: "https://layyzee.github.io/scrum-master-career-portal/tracker-pro/",
+    launchUrl: "https://layyzee.github.io/tracker.html",
     sourceUrl: "https://github.com/layyzee/scrum-master-career-portal"
   },
   'pi-planner': {
@@ -1965,7 +1968,7 @@ const saasAppsDatabase = {
       { label: "Risk Management", desc: "Resolved, Owned, Accepted, Mitigated matrix" }
     ],
     launchUrl: "https://layyzee.github.io/scrum-master-career-portal/pi-planner.html",
-    sourceUrl: "https://github.com/layyzee"
+    sourceUrl: "https://github.com/layyzee/PIPlanner"
   },
   'balagpt': {
     title: "BalaGPT Personal AI SaaS",
@@ -1978,20 +1981,20 @@ const saasAppsDatabase = {
       { label: "Vector Persistence", desc: "Native embedded Node 22 SQLite store" }
     ],
     launchUrl: "https://balagpt.onrender.com",
-    sourceUrl: "https://github.com/layyzee"
+    sourceUrl: "https://github.com/layyzee/chatgpt-web"
   },
-  'dia-studio': {
-    title: "Dia Studio & BalaStream",
-    category: "Native Systems",
-    archBadge: "Rust Wry / libmpv C FFI",
-    innovation: "Dramatically outperforms sluggish 800MB Electron applications by leveraging Rust Wry and native libmpv C FFI bindings. Combines a 43-subagent autonomous orchestration console with dynamic SlideKit carousels.",
-    tags: ["Rust Wry", "libmpv C FFI", "43 Autonomous Subagents", "SlideKit Engine"],
+  'slotcraft': {
+    title: "SlotCraft Smart Appointment & Queue SaaS",
+    category: "Full-Stack Healthcare Queue SaaS",
+    archBadge: "Next.js 16 / React 19 / Embedded SQLite / Web Audio",
+    innovation: "Engineered to eliminate chaotic clinic waiting rooms and expensive $100+/mo cloud EHR software. Runs 100% locally with zero cloud subscription fees, powered by embedded node:sqlite. Features patient self-booking, live delay buffers with WhatsApp tracking, 80mm POS thermal slip printing, multi-doctor room routing, printable Rx letterheads, and a full-screen Waiting Room TV mode with auto-chimes.",
+    tags: ["Next.js App Router", "React 19", "Tailwind CSS", "Embedded node:sqlite", "Web Audio Chimes", "POS Thermal Print", "WhatsApp Telemetry"],
     metrics: [
-      { label: "Memory Footprint", desc: "85MB RAM vs 800MB Electron average" },
-      { label: "Autonomous Fleet", desc: "43 Specialized subagents coordinated" }
+      { label: "Cost Efficiency", desc: "100% Zero Monthly Cloud Fees ($0/mo SQLite local)" },
+      { label: "Patient Flow", desc: "Live self-service token tracking with QR & WhatsApp sync" }
     ],
-    launchUrl: "https://github.com/layyzee",
-    sourceUrl: "https://github.com/layyzee"
+    launchUrl: "https://github.com/layyzee/slotcraft",
+    sourceUrl: "https://github.com/layyzee/slotcraft"
   }
 };
 
@@ -2255,7 +2258,7 @@ document.addEventListener("click", (e) => {
     </nav>
   </div>
   <div class="flex flex-col gap-2 pt-4 border-t border-sand-border">
-    <a href="./docs/resume/Balaji_Palani_Senior_Scrum_Master.pdf" download="Balaji_Palani_Senior_Scrum_Master.pdf" class="w-full h-9 rounded-md bg-card border border-sand-border text-ink font-mono text-xs font-medium flex items-center justify-center gap-2 shadow-xs">
+    <a href="./docs/resume/Balaji_Palani_Senior_Scrum_Master.pdf" download="Balaji_Palani_Senior_Scrum_Master.pdf" target="_blank" rel="noopener noreferrer" class="w-full h-9 rounded-md bg-card border border-sand-border text-ink font-mono text-xs font-medium flex items-center justify-center gap-2 shadow-xs">
       <span class="material-symbols-outlined text-[15px] text-[#244B39]">description</span>
       <span>Download Resume PDF</span>
     </a>
@@ -2317,7 +2320,7 @@ document.addEventListener("click", (e) => {
       <input type="text" id="modal-search" oninput="filterModalCommands(this.value)" placeholder="Type a command or jump to section (e.g. resume, crm, email)..." class="w-full pl-9 pr-4 py-2 rounded-md bg-canvas-warm border border-sand-border text-ink font-mono text-xs focus:outline-none focus:border-[#244B39]">
     </div>
     <div id="modal-actions-list" class="flex flex-col gap-1.5 max-h-72 overflow-y-auto">
-      <a href="./docs/resume/Balaji_Palani_Senior_Scrum_Master.pdf" download="Balaji_Palani_Senior_Scrum_Master.pdf" class="modal-item flex items-center justify-between p-2.5 rounded-md hover:bg-canvas-warm transition-colors border border-transparent hover:border-sand-border">
+      <a href="./docs/resume/Balaji_Palani_Senior_Scrum_Master.pdf" download="Balaji_Palani_Senior_Scrum_Master.pdf" target="_blank" rel="noopener noreferrer" class="modal-item flex items-center justify-between p-2.5 rounded-md hover:bg-canvas-warm transition-colors border border-transparent hover:border-sand-border">
         <div class="flex items-center gap-2.5">
           <span class="material-symbols-outlined text-[#244B39] text-[18px]">description</span>
           <span class="font-mono text-xs text-ink">Download Full Resume (PDF)</span>
