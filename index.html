@@ -56,7 +56,36 @@ html.lenis, html.lenis body {
     font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 }
-::-webkit-scrollbar { display: none; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #FAF8F5; }
+::-webkit-scrollbar-thumb { background: #DCD5CA; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #BEB5A7; }
+
+/* Universal instant pointer-down press feedback */
+a:active, button:active {
+  transform: scale(0.98);
+  transition: transform 100ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 150ms !important;
+    scroll-behavior: auto !important;
+  }
+  .amicro-tilt {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  header, .backdrop-blur-md, .backdrop-blur-sm, .backdrop-blur-xs {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background-color: #FAF8F5 !important;
+  }
+}
 input[type=range].sprint-slider {
   -webkit-appearance: none;
   background: transparent;
@@ -419,7 +448,7 @@ tailwind.config = {
 <svg class="inline-defs-container" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
 
 <!-- Header: Editorial Publication Ribbon -->
-<header class="fixed top-0 left-0 right-0 z-50 bg-canvas/92 backdrop-blur-md border-b border-sand-border/80 transition-all duration-300">
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 bg-canvas/92 backdrop-blur-md border-b border-transparent transition-all duration-300">
   <div class="h-16 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
     <!-- Left: Brand Avatar & Name -->
     <a href="#overview" class="flex items-center gap-2 sm:gap-3 shrink-0 group">
@@ -544,25 +573,13 @@ tailwind.config = {
             <span>Download 1-Page Exec Summary</span>
             <span class="text-[9px] font-mono px-1.5 py-0.2 rounded bg-sage-light border border-sage/20 text-[#244B39] font-bold">PDF</span>
           </a>
-          <a href="#sprint-engine" class="h-10 px-4 rounded-md bg-[#244B39] hover:bg-[#1B382B] text-white font-mono text-xs font-medium flex items-center gap-2 shadow-xs transition-colors">
-            <span class="material-symbols-outlined text-[16px]">schedule</span>
-            <span>10-Day Cadence Engine</span>
+          <a href="#sprint-audit" class="h-10 px-4 rounded-md bg-[#244B39] hover:bg-[#1B382B] text-white font-mono text-xs font-semibold flex items-center gap-2 shadow-xs transition-colors">
+            <span>Startups: Free 5-Day Audit</span>
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
           </a>
           <a href="#saas-stack" class="h-10 px-4 rounded-md bg-card hover:bg-canvas-warm border border-sand-border text-ink font-mono text-xs font-medium flex items-center gap-1.5 transition-colors">
             <span class="material-symbols-outlined text-[16px] text-ink-muted">layers</span>
             <span>Inspect 6 SaaS Apps</span>
-          </a>
-          <a href="https://layyzee.github.io/scrum-master-career-portal/" target="_blank" rel="noopener noreferrer" class="h-10 px-3.5 rounded-md bg-canvas-warm hover:border-sand-border text-ink-muted hover:text-[#244B39] font-mono text-xs font-medium flex items-center gap-1.5 transition-colors border border-transparent">
-            <span>Career CRM</span>
-            <span class="material-symbols-outlined text-[14px]">north_east</span>
-          </a>
-          <a href="https://layyzee.github.io/balaji-agile-playbook/" target="_blank" rel="noopener noreferrer" class="h-10 px-3.5 rounded-md bg-canvas-warm hover:border-sand-border text-ink-muted hover:text-[#244B39] font-mono text-xs font-medium flex items-center gap-1.5 transition-colors border border-transparent">
-            <span>Agile Playbook</span>
-            <span class="material-symbols-outlined text-[14px]">north_east</span>
-          </a>
-          <a href="#sprint-audit" class="h-10 px-4 rounded-md bg-sage-light hover:bg-[#244B39] text-[#244B39] hover:text-white border border-sage/30 font-mono text-xs font-semibold flex items-center gap-1.5 transition-colors">
-            <span>Startups: Free 5-Day Audit</span>
-            <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
           </a></div>
       </div>
 
@@ -2797,13 +2814,30 @@ document.addEventListener("click", (e) => {
       };
     }
 
-    // Smooth anchor navigation with header offset
+    // Header hairline border only when scrolled past top
+    const siteHeader = document.getElementById('site-header');
+    if (siteHeader) {
+      const syncHeaderBorder = () => {
+        if (window.scrollY > 8) {
+          siteHeader.classList.remove('border-transparent');
+          siteHeader.classList.add('border-sand-border/80', 'shadow-xs');
+        } else {
+          siteHeader.classList.add('border-transparent');
+          siteHeader.classList.remove('border-sand-border/80', 'shadow-xs');
+        }
+      };
+      window.addEventListener('scroll', syncHeaderBorder, { passive: true });
+      syncHeaderBorder();
+    }
+
+    // Smooth anchor navigation with header offset (respects reduced motion)
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function(e) {
         const targetId = this.getAttribute('href');
         if (targetId && targetId !== '#' && document.querySelector(targetId)) {
           e.preventDefault();
-          lenisInstance.scrollTo(targetId, { offset: -70, duration: 1.2 });
+          lenisInstance.scrollTo(targetId, { offset: -70, duration: prefersReducedMotion ? 0 : 1.2 });
         }
       });
     });
