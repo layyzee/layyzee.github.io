@@ -449,6 +449,7 @@ tailwind.config = {
       <a href="#sprint-engine" class="px-2.5 py-1.5 rounded-md text-ink bg-canvas-warm font-semibold border border-sand-border/80 shadow-xs">Cadence</a>
       <a href="#roi-calculator" class="px-2.5 py-1.5 rounded-md hover:text-ink hover:bg-canvas-warm transition-colors">ROI Impact</a>
       <a href="#case-studies" class="px-2.5 py-1.5 rounded-md hover:text-ink hover:bg-canvas-warm transition-colors">Case Studies</a>
+      <a href="#sprint-audit" class="px-2.5 py-1.5 rounded-md text-[#244B39] font-semibold hover:bg-sage-light transition-colors">5-Day Audit</a>
       <a href="#credentials" class="px-2.5 py-1.5 rounded-md hover:text-ink hover:bg-canvas-warm transition-colors">Credentials</a>
     </nav>
 
@@ -558,6 +559,10 @@ tailwind.config = {
           <a href="https://layyzee.github.io/balaji-agile-playbook/" target="_blank" rel="noopener noreferrer" class="h-10 px-3.5 rounded-md bg-canvas-warm hover:border-sand-border text-ink-muted hover:text-[#244B39] font-mono text-xs font-medium flex items-center gap-1.5 transition-colors border border-transparent">
             <span>Agile Playbook</span>
             <span class="material-symbols-outlined text-[14px]">north_east</span>
+          </a>
+          <a href="#sprint-audit" class="h-10 px-4 rounded-md bg-sage-light hover:bg-[#244B39] text-[#244B39] hover:text-white border border-sage/30 font-mono text-xs font-semibold flex items-center gap-1.5 transition-colors">
+            <span>Startups: Free 5-Day Audit</span>
+            <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
           </a></div>
       </div>
 
@@ -1398,6 +1403,56 @@ tailwind.config = {
             <span class="px-2 py-0.5 rounded-full bg-sage-light text-sage border border-sage/20 font-mono font-semibold text-[11px]">14-DAY CADENCE</span>
             <span class="font-mono text-ink-muted">Zero Dev Churn</span>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fractional Scrum & Free 5-Day Sprint Audit (Startups & CTOs) -->
+  <section id="sprint-audit" class="py-14 bg-canvas-warm/50 border-b border-sand-border/80 px-5 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sage-light border border-sage/20 text-[#244B39] font-mono text-[11px] font-semibold uppercase tracking-wider mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#244B39]"></span>
+            <span>For Seed–Series B Founders &amp; CTOs (10–60 Devs)</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-ink tracking-tight">
+            Free 5-Day Sprint Health Audit &amp; Fractional Scrum
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-ink-muted leading-relaxed">
+            Scaling fast shouldn't mean founders or tech leads spend half their week chasing Jira/Linear tickets. Let me run one focused 5-day pilot for your engineering team—zero cost, zero lock-in.
+          </p>
+        </div>
+        <div class="shrink-0">
+          <a href="mailto:balajinia@gmail.com?subject=5-Day%20Sprint%20Health%20Audit%20Request" class="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[#244B39] hover:bg-[#1B382B] text-white font-mono text-xs font-semibold shadow-xs transition-colors">
+            <span>Request Free 5-Day Audit</span>
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="p-6 rounded-xl bg-card border border-sand-border shadow-xs">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#244B39] font-semibold mb-2">Days 1–2 • Workflow Audit</div>
+          <h3 class="font-serif text-xl font-medium text-ink mb-2">Spot Delivery Bottlenecks</h3>
+          <p class="text-sm text-ink-muted leading-relaxed">
+            Inspect your Jira, Linear, or GitHub Projects board to pinpoint stalled PRs, unclear acceptance criteria, and recurring sprint spillover.
+          </p>
+        </div>
+        <div class="p-6 rounded-xl bg-card border border-sand-border shadow-xs">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#244B39] font-semibold mb-2">Days 3–4 • Cadence Reset</div>
+          <h3 class="font-serif text-xl font-medium text-ink mb-2">Streamline Team Rituals</h3>
+          <p class="text-sm text-ink-muted leading-relaxed">
+            Tighten standups, backlog grooming, and sprint planning so engineers stay in deep work instead of status meetings.
+          </p>
+        </div>
+        <div class="p-6 rounded-xl bg-card border border-sand-border shadow-xs">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-terracotta font-semibold mb-2">Day 5 • Delivery Scorecard</div>
+          <h3 class="font-serif text-xl font-medium text-ink mb-2">Action Plan &amp; Optional Retainer</h3>
+          <p class="text-sm text-ink-muted leading-relaxed">
+            Receive a 1-page Velocity &amp; Risk Scorecard. Love the impact? Continue via a light Fractional Scrum retainer (10–15 hrs/wk) or full-time role.
+          </p>
         </div>
       </div>
     </div>
@@ -2377,6 +2432,7 @@ document.addEventListener("click", (e) => {
       <a href="#sprint-engine" onclick="closeMobileDrawer()" class="px-3 py-2 rounded-md hover:bg-canvas-warm text-ink font-medium">Cadence Engine</a>
       <a href="#roi-calculator" onclick="closeMobileDrawer()" class="px-3 py-2 rounded-md hover:bg-canvas-warm text-ink font-medium">ROI Impact</a>
       <a href="#case-studies" onclick="closeMobileDrawer()" class="px-3 py-2 rounded-md hover:bg-canvas-warm text-ink font-medium">Case Studies</a>
+      <a href="#sprint-audit" onclick="closeMobileDrawer()" class="px-3 py-2 rounded-md hover:bg-canvas-warm text-[#244B39] font-semibold">5-Day Startup Audit</a>
       <a href="#credentials" onclick="closeMobileDrawer()" class="px-3 py-2 rounded-md hover:bg-canvas-warm text-ink font-medium">Credentials</a>
       <a href="#contact" onclick="closeMobileDrawer()" class="px-3 py-2 rounded-md hover:bg-canvas-warm text-ink font-medium">Contact &amp; Hire</a>
     </nav>
