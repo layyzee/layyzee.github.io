@@ -375,4 +375,127 @@
       }
     }
   });
+
+  // 12. Gliding Pill Navigation + Scroll-Spy
+  const primaryNav = document.getElementById('primary-nav');
+  const navPill = document.getElementById('nav-pill');
+  const navLinks = Array.from(document.querySelectorAll('#primary-nav .nav-link'));
+  let activeNavId = 'experience';
+
+  const movePillTo = (linkEl) => {
+    if (!navPill || !primaryNav || !linkEl) return;
+    navPill.style.opacity = '1';
+    navPill.style.width = `${linkEl.offsetWidth}px`;
+    navPill.style.transform = `translateX(${linkEl.offsetLeft}px)`;
+  };
+
+  if (primaryNav && navPill && navLinks.length) {
+    navLinks.forEach((link) => {
+      link.addEventListener('mouseenter', () => movePillTo(link));
+    });
+    primaryNav.addEventListener('mouseleave', () => {
+      const activeEl = navLinks.find((l) => l.dataset.nav === activeNavId) || navLinks[0];
+      movePillTo(activeEl);
+    });
+
+    if ('IntersectionObserver' in window) {
+      const spyTargets = navLinks.map((l) => document.getElementById(l.dataset.nav)).filter(Boolean);
+      const spyObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            activeNavId = entry.target.id;
+            const activeEl = navLinks.find((l) => l.dataset.nav === activeNavId);
+            if (activeEl) movePillTo(activeEl);
+          }
+        });
+      }, { rootMargin: '-35% 0px -55% 0px' });
+      spyTargets.forEach((sec) => spyObserver.observe(sec));
+    }
+    requestAnimationFrame(() => movePillTo(navLinks[0]));
+  }
+
+  // 13. Live WIP Limit & Flow Simulator
+  const wipStates = {
+    on: {
+      buildCap: '2 / 3 WIP',
+      buildCapClass: 'text-teal font-semibold',
+      qaCap: '1 / 2 WIP',
+      qaCapClass: 'text-teal font-semibold',
+      doneCap: '4 Done',
+      cycle: '2.1 days',
+      pred: '88%+',
+      spill: '0 stories',
+      build: ['APEX-201 · Auth Token Refresh', 'APEX-204 · PSD2 Webhook Retry'],
+      qa: ['APEX-198 · OWASP DoD Gate'],
+      done: ['APEX-191 · JQL Query Engine', 'APEX-192 · 1-Click CAB Notes', 'APEX-195 · Mock API Contract', 'APEX-196 · Standup Flow View']
+    },
+    off: {
+      buildCap: '5 / ∞ WIP',
+      buildCapClass: 'text-steel font-semibold',
+      qaCap: '3 / ∞ WIP',
+      qaCapClass: 'text-steel font-semibold',
+      doneCap: '1 Done',
+      cycle: '7.4 days',
+      pred: '68%',
+      spill: '4 stories',
+      build: ['APEX-201 · Context Switching', 'APEX-202 · Unrefined Scope', 'APEX-203 · Stalled PR', 'APEX-204 · Blocked API', 'APEX-205 · Half-Started UI'],
+      qa: ['APEX-198 · Queue Bottleneck', 'APEX-199 · Missing AC', 'APEX-200 · Late Regression'],
+      done: ['APEX-191 · JQL Query Engine']
+    }
+  };
+
+  const renderWip = (mode) => {
+    const s = wipStates[mode];
+    if (!s) return;
+    const makeCards = (items, isDone) => items.map((t) => (
+      `<div class="px-3 py-2 rounded-lg bg-white border ${isDone ? 'border-sand text-ink' : 'border-mist text-ink'} font-mono">${t}</div>`
+    )).join('');
+
+    const colBuild = document.getElementById('wip-col-build');
+    const colQa = document.getElementById('wip-col-qa');
+    const colDone = document.getElementById('wip-col-done');
+    if (colBuild) colBuild.innerHTML = makeCards(s.build, false);
+    if (colQa) colQa.innerHTML = makeCards(s.qa, false);
+    if (colDone) colDone.innerHTML = makeCards(s.done, true);
+
+    const bCap = document.getElementById('wip-col-build-cap');
+    const qCap = document.getElementById('wip-col-qa-cap');
+    const dCap = document.getElementById('wip-col-done-cap');
+    if (bCap) { bCap.textContent = s.buildCap; bCap.className = s.buildCapClass; }
+    if (qCap) { qCap.textContent = s.qaCap; qCap.className = s.qaCapClass; }
+    if (dCap) { dCap.textContent = s.doneCap; }
+
+    document.getElementById('wip-cycle').textContent = s.cycle;
+    document.getElementById('wip-pred').textContent = s.pred;
+    document.getElementById('wip-spill').textContent = s.spill;
+  };
+
+  document.querySelectorAll('.wip-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.wip-btn').forEach((b) => {
+        b.classList.remove('bg-teal', 'text-white', 'font-semibold');
+        b.classList.add('text-slateText');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('bg-teal', 'text-white', 'font-semibold');
+      btn.classList.remove('text-slateText');
+      btn.setAttribute('aria-pressed', 'true');
+      renderWip(btn.dataset.wip);
+    });
+  });
+  renderWip('on');
+
+  // 14. Subtle GPU Portrait Tilt (desktop fine pointer only)
+  const heroPortrait = document.getElementById('hero-portrait');
+  if (heroPortrait && !prefersReduced && !window.matchMedia('(pointer: coarse)').matches) {
+    heroPortrait.addEventListener('mousemove', (e) => {
+      const r = heroPortrait.getBoundingClientRect();
+      const rx = ((e.clientY - r.top) / r.height - 0.5) * -5;
+      const ry = ((e.clientX - r.left) / r.width - 0.5) * 5;
+      heroPortrait.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    });
+    heroPortrait.addEventListener('mouseleave', () => {
+      heroPortrait.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+    });
+  }
 })();

@@ -63,9 +63,39 @@ input:focus-visible {
   background-size: 24px 24px;
 }
 
+/* Gliding Nav Pill (Linear / Rauno style) */
+.nav-pill-track {
+  position: relative;
+}
+
+.nav-pill-indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: 0.5rem;
+  background: rgba(51, 69, 91, 0.55);
+  border: 1px solid rgba(214, 224, 234, 0.14);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* GPU-only subtle portrait depth on desktop hover */
+.hero-tilt {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce), (pointer: coarse) {
   .spotlight-card::before {
     display: none;
+  }
+  .hero-tilt {
+    transform: none !important;
+  }
+  .nav-pill-indicator {
+    transition: none;
   }
 }
 
