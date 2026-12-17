@@ -236,25 +236,23 @@
     });
   }
 
-  // 9. Lenis Smooth Scroll + 2px Reading Progress Bar
+  // 9. GPU-composited 2px Reading Progress Bar (native smooth scroll, zero wheel lag)
   const progressEl = document.getElementById('scroll-progress');
+  let progressTicking = false;
   const updateProgress = () => {
+    progressTicking = false;
     if (!progressEl) return;
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
-    progressEl.style.width = `${pct}%`;
+    const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    progressEl.style.transform = `scaleX(${ratio})`;
   };
-  window.addEventListener('scroll', updateProgress, { passive: true });
-  updateProgress();
-
-  if (!prefersReduced && window.Lenis) {
-    const lenis = new window.Lenis({ duration: 1.05, smoothWheel: true });
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
+  window.addEventListener('scroll', () => {
+    if (!progressTicking) {
+      progressTicking = true;
+      requestAnimationFrame(updateProgress);
     }
-    requestAnimationFrame(raf);
-  }
+  }, { passive: true });
+  updateProgress();
 
   // 10. Subtle Section Reveal (below-the-fold sections)
   if (!prefersReduced && 'IntersectionObserver' in window) {
