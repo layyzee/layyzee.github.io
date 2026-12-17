@@ -63,40 +63,13 @@ input:focus-visible {
   }
 }
 
-/* Magic UI-style Animated Border Beam (conic gradient perimeter) */
-@property --beam-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
+/* Subtle hover border highlight (zero continuous repaint cost) */
 .border-beam {
-  position: relative;
+  transition: border-color 200ms ease;
 }
 
-.border-beam::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  pointer-events: none;
-  background: conic-gradient(
-    from var(--beam-angle),
-    transparent 0deg 290deg,
-    rgba(23, 115, 84, 0.75) 330deg,
-    rgba(229, 220, 189, 0.9) 355deg,
-    transparent 360deg
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  animation: beam-spin 6s linear infinite;
-}
-
-@keyframes beam-spin {
-  to { --beam-angle: 360deg; }
+.border-beam:hover {
+  border-color: rgba(23, 115, 84, 0.55);
 }
 
 /* Magic UI-style Subtle Shimmer CTA */
