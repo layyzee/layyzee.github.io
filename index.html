@@ -83,18 +83,13 @@
 
     <section id="top" class="max-w-5xl mx-auto px-6 py-16 lg:py-24">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-8 flex flex-col gap-6">
-          <div class="inline-flex self-start items-center gap-2 px-3 py-1 rounded-full bg-navyDeep/80 border border-navy font-mono text-xs text-sand">
-            <span class="w-2 h-2 rounded-full bg-teal" aria-hidden="true"></span>
-            <span>Scrum Master &amp; Agile Delivery Lead · 0 Days Notice</span>
-          </div>
-
+        <div class="lg:col-span-7 flex flex-col gap-6">
           <h1 class="font-display text-4xl lg:text-5xl font-bold text-white leading-tight text-balance">
             I used to build React and AWS systems. Now I help engineering teams ship without the sprint chaos.
           </h1>
 
           <p class="text-base text-mist leading-relaxed max-w-2xl">
-            Over 7+ years across UK Open Banking, Verizon Telecom, and EdTech SaaS, I've learned that great delivery isn't about adding more Jira ceremonies. It's about protecting deep engineering focus, catching API blind spots early, and giving teams room to do their best work.
+            Over 7.5+ years across UK Open Banking, Verizon Telecom, and SaaS, I've learned that great delivery isn't about adding more Jira ceremonies. It's about protecting deep engineering focus, catching API blind spots early, and giving teams room to do their best work.
           </p>
 
           <div class="flex flex-wrap items-center gap-4 pt-2">
@@ -111,17 +106,43 @@
           </div>
         </div>
 
-        <div class="lg:col-span-4 flex lg:justify-end">
-          <figure id="hero-portrait" class="hero-tilt w-full max-w-xs">
-            <div class="relative rounded-2xl overflow-hidden border border-navy ring-1 ring-white/10">
-              <img src="assets/img/my-pic-studio.jpg" width="320" height="320" alt="Balaji Palani" class="w-full aspect-square object-cover object-top">
-              <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight/50 via-transparent to-transparent"></div>
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-navyDeep/60 border border-navy p-6 flex flex-col gap-5">
+            <div class="flex items-center justify-between gap-2 pb-4 border-b border-navy/70">
+              <span class="font-mono text-xs text-sand font-semibold">Delivery Snapshot</span>
+              <div class="inline-flex p-0.5 rounded-lg bg-midnight/70 border border-navy" role="group" aria-label="Select engagement">
+                <button type="button" data-snap="mits" aria-pressed="true" class="hero-snap-btn px-2.5 py-1 rounded-md bg-teal text-white font-mono text-xs font-semibold transition-colors">MITS</button>
+                <button type="button" data-snap="incedo" aria-pressed="false" class="hero-snap-btn px-2.5 py-1 rounded-md text-mist hover:text-white font-mono text-xs transition-colors">Incedo</button>
+                <button type="button" data-snap="cdp" aria-pressed="false" class="hero-snap-btn px-2.5 py-1 rounded-md text-mist hover:text-white font-mono text-xs transition-colors">CDP360</button>
+              </div>
             </div>
-            <figcaption class="mt-3 flex items-center justify-between text-xs text-mist">
-              <span>Balaji Palani</span>
-              <span class="font-mono text-sand">CSM® · SAFe® 6 SSM</span>
-            </figcaption>
-          </figure>
+
+            <div class="flex items-baseline justify-between gap-4">
+              <div>
+                <p id="snap-client" class="font-mono text-xs text-mist">MITS Global · UK BFSI &amp; FinTech</p>
+                <p id="snap-headline" class="font-display text-2xl font-bold text-white mt-1 tabular-nums">68% → 88%+ predictability</p>
+              </div>
+              <svg class="w-24 h-10 shrink-0" viewBox="0 0 96 40" fill="none" aria-hidden="true">
+                <polyline id="snap-spark" points="4,34 32,26 62,15 92,6" stroke="#177354" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle id="snap-dot" cx="92" cy="6" r="3.5" fill="#E5DCBD"/>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-2 border-t border-navy/70 text-xs">
+              <div class="p-3 rounded-xl bg-midnight/60 border border-navy/60">
+                <span id="snap-m1-label" class="font-mono text-mist">IMPEDIMENTS</span>
+                <p id="snap-m1-val" class="font-display text-base font-bold text-white mt-0.5 tabular-nums">-40% (48h SLA)</p>
+              </div>
+              <div class="p-3 rounded-xl bg-midnight/60 border border-navy/60">
+                <span id="snap-m2-label" class="font-mono text-mist">PLANNING OVERHEAD</span>
+                <p id="snap-m2-val" class="font-display text-base font-bold text-sand mt-0.5 tabular-nums">-30% via DoR/DoD</p>
+              </div>
+            </div>
+
+            <p id="snap-foot" class="font-mono text-xs text-mist/80">
+              3 concurrent squads (25+ engineers) · 0 Days Notice
+            </p>
+          </div>
         </div>
       </div>
 
