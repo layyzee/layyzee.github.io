@@ -1,1497 +1,537 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Balaji Palani | Senior Scrum Master &amp; Agile Delivery Architect</title>
-  <meta name="description" content="Senior Scrum Master &amp; Agile Delivery Architect (CSM®, SAFe® 6.0 SSM). 7.5+ yrs IT, live Agile SaaS suite, and Free 5-Day Sprint Health Audits for startups." />
-  <link rel="canonical" href="https://layyzee.github.io/" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="alternate icon" href="favicon.ico" />
+  <title>Balaji Palani — Senior Scrum Master &amp; Agile Delivery Lead</title>
+  <meta name="description" content="Senior Scrum Master &amp; Agile Delivery Lead (CSM®, SAFe® 6.0 SSM). 7+ yrs IT across UK Open Banking, Verizon Telecom, and SaaS, plus live Agile tools and Free 5-Day Sprint Health Audits.">
+  <link rel="canonical" href="https://layyzee.github.io/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate icon" href="favicon.ico">
 
   <!-- OpenGraph / Facebook / LinkedIn -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://layyzee.github.io/" />
-  <meta property="og:title" content="Balaji Palani | Senior Scrum Master &amp; Agile Delivery Architect" />
-  <meta property="og:description" content="Senior Scrum Master &amp; Agile Delivery Architect (CSM®, SAFe® 6.0 SSM). Explore live Agile SaaS tools, 10-day sprint engine, and Free 5-Day Startup Sprint Audits." />
-  <meta property="og:image" content="https://layyzee.github.io/assets/img/og-preview.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Balaji Palani - Senior Scrum Master &amp; Agile Delivery Architect Portfolio" />
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://layyzee.github.io/">
+  <meta property="og:title" content="Balaji Palani — Senior Scrum Master &amp; Agile Delivery Lead">
+  <meta property="og:description" content="I used to build React and AWS systems. Now I help engineering teams ship without the sprint chaos.">
+  <meta property="og:image" content="https://layyzee.github.io/assets/img/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Balaji Palani - Senior Scrum Master &amp; Agile Delivery Lead Portfolio">
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://layyzee.github.io/" />
-  <meta name="twitter:title" content="Balaji Palani | Senior Scrum Master &amp; Agile Delivery Architect" />
-  <meta name="twitter:description" content="Senior Scrum Master &amp; Agile Delivery Architect (CSM®, SAFe® 6.0 SSM). Explore live Agile SaaS tools, 10-day sprint engine, and Free 5-Day Startup Sprint Audits." />
-  <meta name="twitter:image" content="https://layyzee.github.io/assets/img/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://layyzee.github.io/">
+  <meta name="twitter:title" content="Balaji Palani — Senior Scrum Master &amp; Agile Delivery Lead">
+  <meta name="twitter:description" content="I used to build React and AWS systems. Now I help engineering teams ship without the sprint chaos.">
+  <meta name="twitter:image" content="https://layyzee.github.io/assets/img/og-preview.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/tailwind.css">
   <link rel="stylesheet" href="assets/css/custom.css">
 </head>
-<body class="bg-canvas font-sans text-ink antialiased selection:bg-terracotta-light selection:text-terracotta-dark">
-<!-- Top Reading Progress Bar (Scroll-Linked) -->
-<div id="scroll-progress-bar" class="fixed top-0 left-0 h-[2.5px] z-[100] bg-gradient-to-r from-[#244B39] via-[#2F5E48] to-[#C26447] pointer-events-none transition-all duration-75" style="width: 0%;"></div>
-<svg class="inline-defs-container" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
+<body class="bg-mistLight text-ink font-body antialiased min-h-screen">
+  <!-- 2px Reading Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true" class="fixed top-0 left-0 h-[2px] w-0 bg-teal z-50 pointer-events-none"></div>
 
-<!-- Header: Editorial Publication Ribbon -->
-<header id="site-header" class="fixed top-0 left-0 right-0 z-50 bg-canvas/92 backdrop-blur-md border-b border-transparent transition-all duration-300">
-  <div class="h-16 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
-    <!-- Left: Brand Avatar & Name -->
-    <a href="#overview" class="flex items-center gap-2 sm:gap-3 shrink-0 group">
-      <div class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden border border-sand-border shadow-xs shrink-0 ring-1 ring-sand-border/60">
-        <img src="assets/img/my-pic.jpg" alt="Balaji Palani" class="w-full h-full object-cover grayscale-[15%] group-hover:grayscale-0 transition-all duration-300">
-      </div>
-      <div class="flex flex-col">
-        <div class="flex items-center gap-1.5 sm:gap-2">
-          <span class="font-serif text-[15px] sm:text-[17px] font-medium tracking-tight text-ink group-hover:text-terracotta transition-colors">Balaji Palani</span>
-          <span class="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full text-xs font-mono uppercase tracking-wider font-semibold bg-sage-light text-sage border border-sage/20">
-            <span class="flex h-1.5 w-1.5 relative">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sage opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-sage"></span>
-            </span>
-            <span class="hidden sm:inline">0 Days Notice</span>
-            <span class="sm:hidden">0 Days</span>
-          </span>
-        </div>
-        <span class="text-xs font-mono text-ink-muted leading-tight truncate max-w-[140px] sm:max-w-none">Senior Scrum Master, Ex-AWS</span>
-      </div>
-    </a>
+  <!-- Editorial Midnight Header & Human Hero -->
+  <div class="bg-midnight text-mist">
+    <header class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between border-b border-navy/60">
+      <a href="#top" class="font-display font-bold text-base text-white tracking-tight">Balaji Palani</a>
 
-    <!-- Center: Navigation (visible only on wide screens 1280px+ so it never crowds 13" laptops/tablets) -->
-    <nav class="hidden xl:flex items-center gap-0.5 2xl:gap-1 text-[13px] font-medium text-ink-muted">
-      <a href="#overview" class="px-2.5 py-1.5 rounded-md hover:text-ink hover:bg-canvas-warm transition-colors">Overview</a>
-      <a href="#saas-stack" class="px-2.5 py-1.5 rounded-md hover:text-ink hover:bg-canvas-warm transition-colors">9 Systems</a>
-      <a href="#sprint-engine" class="px-2.5 py-1.5 rounded-md text-ink bg-canvas-warm font-semibold border border-sand-border/80 shadow-xs">Cadence</a>
-      <a href="#roi-calculator" class="px-2.5 py-1.5 rounded-md hover:text-ink hover:bg-canvas-warm transition-colors">ROI Impact</a>
-      <a href="#case-studies" class="px-2.5 py-1.5 rounded-md hover:text-ink hover:bg-canvas-warm transition-colors">Case Studies</a>
-      <a href="#sprint-audit" class="px-2.5 py-1.5 rounded-md text-[#244B39] font-semibold hover:bg-sage-light transition-colors">5-Day Audit</a>
-      <a href="#credentials" class="px-2.5 py-1.5 rounded-md hover:text-ink hover:bg-canvas-warm transition-colors">Credentials</a>
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-sm text-mist">
+        <a href="#experience" class="hover:text-white transition-colors">Experience</a>
+        <a href="#cadence" class="hover:text-white transition-colors">How I Work</a>
+        <a href="#tools" class="hover:text-white transition-colors">Tools Built</a>
+        <a href="#recommendations" class="hover:text-white transition-colors">Notes</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="mailto:balajinia@gmail.com?subject=Intro%20Call" class="px-4 py-2 rounded-lg bg-teal text-white text-xs font-semibold hover:bg-steel transition-colors">
+          Get in touch
+        </a>
+        <button id="mobile-nav-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-panel" class="md:hidden h-9 w-9 rounded-lg border border-navy text-mist hover:text-white flex items-center justify-center">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Panel -->
+    <nav id="mobile-nav-panel" aria-label="Mobile Navigation" hidden class="md:hidden max-w-5xl mx-auto px-6 py-4 border-b border-navy/60 flex flex-col gap-3 text-sm text-mist">
+      <a href="#experience" class="mobile-nav-link py-1 hover:text-white transition-colors">Experience</a>
+      <a href="#cadence" class="mobile-nav-link py-1 hover:text-white transition-colors">How I Work</a>
+      <a href="#tools" class="mobile-nav-link py-1 hover:text-white transition-colors">Tools Built</a>
+      <a href="#recommendations" class="mobile-nav-link py-1 hover:text-white transition-colors">Notes</a>
+      <a href="#audit" class="mobile-nav-link py-1 text-sand hover:text-white transition-colors">5-Day Sprint Audit</a>
     </nav>
 
-    <!-- Right: Unified Actions Group (Pinned to right, shrink-0, zero clipping on any screen) -->
-    <div class="flex items-center gap-1 sm:gap-2 shrink-0">
-      <!-- 1-Page Summary PDF (hidden on mobile, visible on sm+) -->
-      <a href="./docs/resume/Balaji_Palani_Senior_Scrum_Master.pdf" download="Balaji_Palani_Senior_Scrum_Master.pdf" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md text-xs font-mono font-medium bg-card border border-sand-border text-ink hover:border-[#244B39] hover:text-[#244B39] transition-all shadow-xs shrink-0">
-        <span class="material-symbols-outlined text-[14px] text-[#244B39]">description</span>
-        <span>Summary</span>
-      </a>
+    <section id="top" class="max-w-5xl mx-auto px-6 py-16 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-8 flex flex-col gap-6">
+          <p class="font-mono text-xs text-sand">
+            Scrum Master &amp; Agile Delivery Lead · Available immediately (0 days notice)
+          </p>
 
-      <!-- Hire / Connect Button -->
-      <a href="#contact" class="h-8 px-2.5 sm:px-3 rounded-md bg-[#244B39] hover:bg-[#1B382B] text-canvas font-mono text-xs font-medium flex items-center gap-1 shadow-xs transition-colors shrink-0">
-        <span class="material-symbols-outlined text-[14px]">arrow_outward</span>
-        <span class="hidden sm:inline">Hire</span>
-        <span class="sm:hidden">Hire</span>
-      </a>
+          <h1 class="font-display text-4xl lg:text-5xl font-bold text-white leading-tight text-balance">
+            I used to build React and AWS systems. Now I help engineering teams ship without the sprint chaos.
+          </h1>
 
-      <!-- Mobile / Tablet Hamburger Menu Button (visible on screens < xl) -->
-      <button id="mobile-menu-btn" onclick="toggleMobileDrawer()" class="xl:hidden h-8 w-8 rounded-md hover:bg-canvas-warm text-ink-muted hover:text-ink transition-colors border border-sand-border/60 flex items-center justify-center shrink-0" aria-label="Toggle Navigation" aria-expanded="false">
-        <span class="material-symbols-outlined text-[18px]">menu</span>
-      </button>
+          <p class="text-base text-mist leading-relaxed max-w-2xl">
+            Over 7+ years across UK Open Banking, Verizon Telecom, and EdTech SaaS, I've learned that great delivery isn't about adding more Jira ceremonies. It's about protecting deep engineering focus, catching API blind spots early, and giving teams room to do their best work.
+          </p>
 
-    </div>
-  </div>
-</header>
-
-<main class="pt-16 pb-24">
-  <!-- Status Strip -->
-  
-
-  <!-- Hero Section -->
-  <section id="overview" class="px-5 lg:px-8 border-b border-sand-border/60 py-12 md:py-16 relative overflow-hidden">
-    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start relative">
-      <div class="lg:col-span-7 flex flex-col gap-6">
-        <div class="flex items-center gap-4">
-          <div class="relative shrink-0">
-            <div class="w-20 h-20 rounded-full overflow-hidden border-2 border-sand-border shadow-sm p-0.5 bg-card">
-              <img src="assets/img/my-pic.jpg" alt="Balaji Palani" class="w-full h-full object-cover rounded-full">
-            </div>
-            <span class="absolute bottom-0 right-0 flex h-5 w-5 rounded-full bg-card p-0.5 border border-sand-border">
-              <span class="inline-flex rounded-full h-full w-full bg-sage items-center justify-center text-white">
-                <span class="material-symbols-outlined text-xs font-bold">check</span>
-              </span>
-            </span>
-          </div>
-          <div class="flex flex-col gap-1.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <span id="scramble-cert-badge" class="px-2.5 py-0.5 rounded-full bg-canvas-warm border border-sand-border font-mono text-xs text-ink font-semibold">CSM® &amp; SAFe® 6 SSM</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-canvas-warm border border-sand-border font-mono text-xs text-ink-muted">7+ Yrs Agile &amp; Cloud IT</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-sage-light border border-sage/25 font-mono text-xs text-sage font-semibold flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-sage"></span> Immediate Joiner
-              </span>
-            </div>
-            <div class="text-xs font-mono text-ink-muted flex items-center gap-2">
-              <span>Available for Global Remote &amp; Onsite Relocation</span>
-            </div>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#experience" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-sand text-midnight font-semibold text-sm hover:bg-white transition-colors">
+              <span>Read my story</span>
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_downward</span>
+            </a>
+            <a href="#audit" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-navy text-mist text-sm font-medium hover:border-sand hover:text-white transition-colors">
+              <span>Book a 15-min chat</span>
+            </a>
+            <a href="./docs/resume/Balaji_Palani_Executive_Summary_1Page.pdf" download="Balaji_Palani_Executive_Summary_1Page.pdf" target="_blank" rel="noopener noreferrer" class="text-sm text-sand hover:text-white underline underline-offset-4 px-2">
+              1-page summary (PDF)
+            </a>
           </div>
         </div>
 
-        <h1 class="font-serif text-4xl lg:text-5xl font-normal text-ink tracking-tight leading-[1.18]">
-          Turning complex roadmaps into predictable, high-velocity delivery.
-        </h1>
-        <p class="text-base text-ink-muted leading-relaxed max-w-2xl font-sans">
-          Senior Scrum Master and Agile Delivery Lead across UK BFSI, Global Telecom, and FinTech teams. With a background in React and AWS cloud engineering, I cut unnecessary ceremony, unblock developers early, and keep sprint releases on schedule.
+        <div class="lg:col-span-4 flex lg:justify-end">
+          <figure class="w-full max-w-xs">
+            <img src="assets/img/my-pic-b8d384.jpg" width="320" height="320" alt="Balaji Palani" class="w-full aspect-square object-cover object-top rounded-2xl border border-navy">
+            <figcaption class="mt-3 flex items-center justify-between text-xs text-mist">
+              <span>Balaji Palani</span>
+              <span class="font-mono text-sand">CSM® · SAFe® 6 SSM</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Quiet Editorial Facts Strip -->
+      <div class="mt-14 pt-8 border-t border-navy/60 grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div>
+          <p class="font-display text-2xl font-bold text-white tabular-nums">68% → 88%+</p>
+          <p class="text-xs text-mist mt-1">Sprint goal predictability</p>
+        </div>
+        <div>
+          <p class="font-display text-2xl font-bold text-sand tabular-nums">-40%</p>
+          <p class="text-xs text-mist mt-1">Mid-sprint impediments (48h SLA)</p>
+        </div>
+        <div>
+          <p class="font-display text-2xl font-bold text-white tabular-nums">3 Squads</p>
+          <p class="text-xs text-mist mt-1">25+ engineers led concurrently</p>
+        </div>
+        <div>
+          <p class="font-display text-2xl font-bold text-sand tabular-nums">10-Team ART</p>
+          <p class="text-xs text-mist mt-1">Verizon SAFe® PI Planning</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <main class="max-w-5xl mx-auto px-6 py-20 flex flex-col gap-24">
+
+    <!-- Section 1: Experience Narrative -->
+    <section id="experience" class="flex flex-col gap-12">
+      <div class="max-w-2xl">
+        <h2 class="font-display text-3xl font-bold text-ink">Where I've worked and what changed</h2>
+        <p class="text-base text-slateText mt-3 leading-relaxed">
+          Every team I joined had smart engineers slowed down by unclear tickets, late dependencies, or calendar bloat. Here is how we fixed it together.
         </p>
-
-        <div class="flex flex-wrap items-center gap-3 pt-2"><a href="./docs/resume/Balaji_Palani_Executive_Summary_1Page.pdf" download="Balaji_Palani_Executive_Summary_1Page.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-4 py-2.5 rounded-md text-xs font-mono font-medium bg-card border border-sand-border hover:border-[#244B39] hover:text-[#244B39] text-ink transition-all shadow-xs">
-            <span class="material-symbols-outlined text-[16px] text-[#244B39]">download</span>
-            <span>Download 1-Page Exec Summary</span>
-            <span class="text-xs font-mono px-1.5 py-0.2 rounded bg-sage-light border border-sage/20 text-[#244B39] font-bold">PDF</span>
-          </a>
-          <a href="#sprint-audit" class="h-10 px-4 rounded-md bg-[#244B39] hover:bg-[#1B382B] text-white font-mono text-xs font-semibold flex items-center gap-2 shadow-xs transition-colors">
-            <span>Startups: Free 5-Day Audit</span>
-            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
-          </a>
-          <a href="#saas-stack" class="h-10 px-4 rounded-md bg-card hover:bg-canvas-warm border border-sand-border text-ink font-mono text-xs font-medium flex items-center gap-1.5 transition-colors">
-            <span class="material-symbols-outlined text-[16px] text-ink-muted">layers</span>
-            <span>Inspect 9 SaaS Apps</span>
-          </a></div>
       </div>
 
-      <!-- Bento Cards: Warm Porcelain Surface -->
-      <div class="lg:col-span-5 grid grid-cols-2 gap-3.5 relative">
-        <div id="hero-velocity-card" role="button" tabindex="0" aria-expanded="false" class="tooltip-trigger relative p-4 rounded-lg bg-card border border-sand-border shadow-xs flex flex-col justify-between cursor-pointer group hover:border-[#244B39] transition-all interactive-card amicro-spotlight amicro-tilt" onclick="toggleVelocityTooltip(event, this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleVelocityTooltip(event,this);}">
-          <div class="flex items-center justify-between">
-            <span class="font-mono text-xs uppercase tracking-wider text-ink-muted font-semibold">Sustained Velocity</span>
-            <span class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-sage-light text-xs font-mono font-semibold text-[#244B39] border border-sage/20 group-hover:bg-[#244B39] group-hover:text-white transition-colors">
-              <span>Compare</span>
-              <span class="material-symbols-outlined text-sage text-[18px]">show_chart</span>
-            </span>
+      <div class="divide-y divide-mist border-t border-b border-mist">
+        <!-- Role 1 -->
+        <article class="py-10 grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div class="md:col-span-4 flex flex-col gap-1">
+            <h3 class="font-display text-lg font-bold text-ink">MITS Global Consulting</h3>
+            <p class="text-sm font-medium text-teal">Senior Scrum Master · UK BFSI &amp; FinTech</p>
+            <p class="font-mono text-xs text-slateText mt-1">07/2024 – 03/2026 · 3 squads (25+ engineers)</p>
           </div>
-          <div class="font-serif text-3xl font-medium text-ink my-2 flex items-baseline gap-2">
-            <span class="text-[#244B39] stat-counter" data-target="20" data-prefix="+" data-suffix="%">+20%</span>
-            <span class="text-xs font-mono font-semibold text-[#244B39] bg-sage-light px-2 py-0.5 rounded border border-sage/25 stat-counter" data-target="108" data-prefix="+" data-suffix=" SP / Qtr">+108 SP / Qtr</span>
-          </div>
-          <div class="flex items-center justify-between text-xs text-ink-muted">
-            <span>3 continuous quarters</span>
-            <span class="text-xs font-mono text-[#244B39] font-medium group-hover:underline flex items-center gap-0.5">
-              <span>Shift View</span>
-              <span class="material-symbols-outlined text-sage text-[18px]">show_chart</span>
-            </span>
-          </div>
-
-          <!-- Calm Editorial Comparison Tooltip -->
-          <div class="velocity-tooltip absolute top-full left-0 mt-2 z-50 w-[350px] sm:w-[420px] max-w-[92vw] opacity-0 invisible translate-y-2 scale-95 transition-all duration-300 ease-out pointer-events-none rounded-xl bg-card text-ink p-5 shadow-sm border border-sand-border" onclick="event.stopPropagation()">
-            <div class="absolute -top-2 left-8 w-3.5 h-3.5 bg-card border-t border-l border-sand-border rotate-45"></div>
-            <div class="flex items-start justify-between pb-3 border-b border-sand-border">
-              <div class="flex flex-col gap-0.5">
-                <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 rounded-full bg-sage-light text-[#244B39] text-xs font-mono font-semibold uppercase tracking-wider border border-sage/25">Squad Delivery Shift</span>
-                  <span class="px-1.5 py-0.2 rounded-full bg-canvas-warm text-[#244B39] text-xs font-mono font-semibold border border-sand-border">Verified Metric</span>
-                </div>
-                <h4 class="font-serif text-base font-normal text-ink mt-1">Squad Velocity &amp; Elite DORA: Before vs. After</h4>
-              </div>
-              <span class="text-xs font-mono text-ink-muted">3 Squads Baseline</span>
-            </div>
-
-            <div class="mt-3 mb-2 flex items-center justify-between text-xs font-mono uppercase tracking-wider text-ink-muted font-semibold">
-              <span>Agile Flow &amp; Cadence</span>
-              <span>Sprint Impact</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5 text-xs">
-              <div class="p-3 rounded-lg bg-canvas-warm border border-sand-border flex flex-col gap-2">
-                <div class="flex items-center gap-1.5 pb-1 border-b border-sand-border">
-                  <span class="w-1.5 h-1.5 rounded-full bg-clay"></span>
-                  <span class="font-mono text-xs font-semibold text-clay uppercase">Before Balaji</span>
-                </div>
-                <div class="flex flex-col gap-1.5 text-xs leading-tight text-ink-muted">
-                  <div>
-                    <span class="block text-[9.5px] uppercase font-mono text-ink">Sprint Velocity</span>
-                    <span class="font-medium text-ink">Baseline 42 SP</span> (~70% commitment)
-                  </div>
-                  <div>
-                    <span class="block text-[9.5px] uppercase font-mono text-ink">Spillover Drag</span>
-                    <span class="font-medium text-clay">25–40% carried over</span>
-                  </div>
-                  <div>
-                    <span class="block text-[9.5px] uppercase font-mono text-ink">Ceremony Drag</span>
-                    <span>8.5+ hrs / wk lost</span>
-                  </div>
-                  <div>
-                    <span class="block text-[9.5px] uppercase font-mono text-ink">Blocker SLA</span>
-                    <span class="text-clay">3–5 days stalls</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="p-3 rounded-lg bg-sage-light/60 border border-sage/30 relative flex flex-col gap-2">
-                <div class="flex items-center gap-1.5 pb-1 border-b border-sage/20">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#244B39]"></span>
-                  <span class="font-mono text-xs font-semibold text-[#244B39] uppercase">With Balaji</span>
-                </div>
-                <div class="flex flex-col gap-1.5 text-xs leading-tight text-ink-muted">
-                  <div>
-                    <span class="block text-[9.5px] uppercase font-mono text-ink">Sprint Velocity</span>
-                    <span class="font-bold text-[#244B39]">+20% to +25%</span> (+108 SP / qtr)
-                  </div>
-                  <div>
-                    <span class="block text-[9.5px] uppercase font-mono text-ink">Spillover Drag</span>
-                    <span class="font-semibold text-[#244B39]">0% Zero Spillover</span>
-                  </div>
-                  <div>
-                    <span class="block text-[9.5px] uppercase font-mono text-ink">Ceremony Drag</span>
-                    <span class="text-ink">15-min clean standups</span>
-                  </div>
-                  <div>
-                    <span class="block text-[9.5px] uppercase font-mono text-ink">Blocker SLA</span>
-                    <span class="font-semibold text-[#244B39]">&lt;24h strict SLA</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="mt-3 pt-2.5 border-t border-sand-border">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-mono font-semibold uppercase tracking-wider text-ink-muted">DORA Metrics (Elite Tier Benchmark)</span>
-                <span class="px-2 py-0.2 rounded-full bg-sage-light text-[#244B39] text-xs font-mono font-semibold">Top 7% Elite</span>
-              </div>
-              <div class="grid grid-cols-2 gap-2.5 text-xs">
-                <div class="p-2.5 rounded-lg bg-canvas-warm border border-sand-border text-[10.5px] text-ink-muted leading-tight">
-                  <div class="font-mono text-xs text-clay uppercase font-semibold pb-1 mb-1 border-b border-sand-border">Legacy Baseline</div>
-                  <div>Deploy: Bi-weekly / Monthly</div>
-                  <div class="mt-1">Lead Time: 21+ Days</div>
-                  <div class="mt-1">Change Fail: 18% – 25%</div>
-                  <div class="mt-1">MTTR: 14+ Hours</div>
-                </div>
-                <div class="p-2.5 rounded-lg bg-sage-light/60 border border-sage/30 text-[10.5px] text-ink-muted leading-tight">
-                  <div class="font-mono text-xs text-[#244B39] uppercase font-semibold pb-1 mb-1 border-b border-sage/20">Elite Accelerated</div>
-                  <div>Deploy: <strong class="text-[#244B39]">Daily / On-Demand</strong></div>
-                  <div class="mt-1">Lead Time: <strong class="text-[#244B39]">3.2 Days</strong> (-85%)</div>
-                  <div class="mt-1">Change Fail: <strong class="text-[#244B39]">&lt; 2.1%</strong> (-89%)</div>
-                  <div class="mt-1">MTTR: <strong class="text-[#244B39]">&lt; 45 Mins</strong></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="pt-2.5 mt-2.5 border-t border-sand-border flex items-center justify-between text-xs font-mono">
-              <span class="text-ink-muted">Net Velocity Acceleration</span>
-              <span class="font-semibold text-[#244B39]">+20% Throughput · Elite DORA</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="p-4 rounded-lg bg-card border border-sand-border shadow-xs flex flex-col justify-between interactive-card amicro-spotlight amicro-tilt">
-          <span class="font-mono text-xs uppercase tracking-wider text-ink-muted font-semibold">Blocker SLA</span>
-          <div class="font-serif text-3xl font-medium text-ink my-2 stat-counter" data-target="24" data-prefix="&lt; " data-suffix="h">&lt; 24h</div>
-          <span class="text-xs text-ink-muted">Zero critical cross-team stalls</span>
-        </div>
-
-        <div class="p-4 rounded-lg bg-card border border-sand-border shadow-xs flex flex-col justify-between interactive-card amicro-spotlight amicro-tilt">
-          <span class="font-mono text-xs uppercase tracking-wider text-ink-muted font-semibold">Predictability</span>
-          <div class="font-serif text-3xl font-medium text-ink my-2 stat-counter" data-target="98.4" data-suffix="%" data-decimals="1">98.4%</div>
-          <span class="text-xs text-ink-muted">Commitment vs completed ratio</span>
-        </div>
-
-        <div class="p-4 rounded-lg bg-card border border-sand-border shadow-xs flex flex-col justify-between interactive-card amicro-spotlight amicro-tilt">
-          <span class="font-mono text-xs uppercase tracking-wider text-ink-muted font-semibold">Spillover Metric</span>
-          <div class="font-serif text-3xl font-medium text-sage my-2">0</div>
-          <span class="text-xs text-ink-muted">Stories spilled past review</span>
-        </div>
-
-        <div class="col-span-2 p-3.5 rounded-lg bg-canvas-warm border border-sand-border flex items-center justify-between">
-          <div class="flex items-center gap-2.5">
-            <span class="material-symbols-outlined text-sage text-[20px]">shield</span>
-            <div class="flex flex-col">
-              <span class="text-xs font-semibold text-ink">Flow Shield™ Protocol</span>
-              <span class="text-xs text-ink-muted">Guaranteed 3.5h uninterrupted daily deep focus per engineer</span>
-            </div>
-          </div>
-          <span class="px-2 py-0.5 rounded-full bg-card border border-sand-border text-sage font-mono text-xs font-semibold">ACTIVE</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10-Day Sprint Execution Engine -->
-  <section id="sprint-engine" class="py-14 bg-canvas-warm/50 border-b border-sand-border/80 px-5 lg:px-8 relative overflow-hidden">
-    <div class="max-w-7xl mx-auto flex flex-col gap-6 relative">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-2 mb-1.5">
-            <span class="font-mono text-xs uppercase tracking-widest text-[#244B39] font-semibold">Algorithmic Delivery Cadence</span>
-            <span class="px-2 py-0.5 rounded-full bg-card border border-sand-border text-ink-muted font-mono text-xs flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
-              <span id="burndown-sync-badge">Synchronized to 3 Squads (150 SP)</span>
-            </span>
-          </div>
-          <h2 class="font-serif text-2xl lg:text-3xl font-normal text-ink tracking-tight">The 10-Day Sprint Execution Engine</h2>
-          <p class="text-sm text-ink-muted max-w-2xl mt-1 leading-relaxed">
-            Drag the live timeline scrubber or select any day to simulate Balaji's disciplined two-week cadence. Track real-time burndown trajectory, DoR gate enforcement, and zero-spillover sprint releases.
-          </p>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button id="btn-reset-sim" onclick="resetSprintSimulation()" class="h-9 px-3 rounded-md bg-card hover:bg-canvas border border-sand-border text-ink font-mono text-xs font-medium flex items-center gap-1 transition-colors">
-            <span class="material-symbols-outlined text-[15px]">replay</span>
-            <span>Reset</span>
-          </button>
-          <button id="btn-toggle-sim" onclick="toggleSprintSimulation()" class="h-9 px-4 rounded-md bg-[#244B39] hover:bg-[#1B382B] text-white font-mono text-xs font-medium flex items-center gap-1.5 transition-colors shadow-xs">
-            <span id="sim-toggle-icon" class="material-symbols-outlined text-[16px]">play_arrow</span>
-            <span id="sim-toggle-text">Play Cadence Auto-Run</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="p-6 rounded-xl bg-card border border-sand-border shadow-xs flex flex-col gap-6">
-        <div class="p-4 rounded-lg bg-canvas-warm/70 border border-sand-border flex flex-col gap-3.5">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-sand-border">
-            <div class="flex flex-col sm:flex-row sm:items-center gap-2">
-              <span class="font-mono text-xs uppercase font-semibold text-ink flex items-center gap-1 shrink-0">
-                <span class="material-symbols-outlined text-[15px] text-terracotta">tune</span>
-                Squad Baseline Scale:
-              </span>
-              <div class="flex items-center gap-1 p-0.5 rounded-md bg-card border border-sand-border">
-                <button id="cap-btn-1" onclick="setSquadScale(1)" class="cap-btn px-2.5 py-1 rounded text-ink-muted font-mono text-xs font-medium transition-colors hover:text-ink">1 Squad (48 SP)</button>
-                <button id="cap-btn-3" onclick="setSquadScale(3)" class="cap-btn px-2.5 py-1 rounded bg-ink text-canvas font-mono text-xs font-semibold transition-colors">3 Squads (150 SP)</button>
-                <button id="cap-btn-5" onclick="setSquadScale(5)" class="cap-btn px-2.5 py-1 rounded text-ink-muted font-mono text-xs font-medium transition-colors hover:text-ink">5 Squads (240 SP)</button>
-              </div>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <span id="engine-baseline-indicator" class="px-2.5 py-0.5 rounded-full bg-sage-light border border-sage/20 font-mono text-xs font-semibold text-sage flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-sage"></span> Baseline: 150 SP Target · 0% Spillover SLA</span>
-            </div>
-          </div>
-
-          <!-- Day Buttons -->
-          <div class="flex items-center justify-between gap-2 overflow-x-auto pb-1">
-            <div class="flex items-center gap-1.5">
-              <button id="btn-d1" onclick="selectDay(1)" class="day-btn h-9 px-3 rounded-md bg-terracotta text-canvas font-mono text-xs font-semibold shadow-xs transition-colors">D1</button>
-              <button id="btn-d2" onclick="selectDay(2)" class="day-btn h-9 px-3 rounded-md bg-card hover:bg-canvas-warm text-ink border border-sand-border font-mono text-xs transition-colors">D2</button>
-              <button id="btn-d3" onclick="selectDay(3)" class="day-btn h-9 px-3 rounded-md bg-card hover:bg-canvas-warm text-ink border border-sand-border font-mono text-xs transition-colors">D3</button>
-              <button id="btn-d4" onclick="selectDay(4)" class="day-btn h-9 px-3 rounded-md bg-card hover:bg-canvas-warm text-ink border border-sand-border font-mono text-xs transition-colors">D4</button>
-              <button id="btn-d5" onclick="selectDay(5)" class="day-btn h-9 px-3 rounded-md bg-card hover:bg-canvas-warm text-ink border border-sand-border font-mono text-xs transition-colors">D5</button>
-              <button id="btn-d6" onclick="selectDay(6)" class="day-btn h-9 px-3 rounded-md bg-card hover:bg-canvas-warm text-ink border border-sand-border font-mono text-xs transition-colors">D6</button>
-              <button id="btn-d7" onclick="selectDay(7)" class="day-btn h-9 px-3 rounded-md bg-card hover:bg-canvas-warm text-ink border border-sand-border font-mono text-xs transition-colors">D7</button>
-              <button id="btn-d8" onclick="selectDay(8)" class="day-btn h-9 px-3 rounded-md bg-card hover:bg-canvas-warm text-ink border border-sand-border font-mono text-xs transition-colors">D8</button>
-              <button id="btn-d9" onclick="selectDay(9)" class="day-btn h-9 px-3 rounded-md bg-card hover:bg-canvas-warm text-ink border border-sand-border font-mono text-xs transition-colors">D9</button>
-              <button id="btn-d10" onclick="selectDay(10)" class="day-btn h-9 px-3 rounded-md bg-card hover:bg-canvas-warm text-ink border border-sand-border font-mono text-xs transition-colors">D10</button>
-            </div>
-            <span id="cadence-timebox-label" class="hidden md:inline font-mono text-xs text-ink-muted">10-Day Timebox · 150 SP Baseline</span>
-          </div>
-
-          <!-- Slider -->
-          <div class="flex flex-col gap-1.5 pt-1">
-            <div class="flex items-center justify-between text-xs font-mono">
-              <span class="flex items-center gap-1 font-semibold text-terracotta">
-                <span class="material-symbols-outlined text-[14px]">linear_scale</span>
-                Interactive Burndown Scrubber
-              </span>
-              <span id="slider-day-indicator" class="font-medium text-ink">Timeline: Day 1 (Commitment &amp; DoR)</span>
-            </div>
-            <input type="range" id="sprint-slider" min="1" max="10" step="1" value="1" oninput="onSliderInput(this.value)" class="sprint-slider w-full" aria-label="Sprint Day Timeline Scrubber">
-            <div class="flex justify-between text-xs font-mono text-ink-muted px-1 select-none">
-              <span>Day 1 (Kickoff 100%)</span>
-              <span>Day 3 (~88%)</span>
-              <span class="text-terracotta font-semibold">Day 5 (Mid-Check ~55%)</span>
-              <span>Day 8 (~20%)</span>
-              <span class="text-sage font-semibold">Day 10 (0 SP Spillover)</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Metric Quad -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5">
-          <div class="p-3.5 rounded-lg bg-canvas-warm/60 border border-sand-border flex flex-col justify-between">
-            <span class="font-mono text-xs uppercase tracking-wider text-ink-muted">Story Points Left</span>
-            <div class="flex items-baseline gap-1.5 my-1.5">
-              <span id="counter-sp-left" class="font-serif text-2xl font-medium text-ink">150</span>
-              <span id="counter-sp-total-denom" class="font-mono text-xs text-ink-muted">/ 150 SP</span>
-            </div>
-            <span id="counter-sp-sub" class="font-mono text-xs text-terracotta font-medium">0 SP Completed</span>
-          </div>
-
-          <div class="p-3.5 rounded-lg bg-canvas-warm/60 border border-sand-border flex flex-col justify-between">
-            <span class="font-mono text-xs uppercase tracking-wider text-ink-muted">SP Burn Progress</span>
-            <div class="flex items-baseline gap-1 my-1.5">
-              <span id="counter-pct-burned" class="font-serif text-2xl font-medium text-ink">0%</span>
-            </div>
-            <div class="w-full bg-sand-border h-1.5 rounded-full overflow-hidden">
-              <div id="counter-progress-bar" class="bg-[#244B39] h-full transition-all duration-300" style="width: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="p-3.5 rounded-lg bg-canvas-warm/60 border border-sand-border flex flex-col justify-between">
-            <span class="font-mono text-xs uppercase tracking-wider text-ink-muted">Velocity Pace</span>
-            <div class="flex items-center gap-1.5 my-1.5">
-              <span class="w-2 h-2 rounded-full bg-sage"></span>
-              <span id="counter-pace" class="font-mono text-sm font-semibold text-ink">On Track</span>
-            </div>
-            <span id="counter-pace-sub" class="font-mono text-xs text-sage font-medium">0 Spillover Forecast</span>
-          </div>
-
-          <div class="p-3.5 rounded-lg bg-canvas-warm/60 border border-sand-border flex flex-col justify-between">
-            <span class="font-mono text-xs uppercase tracking-wider text-ink-muted">Blocker SLA (&lt;24h)</span>
-            <div class="flex items-center gap-1.5 my-1.5">
-              <span id="counter-blockers" class="font-serif text-2xl font-medium text-ink">0</span>
-              <span class="font-mono text-xs text-ink-muted">Active</span>
-            </div>
-            <span id="counter-blocker-sub" class="font-mono text-xs text-sage font-medium">100% Cleared Under 24h</span>
-          </div>
-        </div>
-
-        <!-- Burndown Chart + Detail Card -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div class="lg:col-span-5 p-4 rounded-lg bg-canvas-warm/70 border border-sand-border flex flex-col justify-between gap-3">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-1.5">
-                <span class="material-symbols-outlined text-sage text-[18px]">show_chart</span>
-                <span class="font-mono text-xs uppercase tracking-wider text-ink font-semibold">Real-Time Burndown</span>
-              </div>
-              <span id="burndown-status-tag" class="px-2 py-0.5 rounded-full bg-sage-light border border-sage/25 font-mono text-xs font-semibold text-[#244B39]">0% BURNED</span>
-            </div>
-
-            <div class="w-full h-52 relative flex items-center justify-center bg-card rounded-md p-2 border border-sand-border">
-              <svg id="sprint-burndown-svg" viewBox="0 0 400 160" class="w-full h-full overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="burn-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2F5E48" stop-opacity="0.22"></stop><stop offset="100%" stop-color="#2F5E48" stop-opacity="0.0"></stop></linearGradient>
-                </defs>
-                <text x="4" y="24" fill="#8C93A0" font-family="JetBrains Mono" font-size="9" id="svg-grid-top">150SP</text>
-                <text x="4" y="65" fill="#8C93A0" font-family="JetBrains Mono" font-size="9" id="svg-grid-midhigh">100SP</text>
-                <text x="4" y="105" fill="#8C93A0" font-family="JetBrains Mono" font-size="9" id="svg-grid-midlow">50SP</text>
-                <text x="6" y="142" fill="#8C93A0" font-family="JetBrains Mono" font-size="9">0SP</text>
-
-                <line x1="30" y1="20" x2="385" y2="20" stroke="#E6E1D6" stroke-dasharray="3 3"></line>
-                <line x1="30" y1="60" x2="385" y2="60" stroke="#E6E1D6" stroke-dasharray="3 3"></line>
-                <line x1="30" y1="100" x2="385" y2="100" stroke="#E6E1D6" stroke-dasharray="3 3"></line>
-                <line x1="30" y1="140" x2="385" y2="140" stroke="#D5CEC2" stroke-width="1.2"></line>
-
-                <line x1="30" y1="20" x2="385" y2="140" stroke="#B8B2A6" stroke-dasharray="4 4" stroke-width="1.4"></line>
-                <text x="250" y="105" fill="#8C93A0" font-family="JetBrains Mono" font-size="8" font-style="italic">Ideal Guideline</text>
-
-                <path id="burndown-ghost-path" d="M 30 20 L 69 27 L 108 34 L 148 55 L 187 74 L 227 92 L 266 105 L 306 118 L 345 133 L 385 140" stroke="#2F5E48" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.3"></path>
-
-                <polygon id="burndown-area" points="30,20 30,140 30,140" fill="url(#burn-grad)"></polygon>
-                <polyline id="burndown-realized-line" points="30,20" stroke="#244B39" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"></polyline>
-
-                <circle id="day-node-pulse" cx="30" cy="20" r="8" fill="none" stroke="#2F5E48" stroke-width="2" opacity="0.4"></circle>
-                <circle id="day-node" cx="30" cy="20" r="5" fill="#2F5E48" stroke="#FFFFFF" stroke-width="2"></circle>
-
-                <g id="day-node-badge" transform="translate(30, 20)">
-                  <rect x="-28" y="-26" width="56" height="18" rx="3" fill="#1F242D"></rect>
-                  <text id="day-node-text" x="0" y="-14" fill="#FAF8F5" font-family="JetBrains Mono" font-size="9" font-weight="bold" text-anchor="middle">150 SP</text>
-                </g>
-              </svg>
-            </div>
-            <div class="flex items-center justify-between font-mono text-xs text-ink-muted pt-1">
-              <span id="footer-sp-d1" class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span> Day 1 (150 SP)</span>
-              <span id="footer-sp-d5" class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-sage"></span> Day 5 Mid-Sprint</span>
-              <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-sage"></span> Day 10 (0 SP)</span>
-            </div>
-          </div>
-
-          <div class="lg:col-span-7 p-5 rounded-lg bg-card border border-sand-border flex flex-col justify-between gap-4">
-            <div class="flex flex-col gap-2">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span id="cadence-day-badge" class="px-2.5 py-0.5 rounded-full bg-sage-light border border-sage/30 font-mono text-xs font-semibold text-[#244B39] uppercase">DAY 1: SPRINT COMMITMENT &amp; DOR</span>
-                  <span id="cadence-phase-badge" class="px-2 py-0.5 rounded-full bg-canvas-warm font-mono text-xs text-ink-muted">Phase: Inception &amp; Commit</span>
-                </div>
-                <span id="cadence-sp-badge" class="px-2.5 py-0.5 rounded-full bg-sage-light text-sage font-mono text-xs font-semibold">150 SP Remaining</span>
-              </div>
-              <h3 id="cadence-headline" class="font-serif text-xl font-normal text-ink tracking-tight mt-1">DoR Gate Enforced &amp; Sprint Backlog Locked</h3>
-              <p id="cadence-description" class="text-sm text-ink-muted leading-relaxed">Every story admitted into the sprint must have fully signed-off acceptance criteria, Figma mocks, and documented API payload contracts. Unready dependencies are rejected before planning concludes.</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-              <div class="p-3 rounded-md bg-canvas-warm/70 border border-sand-border flex flex-col">
-                <span class="font-mono text-xs uppercase text-ink-muted flex items-center gap-1">
-                  <span class="material-symbols-outlined text-[13px] text-terracotta">event_repeat</span> Key Ceremony
-                </span>
-                <span id="cadence-ceremony" class="font-mono text-xs font-medium text-ink mt-1">Sprint Planning Part I &amp; II</span>
-              </div>
-              <div class="p-3 rounded-md bg-canvas-warm/70 border border-sand-border flex flex-col">
-                <span class="font-mono text-xs uppercase text-ink-muted flex items-center gap-1">
-                  <span class="material-symbols-outlined text-[13px] text-terracotta">check_circle</span> Balaji's Key Action
-                </span>
-                <span id="cadence-action" class="font-mono text-xs font-medium text-ink mt-1">Fist-of-Five Confidence Polling</span>
-              </div>
-              <div class="p-3 rounded-md bg-canvas-warm/70 border border-sand-border flex flex-col">
-                <span class="font-mono text-xs uppercase text-ink-muted flex items-center gap-1">
-                  <span class="material-symbols-outlined text-[13px] text-terracotta">inventory_2</span> Tangible Artifact
-                </span>
-                <span id="cadence-artifact" class="font-mono text-xs font-medium text-ink mt-1">Committed Sprint Backlog (150 SP)</span>
-              </div>
-            </div>
-
-            <div class="p-3 rounded-md bg-sage-light/60 border border-sage/25 flex items-center gap-2 text-sage mt-1">
-              <span class="material-symbols-outlined text-[18px] shrink-0">verified</span>
-              <span id="cadence-proof" class="font-mono text-xs font-semibold leading-tight">100% Stories Comply with DoR Before Sprint Kickoff</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6 Production SaaS Section -->
-  <section id="saas-stack" class="py-14 px-5 lg:px-8 border-b border-sand-border/80 relative overflow-hidden">
-    <div class="max-w-7xl mx-auto flex flex-col gap-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <span class="font-mono text-xs text-[#244B39] font-semibold">Built &amp; shipped in production</span>
-          <h2 class="font-serif text-2xl lg:text-3xl font-normal text-ink tracking-tight mt-1">Production SaaS &amp; Agile Engineering Stack</h2>
-          <p class="text-sm text-ink-muted max-w-2xl mt-1 leading-relaxed">
-            Tools I engineered to remove delivery bottlenecks, run SAFe® PI planning, and host real-time retrospectives over WebSockets.
-          </p>
-        </div>
-        <div class="flex flex-wrap items-center gap-1 p-1 rounded-md bg-canvas-warm border border-sand-border">
-          <button type="button" aria-pressed="true" class="saas-tab px-3 py-1.5 rounded text-xs font-mono font-semibold bg-[#244B39] text-white transition-colors" onclick="filterSaaS('all', this)">All 9 Systems</button>
-          <button type="button" aria-pressed="false" class="saas-tab px-3 py-1.5 rounded text-xs font-mono font-medium text-ink-muted hover:text-ink transition-colors" onclick="filterSaaS('agile', this)">Agile &amp; SAFe® (4)</button>
-          <button type="button" aria-pressed="false" class="saas-tab px-3 py-1.5 rounded text-xs font-mono font-medium text-ink-muted hover:text-ink transition-colors" onclick="filterSaaS('genai', this)">GenAI &amp; Specs (2)</button>
-          <button type="button" aria-pressed="false" class="saas-tab px-3 py-1.5 rounded text-xs font-mono font-medium text-ink-muted hover:text-ink transition-colors" onclick="filterSaaS('product', this)">Full-Stack &amp; 3D (3)</button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- 1: Career Portal -->
-        <div class="saas-card cursor-pointer p-5 rounded-lg bg-card border border-sand-border hover:border-terracotta shadow-xs flex flex-col justify-between transition-all group" data-category="agile" onclick="openSaaSModal('career-portal')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSaaSModal('career-portal');}">
-          <div class="flex flex-col gap-3">
-            <div class="flex items-center justify-between">
-              <span class="px-2 py-0.5 rounded-full bg-canvas-warm border border-sand-border font-mono text-xs text-ink-muted uppercase">Enterprise CRM</span>
-              <span class="font-mono text-xs text-ink-muted">58+ Live Roles</span>
-            </div>
-            <div class="h-12 bg-canvas-warm/70 rounded border border-sand-border-subtle p-1.5 flex gap-1.5 select-none">
-              <div class="flex-1 bg-card rounded p-1 flex flex-col gap-1 border border-sand-border">
-                <div class="w-8 h-1 bg-terracotta/40 rounded-full"></div>
-                <div class="w-5 h-1 bg-sand-border rounded-full"></div>
-              </div>
-              <div class="flex-1 bg-card rounded p-1 flex flex-col gap-1 border border-sand-border">
-                <div class="w-6 h-1 bg-sage/50 rounded-full"></div>
-              </div>
-              <div class="flex-1 bg-card rounded p-1 flex flex-col gap-1 border border-sand-border">
-                <div class="w-7 h-1 bg-ink/30 rounded-full"></div>
-              </div>
-            </div>
-            <div>
-              <h3 class="font-serif text-lg font-medium text-ink group-hover:text-terracotta transition-colors">Scrum Master Career Portal &amp; 58+ Role CRM</h3>
-              <p class="text-xs text-ink-muted leading-relaxed mt-1">
-                Automated Section 44ADA $40k-$75k tax calculation shields, team Retro Studio, and integrated VC startup hiring directory.
-              </p>
-            </div>
-          </div>
-          <div class="pt-4 mt-3 flex items-center justify-between border-t border-sand-border text-xs">
-            <span class="flex items-center gap-1.5 font-mono text-sage font-medium text-xs"><span class="w-1.5 h-1.5 rounded-full bg-sage"></span> Operational</span>
-            <span class="font-mono text-ink-muted group-hover:text-terracotta flex items-center gap-1 transition-colors">Inspect System →</span>
-          </div>
-        </div>
-
-        <!-- 2: BalaBoard -->
-        <div class="saas-card cursor-pointer p-5 rounded-lg bg-card border border-sand-border hover:border-terracotta shadow-xs flex flex-col justify-between transition-all group" data-category="agile" onclick="openSaaSModal('balaboard')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSaaSModal('balaboard');}">
-          <div class="flex flex-col gap-3">
-            <div class="flex items-center justify-between">
-              <span class="px-2 py-0.5 rounded-full bg-canvas-warm border border-sand-border font-mono text-xs text-ink-muted uppercase">Agile Ceremony Canvas</span>
-              <span class="font-mono text-xs text-forest font-semibold">React 19 • TS</span>
-            </div>
-            <div class="h-12 bg-canvas-warm/70 rounded border border-sand-border-subtle p-2 flex items-center justify-between select-none font-mono text-xs">
-              <div class="flex items-center gap-1.5 text-ink">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>8 Frameworks</span>
-              </div>
-              <div class="px-1.5 py-0.5 rounded bg-forest/10 text-forest font-semibold">Web Audio Synth</div>
-            </div>
-            <div>
-              <h3 class="font-serif text-lg font-medium text-ink group-hover:text-terracotta transition-colors">BalaBoard Agile Retrospective Studio</h3>
-              <p class="text-xs text-ink-muted leading-relaxed mt-1">
-                Enterprise ceremony facilitation suite with 8 agile frameworks (Sailboat, 4Ls, DAKI), interactive drag-and-drop sticky notes, dot voting, Web Audio timer chimes, and Jira CSV export.
-              </p>
-            </div>
-          </div>
-          <div class="pt-4 mt-3 flex items-center justify-between border-t border-sand-border text-xs">
-            <span class="flex items-center gap-1.5 font-mono text-sage font-medium text-xs"><span class="w-1.5 h-1.5 rounded-full bg-sage"></span> Production Suite</span>
-            <span class="font-mono text-ink-muted group-hover:text-terracotta flex items-center gap-1 transition-colors">Inspect System →</span>
-          </div>
-        </div>
-
-        <!-- 3: SpecForge AI -->
-        <div class="saas-card cursor-pointer p-5 rounded-lg bg-card border border-sand-border hover:border-terracotta shadow-xs flex flex-col justify-between transition-all group" data-category="genai" onclick="openSaaSModal('specforge')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSaaSModal('specforge');}">
-          <div class="flex flex-col gap-3">
-            <div class="flex items-center justify-between">
-              <span class="px-2 py-0.5 rounded-full bg-canvas-warm border border-sand-border font-mono text-xs text-ink-muted uppercase">Enterprise AI &amp; BDD</span>
-              <span class="font-mono text-xs text-forest font-semibold">React 19 • TS</span>
-            </div>
-            <div class="h-12 bg-canvas-warm/70 rounded border border-sand-border-subtle p-2 flex items-center justify-between select-none">
-              <div class="flex items-center gap-1.5 font-mono text-xs text-ink">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>INVEST 94/100</span>
-              </div>
-              <div class="px-1.5 py-0.5 rounded bg-forest/10 text-forest font-mono text-xs font-semibold">Gherkin BDD</div>
-            </div>
-            <div>
-              <h3 class="font-serif text-lg font-medium text-ink group-hover:text-terracotta transition-colors">SpecForge AI Requirement Diagnostic Studio</h3>
-              <p class="text-xs text-ink-muted leading-relaxed mt-1">
-                Dismantles sprint spillover by catching requirement blind spots before engineers write code. Evaluates INVEST compliance, scans negative edge cases, and synthesizes BDD Gherkin test suites.
-              </p>
-            </div>
-          </div>
-          <div class="pt-4 mt-3 flex items-center justify-between border-t border-sand-border text-xs">
-            <span class="flex items-center gap-1.5 font-mono text-sage font-medium text-xs"><span class="w-1.5 h-1.5 rounded-full bg-sage"></span> Production Ready</span>
-            <span class="font-mono text-ink-muted group-hover:text-terracotta flex items-center gap-1 transition-colors">Inspect System →</span>
-          </div>
-        </div>
-
-        <!-- 4: AppTracker Pro CRM -->
-        <div class="saas-card cursor-pointer p-5 rounded-lg bg-card border border-sand-border hover:border-terracotta shadow-xs flex flex-col justify-between transition-all group" data-category="agile" onclick="openSaaSModal('apptracker')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSaaSModal('apptracker');}">
-          <div class="flex flex-col gap-3">
-            <div class="flex items-center justify-between">
-              <span class="px-2 py-0.5 rounded-full bg-canvas-warm border border-sand-border font-mono text-xs text-ink-muted uppercase">Enterprise Recruitment CRM</span>
-              <span class="font-mono text-xs text-forest font-semibold">React 19 • TS</span>
-            </div>
-            <div class="h-12 bg-canvas-warm/70 rounded border border-sand-border-subtle p-2 flex items-center justify-between select-none font-mono text-xs">
-              <div class="flex items-center gap-1.5 text-ink">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>77 Verified Roles</span>
-              </div>
-              <div class="px-1.5 py-0.5 rounded bg-forest/10 text-forest font-semibold">⌘K • Drag &amp; Drop</div>
-            </div>
-            <div>
-              <h3 class="font-serif text-lg font-medium text-ink group-hover:text-terracotta transition-colors">AppTracker Pro Enterprise Pipeline CRM</h3>
-              <p class="text-xs text-ink-muted leading-relaxed mt-1">
-                Full-featured recruiting pipeline suite managing 77 verified roles with 6-stage drag-and-drop Kanban, live conversion telemetry, privacy lock for screen-sharing, and ⌘K Spotlight.
-              </p>
-            </div>
-          </div>
-          <div class="pt-4 mt-3 flex items-center justify-between border-t border-sand-border text-xs">
-            <span class="flex items-center gap-1.5 font-mono text-sage font-medium text-xs"><span class="w-1.5 h-1.5 rounded-full bg-sage"></span> Production Suite</span>
-            <span class="font-mono text-ink-muted group-hover:text-terracotta flex items-center gap-1 transition-colors">Inspect System →</span>
-          </div>
-        </div>
-
-        <!-- 5: BalaGPT -->
-        <div class="saas-card cursor-pointer p-5 rounded-lg bg-card border border-sand-border hover:border-terracotta shadow-xs flex flex-col justify-between transition-all group" data-category="genai" onclick="openSaaSModal('balagpt')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSaaSModal('balagpt');}">
-          <div class="flex flex-col gap-3">
-            <div class="flex items-center justify-between">
-              <span class="px-2 py-0.5 rounded-full bg-canvas-warm border border-sand-border font-mono text-xs text-ink-muted uppercase">GenAI Platform</span>
-              <span class="font-mono text-xs text-ink-muted">Llama-3.3 70B</span>
-            </div>
-            <div class="h-12 bg-canvas-warm/70 rounded border border-sand-border-subtle p-2 flex items-center justify-between font-mono text-xs text-ink-muted select-none">
-              <span>prompt: parse_dor.ts</span>
-              <span class="text-terracotta font-semibold">820 tps</span>
-            </div>
-            <div>
-              <h3 class="font-serif text-lg font-medium text-ink group-hover:text-terracotta transition-colors">BalaGPT Personal AI SaaS</h3>
-              <p class="text-xs text-ink-muted leading-relaxed mt-1">
-                Ultra-fast AI copilot with Groq Llama-3.3 70B streaming, Node 22 native SQLite vector persistence, and PDF sprint spec parsing.
-              </p>
-            </div>
-          </div>
-          <div class="pt-4 mt-3 flex items-center justify-between border-t border-sand-border text-xs">
-            <span class="flex items-center gap-1.5 font-mono text-sage font-medium text-xs"><span class="w-1.5 h-1.5 rounded-full bg-sage"></span> 820 tps</span>
-            <span class="font-mono text-ink-muted group-hover:text-terracotta flex items-center gap-1 transition-colors">Inspect System →</span>
-          </div>
-        </div>
-
-        <!-- 6: SlotCraft Health Queue SaaS -->
-        <div class="saas-card cursor-pointer p-5 rounded-lg bg-card border border-sand-border hover:border-terracotta shadow-xs flex flex-col justify-between transition-all group" data-category="product" onclick="openSaaSModal('slotcraft')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSaaSModal('slotcraft');}">
-          <div class="flex flex-col gap-3">
-            <div class="flex items-center justify-between">
-              <span class="px-2 py-0.5 rounded-full bg-canvas-warm border border-sand-border font-mono text-xs text-ink-muted uppercase">Healthcare &amp; Queue SaaS</span>
-              <span class="font-mono text-xs text-forest font-semibold">Next.js 16 • SQLite</span>
-            </div>
-            <div class="h-12 bg-canvas-warm/70 rounded border border-sand-border-subtle p-2 flex items-center justify-between font-mono text-xs select-none">
-              <div class="flex items-center gap-1.5 text-ink">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>Zero-Wait Token Queue</span>
-              </div>
-              <span class="text-terracotta font-semibold">0ms Local Latency</span>
-            </div>
-            <div>
-              <h3 class="font-serif text-lg font-medium text-ink group-hover:text-terracotta transition-colors">SlotCraft Smart Appointment &amp; Queue SaaS</h3>
-              <p class="text-xs text-ink-muted leading-relaxed mt-1">
-                Zero-cloud-fee clinic management suite built for private OPDs. Features real-time self-service token tracking, 80mm POS thermal slips, receptionist caller desk, doctor consult room, and lobby TV display.
-              </p>
-            </div>
-          </div>
-          <div class="pt-4 mt-3 flex items-center justify-between border-t border-sand-border text-xs">
-            <span class="flex items-center gap-1.5 font-mono text-sage font-medium text-xs"><span class="w-1.5 h-1.5 rounded-full bg-sage"></span> Production Suite</span>
-            <span class="font-mono text-ink-muted group-hover:text-terracotta flex items-center gap-1 transition-colors">Inspect System →</span>
-          </div>
-        </div>
-
-        <!-- 7: Apex Agile (Jira Evolution) -->
-        <div class="saas-card cursor-pointer p-5 rounded-lg bg-card border border-sand-border hover:border-terracotta shadow-xs flex flex-col justify-between transition-all group" data-category="agile" onclick="openSaaSModal('apex-agile')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSaaSModal('apex-agile');}">
-          <div class="flex flex-col gap-3">
-            <div class="flex items-center justify-between">
-              <span class="px-2 py-0.5 rounded-full bg-canvas-warm border border-sand-border font-mono text-xs text-ink-muted uppercase">Agile Delivery &amp; Jira Engine</span>
-              <span class="font-mono text-xs text-forest font-semibold">Next.js 16 • SQLite</span>
-            </div>
-            <div class="h-12 bg-canvas-warm/70 rounded border border-sand-border-subtle p-2 flex items-center justify-between font-mono text-xs select-none">
-              <div class="flex items-center gap-1.5 text-ink">
-                <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
-                <span>Sub-50ms Jira Engine</span>
-              </div>
-              <span class="text-terracotta font-semibold">Live on Vercel</span>
-            </div>
-            <div>
-              <h3 class="font-serif text-lg font-medium text-ink group-hover:text-terracotta transition-colors">Apex Agile — High-Performance Jira Alternative</h3>
-              <p class="text-xs text-ink-muted leading-relaxed mt-1">
-                Sub-50ms delivery engine with Jira 3-tier hierarchy (Epics → Stories/Bugs/Tasks → Subtasks), sprint incomplete rollover ceremonies, real-time JQL query parser, 1-click executive CAB release notes generator, and Live Daily Standup Mode.
-              </p>
-            </div>
-          </div>
-          <div class="pt-4 mt-3 flex items-center justify-between border-t border-sand-border text-xs">
-            <span class="flex items-center gap-1.5 font-mono text-sage font-medium text-xs"><span class="w-1.5 h-1.5 rounded-full bg-sage"></span> Live Production</span>
-            <span class="font-mono text-ink-muted group-hover:text-terracotta flex items-center gap-1 transition-colors">Inspect System →</span>
-          </div>
-        </div>
-
-        <!-- 8: Sri Sai Satcharitra Holy Reader & Meditation Suite -->
-        <div class="saas-card cursor-pointer p-5 rounded-lg bg-card border border-sand-border hover:border-terracotta shadow-xs flex flex-col justify-between transition-all group" data-category="product" onclick="openSaaSModal('sai-satcharitra')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSaaSModal('sai-satcharitra');}">
-          <div class="flex flex-col gap-3">
-            <div class="flex items-center justify-between">
-              <span class="px-2 py-0.5 rounded-full bg-canvas-warm border border-sand-border font-mono text-xs text-ink-muted uppercase">PWA &amp; Cross-Platform Suite</span>
-              <span class="font-mono text-xs text-forest font-semibold">PWA • Web Audio</span>
-            </div>
-            <div class="h-12 bg-canvas-warm/70 rounded border border-sand-border-subtle p-2 flex items-center justify-between font-mono text-xs select-none">
-              <div class="flex items-center gap-1.5 text-ink">
-                <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-                <span>100% Offline (51 Ch.)</span>
-              </div>
-              <span class="text-terracotta font-semibold">Android APK • PWA</span>
-            </div>
-            <div>
-              <h3 class="font-serif text-lg font-medium text-ink group-hover:text-terracotta transition-colors">Sri Sai Satcharitra Holy Reader &amp; Meditation Suite</h3>
-              <p class="text-xs text-ink-muted leading-relaxed mt-1">
-                Complete 51-chapter offline holy literature reader with Web Audio synthesized Tanpura meditation drone, temple bell chimes, 7-day Saptah Parayan schedule, and Wi-Fi Cross-Device Auto-Sync.
-              </p>
-            </div>
-          </div>
-          <div class="pt-4 mt-3 flex items-center justify-between border-t border-sand-border text-xs">
-            <span class="flex items-center gap-1.5 font-mono text-sage font-medium text-xs"><span class="w-1.5 h-1.5 rounded-full bg-sage"></span> Production Live</span>
-            <span class="font-mono text-ink-muted group-hover:text-terracotta flex items-center gap-1 transition-colors">Inspect System →</span>
-          </div>
-        </div>
-
-        <!-- 9: 3D Clash Village Portfolio -->
-        <div class="saas-card cursor-pointer p-5 rounded-lg bg-card border border-sand-border hover:border-terracotta shadow-xs flex flex-col justify-between transition-all group" data-category="product" onclick="openSaaSModal('clash-3d')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSaaSModal('clash-3d');}">
-          <div class="flex flex-col gap-3">
-            <div class="flex items-center justify-between">
-              <span class="px-2 py-0.5 rounded-full bg-canvas-warm border border-sand-border font-mono text-xs text-ink-muted uppercase">Interactive 3D Three.js</span>
-              <span class="font-mono text-xs text-forest font-semibold">Three.js • WebGL</span>
-            </div>
-            <div class="h-12 bg-canvas-warm/70 rounded border border-sand-border-subtle p-2 flex items-center justify-between font-mono text-xs select-none">
-              <div class="flex items-center gap-1.5 text-ink">
-                <span class="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span>
-                <span>60fps WebGL Citadel</span>
-              </div>
-              <span class="text-terracotta font-semibold">3D Fly-Through</span>
-            </div>
-            <div>
-              <h3 class="font-serif text-lg font-medium text-ink group-hover:text-terracotta transition-colors">3D Clash of Clans Agile Citadel Portfolio</h3>
-              <p class="text-xs text-ink-muted leading-relaxed mt-1">
-                Gamified 3D floating village island visualizing enterprise Agile achievements. Features interactive 3D Town Hall, procedural waterfall, project buildings, obstacle discovery, and cinematic fly-through camera tours.
-              </p>
-            </div>
-          </div>
-          <div class="pt-4 mt-3 flex items-center justify-between border-t border-sand-border text-xs">
-            <span class="flex items-center gap-1.5 font-mono text-sage font-medium text-xs"><span class="w-1.5 h-1.5 rounded-full bg-sage"></span> Interactive 3D</span>
-            <span class="font-mono text-ink-muted group-hover:text-terracotta flex items-center gap-1 transition-colors">Inspect System →</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Squad ROI Calculator Section -->
-  <section id="roi-calculator" class="py-14 bg-canvas-warm/50 border-b border-sand-border/80 px-5 lg:px-8 relative overflow-hidden">
-    <div class="max-w-7xl mx-auto flex flex-col gap-6 relative">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-2 mb-1.5">
-            <span class="font-mono text-xs uppercase tracking-widest text-[#244B39] font-semibold">Executive Business Impact</span>
-            <span id="roi-burndown-sync-badge" class="px-2 py-0.5 rounded-full bg-sage-light border border-sage/20 text-sage font-mono text-xs font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">tune</span><span>Sprint Burndown Target: 150 SP / Sprint</span></span>
-          </div>
-          <h2 class="font-serif text-2xl lg:text-3xl font-normal text-ink tracking-tight">Squad Velocity &amp; ROI Delivery Calculator</h2>
-          <p class="text-sm text-ink-muted max-w-2xl mt-1 leading-relaxed">
-            Simulate quantifiable engineering return on investment generated when hiring Balaji Palani. Selecting an organization scale synchronizes both the ROI financial projections and the 10-Day Sprint Burndown baseline in real time.
-          </p>
-        </div>
-        <div class="flex items-center gap-1.5 p-1 rounded-md bg-card border border-sand-border shrink-0">
-          <button id="scale-btn-1" onclick="setSquadScale(1)" class="scale-btn px-3 py-1.5 rounded text-ink-muted font-mono text-xs font-medium transition-colors hover:text-ink">1 Squad (8 Devs · 48 SP)</button>
-          <button id="scale-btn-3" onclick="setSquadScale(3)" class="scale-btn px-3 py-1.5 rounded bg-ink text-canvas font-mono text-xs font-semibold transition-colors">3 Squads (25 Devs · 150 SP)</button>
-          <button id="scale-btn-5" onclick="setSquadScale(5)" class="scale-btn px-3 py-1.5 rounded text-ink-muted font-mono text-xs font-medium transition-colors hover:text-ink">5 Squads (40 Devs · 240 SP)</button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="p-6 rounded-lg bg-card border border-sand-border shadow-xs flex flex-col justify-between">
-          <div class="flex items-center justify-between text-ink-muted">
-            <span class="font-mono text-xs uppercase tracking-wider font-semibold">Focus Hours Reclaimed</span>
-            <span class="material-symbols-outlined text-terracotta text-[20px]">schedule</span>
-          </div>
-          <div id="calc-hours" class="font-serif text-3xl font-medium text-ink my-4">150 hrs / mo</div>
-          <p class="text-xs text-ink-muted leading-relaxed">Reclaimed developer deep focus through -30% meeting drag and streamlined standups across squads.</p>
-        </div>
-
-        <div role="button" tabindex="0" aria-expanded="false" class="tooltip-trigger relative p-6 rounded-lg bg-card border border-sand-border shadow-xs flex flex-col justify-between hover:border-terracotta transition-all cursor-pointer group" onclick="toggleVelocityTooltip(event, this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleVelocityTooltip(event,this);}">
-          <div class="flex items-center justify-between text-ink-muted">
-            <span class="font-mono text-xs uppercase tracking-wider font-semibold">Velocity Gain / Qtr</span>
-            <div class="flex items-center gap-1.5">
-              <span class="px-2 py-0.5 rounded-full bg-sage-light border border-sage/20 text-sage font-mono text-xs font-semibold flex items-center gap-1 group-hover:bg-sage group-hover:text-white transition-colors">
-                <span>Shift: Before vs After</span>
-              </span>
-            </div>
-          </div>
-          <div id="calc-velocity" class="font-serif text-3xl font-medium text-ink my-4">+108 Story Pts</div>
-          <div class="flex flex-col gap-1">
-            <p class="text-xs text-ink-muted leading-relaxed">Equivalent to shipping an extra feature epic every calendar quarter (+20% sustained velocity acceleration).</p>
-            <span class="text-xs font-mono text-terracotta font-medium group-hover:underline flex items-center gap-1 mt-1">
-              <span>View shift breakdown</span>
-              <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
-            </span>
-          </div>
-
-          <div class="velocity-tooltip absolute bottom-full left-0 mb-3 z-50 w-[350px] sm:w-[420px] max-w-[92vw] opacity-0 invisible translate-y-2 scale-95 transition-all duration-300 ease-out pointer-events-none rounded-xl bg-card text-ink p-5 shadow-sm border border-sand-border" onclick="event.stopPropagation()">
-            <div class="absolute -bottom-2 left-8 w-3.5 h-3.5 bg-card border-b border-r border-sand-border rotate-45"></div>
-            <div class="flex items-start justify-between pb-3 border-b border-sand-border">
-              <div class="flex flex-col gap-0.5">
-                <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 rounded-full bg-terracotta-light text-terracotta text-xs font-mono font-semibold uppercase tracking-wider">Enterprise ROI Shift</span>
-                  <span class="px-1.5 py-0.2 rounded-full bg-sage-light text-sage text-xs font-mono font-semibold">Zero Spillover SLA</span>
-                </div>
-                <h4 class="font-serif text-base font-normal text-ink mt-1">Squad Velocity &amp; Elite DORA: Before vs. After</h4>
-              </div>
-              <span class="text-xs font-mono text-ink-muted">ROI Shift</span>
-            </div>
-
-            <div class="mt-3 mb-2 flex items-center justify-between text-xs font-mono uppercase tracking-wider text-ink-muted font-semibold">
-              <span>Agile Flow &amp; Cadence</span>
-              <span>Sprint Impact</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5 text-xs">
-              <div class="p-3 rounded-lg bg-canvas-warm border border-sand-border flex flex-col gap-2">
-                <div class="flex items-center gap-1.5 pb-1 border-b border-sand-border">
-                  <span class="w-1.5 h-1.5 rounded-full bg-clay"></span>
-                  <span class="font-mono text-xs font-semibold text-clay uppercase">Before Balaji</span>
-                </div>
-                <div class="flex flex-col gap-1.5 text-xs leading-tight text-ink-muted">
-                  <div>
-                    <span class="block text-[9.5px] uppercase font-mono text-ink">Velocity</span>
-                    <span class="font-medium text-ink">42 SP / squad</span> (~70% commit)
-                  </div>
-                  <div>
-                    <span class="block text-[9.5px] uppercase font-mono text-ink">Spillover Drag</span>
-                    <span class="font-medium text-clay">25–40% carried over</span>
-                  </div>
-                  <div>
-                    <span class="block text-[9.5px] uppercase font-mono text-ink">Ceremony Drag</span>
-                    <span>8.5+ hrs/wk lost</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="p-3 rounded-lg bg-sage-light/60 border border-sage/30 relative flex flex-col gap-2">
-                <div class="flex items-center gap-1.5 pb-1 border-b border-sage/20">
-                  <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
-                  <span class="font-mono text-xs font-semibold text-sage uppercase">With Balaji</span>
-                </div>
-                <div class="flex flex-col gap-1.5 text-xs leading-tight text-ink-muted">
-                  <div>
-                    <span class="block text-[9.5px] uppercase font-mono text-ink">Velocity</span>
-                    <span class="font-bold text-sage">+20% to +25%</span> (+108 SP / qtr)
-                  </div>
-                  <div>
-                    <span class="block text-[9.5px] uppercase font-mono text-ink">Spillover Drag</span>
-                    <span class="font-semibold text-sage">0% Zero Spillover</span>
-                  </div>
-                  <div>
-                    <span class="block text-[9.5px] uppercase font-mono text-ink">Ceremony Drag</span>
-                    <span class="text-ink">15-min clean standups</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="pt-2.5 mt-2.5 border-t border-sand-border flex items-center justify-between text-xs font-mono">
-              <span class="text-ink-muted">Reclaimed Engineering ROI</span>
-              <span class="font-semibold text-sage">$144,000 / yr Net Flow Value</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="p-6 rounded-lg bg-card border border-sand-border shadow-xs flex flex-col justify-between">
-          <div class="flex items-center justify-between text-ink-muted">
-            <span class="font-mono text-xs uppercase tracking-wider font-semibold">Reclaimed Flow Value</span>
-            <span class="material-symbols-outlined text-sage text-[20px]">payments</span>
-          </div>
-          <div id="calc-value" class="font-serif text-3xl font-medium text-ink my-4">$144,000 / yr</div>
-          <p class="text-xs text-ink-muted leading-relaxed">Calculated at standard $80/hr enterprise blended developer loaded engineering cost baseline.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- STAR Case Studies Section -->
-  <section id="case-studies" class="py-14 px-5 lg:px-8 border-b border-sand-border/80">
-    <div class="max-w-7xl mx-auto flex flex-col gap-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <span class="font-mono text-xs text-[#244B39] font-semibold">Enterprise impact portfolio</span>
-          <h2 class="font-serif text-2xl lg:text-3xl font-normal text-ink tracking-tight mt-1">Proven Delivery Across UK BFSI, Telecom &amp; FinTech</h2>
-          <p class="text-sm text-ink-muted max-w-2xl mt-1 leading-relaxed">
-            Detailed breakdown of enterprise initiatives where architectural empathy combined with agile frameworks delivered verifiable velocity gains.
-          </p>
-        </div>
-        <div class="flex flex-wrap items-center gap-1 p-1 rounded-md bg-canvas-warm border border-sand-border shrink-0">
-          <button type="button" aria-pressed="true" class="case-tab px-3 py-1.5 rounded text-xs font-mono font-semibold bg-[#244B39] text-white transition-colors" onclick="filterCaseStudies('all', this)">All (3)</button>
-          <button type="button" aria-pressed="false" class="case-tab px-3 py-1.5 rounded text-xs font-mono font-medium text-ink-muted hover:text-ink transition-colors" onclick="filterCaseStudies('bfsi', this)">UK BFSI</button>
-          <button type="button" aria-pressed="false" class="case-tab px-3 py-1.5 rounded text-xs font-mono font-medium text-ink-muted hover:text-ink transition-colors" onclick="filterCaseStudies('telecom', this)">Telecom</button>
-          <button type="button" aria-pressed="false" class="case-tab px-3 py-1.5 rounded text-xs font-mono font-medium text-ink-muted hover:text-ink transition-colors" onclick="filterCaseStudies('edtech', this)">EdTech SaaS</button>
-        </div>
-      </div>
-
-      <div id="case-studies-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div data-domain="bfsi" class="case-card p-5 rounded-lg bg-card border border-sand-border shadow-xs flex flex-col justify-between">
-          <div class="flex flex-col gap-3">
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-xs text-ink-muted uppercase font-medium">MITS Global Consulting</span>
-              <span class="px-2 py-0.5 rounded-full bg-canvas-warm border border-sand-border font-mono text-xs text-ink font-semibold">UK BFSI</span>
-            </div>
-            <h3 class="font-serif text-lg font-medium text-ink mt-0.5">Open Banking PSD2 Payments Portal</h3>
-            <div class="flex flex-col gap-2 text-xs text-ink-muted pt-1 leading-relaxed">
-              <p><strong class="font-mono text-ink font-semibold">Situation:</strong> Distributed 14-engineer team struggling with high defect slippage and severe regulatory audit deadlines.</p>
-              <p><strong class="font-mono text-ink font-semibold">Action:</strong> Implemented SAFe® PI planning with Bézier dependency mapping and DoD OWASP scans.</p>
-              <p><strong class="font-mono text-ink font-semibold">Result:</strong> Delivered 3 weeks ahead of schedule; sustained 98.4% commitment predictability.</p>
-            </div>
-          </div>
-          <div class="pt-4 mt-3 flex items-center justify-between border-t border-sand-border text-xs">
-            <span class="px-2 py-0.5 rounded-full bg-sage-light text-sage border border-sage/20 font-mono font-semibold text-xs">+24% VELOCITY</span>
-            <span class="font-mono text-ink-muted">0 Audit Findings</span>
-          </div>
-        </div>
-
-        <div data-domain="telecom" class="case-card p-5 rounded-lg bg-card border border-sand-border shadow-xs flex flex-col justify-between">
-              <span class="px-2 py-0.5 rounded-full bg-canvas-warm border border-sand-border font-mono text-xs text-ink font-semibold">Verizon Telecom</span>
-            </div>
-            <h3 class="font-serif text-lg font-medium text-ink mt-0.5">5G Provisioning Orchestration Engine</h3>
-            <div class="flex flex-col gap-2 text-xs text-ink-muted pt-1 leading-relaxed">
-              <p><strong class="font-mono text-ink font-semibold">Situation:</strong> Cross-squad handoff delays between cloud backend and customer portal caused 40% sprint spillovers.</p>
-              <p><strong class="font-mono text-ink font-semibold">Action:</strong> Instituted Scrum of Scrums, mock API contract testing from Day 2, and Jira blocker escalation SLAs (&lt;24h).</p>
-              <p><strong class="font-mono text-ink font-semibold">Result:</strong> Reduced sprint spillover from 40% down to 0% across 5 consecutive releases.</p>
-            </div>
-          </div>
-          <div class="pt-4 mt-3 flex items-center justify-between border-t border-sand-border text-xs">
-            <span class="px-2 py-0.5 rounded-full bg-sage-light text-sage border border-sage/20 font-mono font-semibold text-xs">&lt; 24H BLOCKER SLA</span>
-            <span class="font-mono text-ink-muted">0 Stories Spilled</span>
-          </div>
-        </div>
-
-        <div data-domain="edtech" class="case-card p-5 rounded-lg bg-card border border-sand-border shadow-xs flex flex-col justify-between">
-          <div class="flex flex-col gap-3">
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-xs text-ink-muted uppercase font-medium">CDP360 &amp; Azure Soft Tech</span>
-              <span class="px-2 py-0.5 rounded-full bg-canvas-warm border border-sand-border font-mono text-xs text-ink font-semibold">EdTech SaaS</span>
-            </div>
-            <h3 class="font-serif text-lg font-medium text-ink mt-0.5">Multi-Tenant Assessment Cloud</h3>
-            <div class="flex flex-col gap-2 text-xs text-ink-muted pt-1 leading-relaxed">
-              <p><strong class="font-mono text-ink font-semibold">Situation:</strong> High team churn and endless requirement pivot requests from executive leadership.</p>
-              <p><strong class="font-mono text-ink font-semibold">Action:</strong> Deployed Flow Shield™ protocol, 3.5h daily deep work blocks, and structured 4-Fibonacci deck refinement poker.</p>
-              <p><strong class="font-mono text-ink font-semibold">Result:</strong> Stabilized release cycle from chaotic 45-day releases to clockwork 14-day cadence.</p>
-            </div>
-          </div>
-          <div class="pt-4 mt-3 flex items-center justify-between border-t border-sand-border text-xs">
-            <span class="px-2 py-0.5 rounded-full bg-sage-light text-sage border border-sage/20 font-mono font-semibold text-xs">14-DAY CADENCE</span>
-            <span class="font-mono text-ink-muted">Zero Dev Churn</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Dark-Ink Anchor: Compact Before / After Delivery Impact Strip -->
-      <div class="mt-6 p-6 rounded-xl bg-ink text-canvas border border-sand-border/20">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-white/10">
-          <h3 class="font-serif text-lg sm:text-xl font-normal text-canvas">Delivery Transformation: Before vs. After</h3>
-          <span class="font-mono text-xs text-sand-border">Verified across UK BFSI, Verizon Telecom &amp; SaaS</span>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4">
-          <div class="p-4 rounded-lg bg-white/5 border border-white/10 flex flex-col gap-2">
-            <span class="font-mono text-xs text-sand-border">Sprint Spillover (Verizon ART)</span>
-            <div class="flex items-center gap-2 text-xs font-mono">
-              <span class="line-through text-white/60">40% spillover</span>
-              <span class="text-white/50">→</span>
-              <span class="px-2 py-0.5 rounded bg-[#244B39] text-white font-semibold">0% across 5 releases</span>
-            </div>
-          </div>
-          <div class="p-4 rounded-lg bg-white/5 border border-white/10 flex flex-col gap-2">
-            <span class="font-mono text-xs text-sand-border">Release Cadence (EdTech SaaS)</span>
-            <div class="flex items-center gap-2 text-xs font-mono">
-              <span class="line-through text-white/60">45-day cycles</span>
-              <span class="text-white/50">→</span>
-              <span class="px-2 py-0.5 rounded bg-[#244B39] text-white font-semibold">14-day clockwork</span>
-            </div>
-          </div>
-          <div class="p-4 rounded-lg bg-white/5 border border-white/10 flex flex-col gap-2">
-            <span class="font-mono text-xs text-sand-border">Planning &amp; Blockers (UK BFSI)</span>
-            <div class="flex items-center gap-2 text-xs font-mono">
-              <span class="line-through text-white/60">High sprint drag</span>
-              <span class="text-white/50">→</span>
-              <span class="px-2 py-0.5 rounded bg-[#244B39] text-white font-semibold">-30% planning · -40% blockers</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Verified LinkedIn Leadership & Product Endorsements -->
-      <div class="mt-10 pt-8 border-t border-sand-border/80">
-        <div class="flex items-center justify-between gap-4 mb-5">
-          <span class="font-mono text-xs uppercase tracking-wider text-[#244B39] font-semibold">Verified LinkedIn Recommendations</span>
-          <a href="https://www.linkedin.com/in/balajipalani92/details/recommendations/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-ink-muted hover:text-[#244B39] underline decoration-sand-border underline-offset-4">View on LinkedIn ↗</a>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <blockquote class="p-6 rounded-xl bg-card border border-sand-border shadow-xs flex flex-col justify-between gap-4">
-            <p class="text-sm text-ink leading-relaxed italic">
-              “I hired Balaji as Scrum Master/Agile Coach across several teams and he stood out immediately. He brought a deep, practical understanding of agile, that is genuinely rare. He assessed each team’s maturity, clearly presenting to me where they were and how he’d approach supporting them, then executed on his plan. He improved how the teams worked, took ownership, and brought people with him. I’d recommend him without hesitation.”
+          <div class="md:col-span-8 flex flex-col gap-3">
+            <p class="text-base font-semibold text-ink">Raised sprint predictability from 68% to 88%+ and cut mid-sprint impediments by 40%.</p>
+            <p class="text-sm text-slateText leading-relaxed">
+              Served as Scrum Master for 3 concurrent distributed squads (Engineering, QA, DevOps, UI/UX) delivering regulated UK digital banking and payments releases. Built automated Jira DoR/DoD rules cutting planning overhead by 30%, cleared 95%+ of blockers within a 48-hour SLA, and mentored 2 junior Scrum Masters.
             </p>
-            <footer class="flex items-center justify-between pt-3 border-t border-sand-border/60 text-xs">
-              <div>
-                <div class="font-semibold text-ink">John Waterhouse</div>
-                <div class="text-ink-muted">Head of Development, Mutual Vision · Engineering &amp; QA Leader</div>
-              </div>
-              <span class="font-mono text-ink-muted">Feb 2026</span>
-            </footer>
-          </blockquote>
-          <blockquote class="p-6 rounded-xl bg-card border border-sand-border shadow-xs flex flex-col justify-between gap-4">
-            <p class="text-sm text-ink leading-relaxed italic">
-              “I really enjoyed working with Balaji across multiple scrum teams. He is organised, dependable, and has a strong practical understanding of Agile that helped the team work more effectively. He facilitated Scrum events in a way that kept them focused and engaging, brought real clarity through strong documentation and stakeholder communication... I would happily work with him again and recommend highly as the best scrum master I've worked with.”
-            </p>
-            <footer class="flex items-center justify-between pt-3 border-t border-sand-border/60 text-xs">
-              <div>
-                <div class="font-semibold text-ink">Jamie Kirk</div>
-                <div class="text-ink-muted">Lead Product Manager at Singlify</div>
-              </div>
-              <span class="font-mono text-ink-muted">Mar 2026</span>
-            </footer>
-          </blockquote>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Fractional Scrum & Free 5-Day Sprint Audit (Startups & CTOs) -->
-  <section id="sprint-audit" class="py-14 bg-canvas-warm/50 border-b border-sand-border/80 px-5 lg:px-8">
-    <div class="max-w-7xl mx-auto">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-        <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sage-light border border-sage/20 text-[#244B39] font-mono text-xs font-semibold uppercase tracking-wider mb-3">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#244B39]"></span>
-            <span>For Seed–Series B Founders &amp; CTOs (10–60 Devs)</span>
+            <div>
+              <button type="button" aria-expanded="false" aria-controls="role-1-details" class="role-toggle inline-flex items-center gap-1 text-xs font-mono font-semibold text-teal hover:text-navy transition-colors">
+                <span>View key deliverables</span>
+                <span class="material-symbols-outlined text-sm transition-transform" aria-hidden="true">expand_more</span>
+              </button>
+              <ul id="role-1-details" hidden class="mt-3 pl-4 border-l-2 border-mist flex flex-col gap-1.5 text-xs text-slateText">
+                <li>Built automated Jira, Azure DevOps &amp; Power BI dashboards for Sprint Burndown, Cycle Time, CFD, and DORA metrics.</li>
+                <li>Maintained cross-team RAID logs across client executives, shared QA/DevOps, and third-party vendors.</li>
+                <li>Coached Product Owners on weekly INVEST story slicing and relative sizing.</li>
+              </ul>
+            </div>
           </div>
-          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-ink tracking-tight">
-            Free 5-Day Sprint Health Audit &amp; Fractional Scrum
-          </h2>
-          <p class="mt-3 text-sm sm:text-base text-ink-muted leading-relaxed">
-            Scaling fast shouldn't mean founders or tech leads spend half their week chasing Jira/Linear tickets. Let me run one focused 5-day pilot for your engineering team—zero cost, zero lock-in.
+        </article>
+
+        <!-- Role 2 -->
+        <article class="py-10 grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div class="md:col-span-4 flex flex-col gap-1">
+            <h3 class="font-display text-lg font-bold text-ink">Incedo Inc</h3>
+            <p class="text-sm font-medium text-teal">Scrum Master (SAFe® Delivery) · Verizon</p>
+            <p class="font-mono text-xs text-slateText mt-1">09/2023 – 03/2024 · 10-team Agile Release Train</p>
+          </div>
+          <div class="md:col-span-8 flex flex-col gap-3">
+            <p class="text-base font-semibold text-ink">Coordinated 2 PI Planning events across 5 dependent squads, lifting predictability by 15%.</p>
+            <p class="text-sm text-slateText leading-relaxed">
+              Facilitated end-to-end Agile delivery for a 10-member cross-functional squad inside Verizon's 10-team ART. Mapped cross-train risks and architectural runway dependencies in Scrum of Scrums, maintained a rolling 2-sprint refined backlog of 20+ INVEST-ready stories, and reported bi-weekly metrics to 10+ client stakeholders.
+            </p>
+            <div>
+              <button type="button" aria-expanded="false" aria-controls="role-2-details" class="role-toggle inline-flex items-center gap-1 text-xs font-mono font-semibold text-teal hover:text-navy transition-colors">
+                <span>View key deliverables</span>
+                <span class="material-symbols-outlined text-sm transition-transform" aria-hidden="true">expand_more</span>
+              </button>
+              <ul id="role-2-details" hidden class="mt-3 pl-4 border-l-2 border-mist flex flex-col gap-1.5 text-xs text-slateText">
+                <li>Mapped cross-train risks, ROAM dependencies, and PI objectives across 5 dependent squads.</li>
+                <li>Delivered bi-weekly sprint health and predictability telemetry to 10+ Verizon client stakeholders.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Role 3 -->
+        <article class="py-10 grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div class="md:col-span-4 flex flex-col gap-1">
+            <h3 class="font-display text-lg font-bold text-ink">CDP360 Technologies Pvt Ltd</h3>
+            <p class="text-sm font-medium text-teal">Scrum Master / Agile Delivery Lead</p>
+            <p class="font-mono text-xs text-slateText mt-1">06/2022 – 07/2023 · E-commerce, EdTech &amp; FinTech</p>
+          </div>
+          <div class="md:col-span-8 flex flex-col gap-3">
+            <p class="text-base font-semibold text-ink">Delivered 6 international releases on schedule and cut spillover from 10 to under 3 stories per sprint.</p>
+            <p class="text-sm text-slateText leading-relaxed">
+              Led an 8-member cross-functional engineering and QA team across remote timezones. Standardized Jira/Trello workflows and Acceptance Criteria templates to cut mid-sprint scope creep by 30%, and used my AWS and React Native background to help squads clear CI/CD and environment bottlenecks fast.
+            </p>
+            <div>
+              <button type="button" aria-expanded="false" aria-controls="role-3-details" class="role-toggle inline-flex items-center gap-1 text-xs font-mono font-semibold text-teal hover:text-navy transition-colors">
+                <span>View key deliverables</span>
+                <span class="material-symbols-outlined text-sm transition-transform" aria-hidden="true">expand_more</span>
+              </button>
+              <ul id="role-3-details" hidden class="mt-3 pl-4 border-l-2 border-mist flex flex-col gap-1.5 text-xs text-slateText">
+                <li>Diagnosed AWS (S3, Amplify, ECS) and React Native CI/CD build delays directly with developers.</li>
+                <li>Standardized Acceptance Criteria templates across 6 international E-commerce, EdTech &amp; FinTech launches.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Role 4 -->
+        <article class="py-10 grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div class="md:col-span-4 flex flex-col gap-1">
+            <h3 class="font-display text-lg font-bold text-ink">Azure Soft Tech Solutions</h3>
+            <p class="text-sm font-medium text-steel">Frontend Developer &amp; Agile Practitioner</p>
+            <p class="font-mono text-xs text-slateText mt-1">12/2018 – 05/2022 · B.E. CSE, Anna University</p>
+          </div>
+          <div class="md:col-span-8 flex flex-col gap-3">
+            <p class="text-base font-semibold text-ink">Shipped 15+ React.js / React Native apps and automated 10+ AWS CI/CD deployments.</p>
+            <p class="text-sm text-slateText leading-relaxed">
+              Built production web and mobile applications on AWS (S3, Amplify, ECS) while practicing Planning Poker, Daily Stand-ups, and PR quality reviews. That hands-on engineering foundation is why I never treat story estimates or API blockers as abstract spreadsheet numbers.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive 10-Day Sprint Cadence -->
+    <section id="cadence" class="flex flex-col gap-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="max-w-xl">
+          <h2 class="font-display text-3xl font-bold text-ink">Inside a 10-day sprint</h2>
+          <p class="text-sm text-slateText mt-2">
+            Click through the key checkpoints I run so teams finish what they commit to without Friday fire drills.
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-          <a href="https://cal.com/balaji-uzitrw/15min" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-md bg-[#244B39] hover:bg-[#1B382B] text-white font-mono text-xs font-semibold shadow-xs transition-colors">
-            <span>Book 15-Min Audit Slot</span>
-            <span class="material-symbols-outlined text-[16px]">calendar_month</span>
+      </div>
+
+      <div class="bg-white border border-mist rounded-2xl overflow-hidden">
+        <!-- Hairline Tab Strip -->
+        <div class="grid grid-cols-5 border-b border-mist bg-mistLight/60" role="tablist" aria-label="Sprint days">
+          <button type="button" role="tab" aria-selected="true" data-day="1" class="j-day py-4 px-3 text-center border-b-2 border-teal bg-white font-mono text-xs font-semibold text-ink">Day 1</button>
+          <button type="button" role="tab" aria-selected="false" data-day="3" class="j-day py-4 px-3 text-center border-b-2 border-transparent font-mono text-xs text-slateText hover:text-ink">Day 3</button>
+          <button type="button" role="tab" aria-selected="false" data-day="5" class="j-day py-4 px-3 text-center border-b-2 border-transparent font-mono text-xs text-slateText hover:text-ink">Day 5</button>
+          <button type="button" role="tab" aria-selected="false" data-day="8" class="j-day py-4 px-3 text-center border-b-2 border-transparent font-mono text-xs text-slateText hover:text-ink">Day 8</button>
+          <button type="button" role="tab" aria-selected="false" data-day="10" class="j-day py-4 px-3 text-center border-b-2 border-transparent font-mono text-xs text-slateText hover:text-ink">Day 10</button>
+        </div>
+
+        <div class="p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-4 flex flex-col gap-4 lg:border-r lg:border-mist lg:pr-8">
+            <div class="flex items-baseline justify-between">
+              <span class="font-mono text-xs text-slateText">REMAINING</span>
+              <span id="j-left" class="font-display text-2xl font-bold text-ink tabular-nums">150 SP</span>
+            </div>
+            <div class="flex items-baseline justify-between">
+              <span class="font-mono text-xs text-slateText">COMPLETED</span>
+              <span id="j-burn" class="font-display text-2xl font-bold text-teal tabular-nums">0%</span>
+            </div>
+            <div class="w-full h-1.5 bg-mistLight rounded-full overflow-hidden mt-1">
+              <div id="j-bar" class="h-full w-1 bg-teal rounded-full transition-all"></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 flex flex-col gap-2">
+            <span id="j-label" class="font-mono text-xs text-teal font-semibold">Day 1 · Planning &amp; Readiness Gate</span>
+            <h3 id="j-title" class="font-display text-xl font-bold text-ink">Nothing enters the sprint half-baked</h3>
+            <p id="j-desc" class="text-sm text-slateText leading-relaxed">
+              Every story committed on Day 1 has signed-off acceptance criteria, finalized Figma screens, and agreed API payload contracts. Anything blocked stays out until it's ready.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Tools Built -->
+    <section id="tools" class="flex flex-col gap-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="font-display text-3xl font-bold text-ink">Tools I built for real squad problems</h2>
+          <p class="text-sm text-slateText mt-2">When off-the-shelf agile tools slowed my teams down, I wrote my own.</p>
+        </div>
+        <div class="inline-flex border-b border-mist" role="tablist" aria-label="Tool categories">
+          <button type="button" role="tab" aria-selected="true" aria-controls="j-core" class="j-tab px-4 py-2 border-b-2 border-teal text-sm font-semibold text-ink">Production Tools (6)</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="j-exp" class="j-tab px-4 py-2 border-b-2 border-transparent text-sm text-slateText hover:text-ink">Side Projects (3)</button>
+        </div>
+      </div>
+
+      <div id="j-core" role="tabpanel" class="flex flex-col gap-8">
+        <!-- 2 Flagship Projects -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article class="spotlight-card bg-white border border-mist rounded-2xl p-7 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between text-xs font-mono text-steel">
+                <span>NEXT.JS 16 · SQLITE</span>
+                <span class="text-teal font-semibold">38ms queries</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-ink">Apex Agile</h3>
+              <p class="text-sm text-slateText leading-relaxed">
+                Jira felt sluggish during live standups, so I built a sub-50ms alternative with a clean 3-tier hierarchy, real-time JQL filtering, Standup Mode, and 1-click executive CAB release notes.
+              </p>
+            </div>
+            <a href="projects/apex-agile.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-teal hover:text-navy transition-colors">
+              <span>Inspect case study</span>
+              <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <article class="spotlight-card bg-white border border-mist rounded-2xl p-7 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between text-xs font-mono text-steel">
+                <span>REACT 19 · AI BDD</span>
+                <span class="text-teal font-semibold">94/100 INVEST</span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-ink">SpecForge AI Studio</h3>
+              <p class="text-sm text-slateText leading-relaxed">
+                Catches ambiguous user stories before sprint planning by scoring INVEST readiness, surfacing missing negative edge cases, and generating clean Gherkin BDD test suites.
+              </p>
+            </div>
+            <a href="https://layyzee.github.io/scrum-master-career-portal/specforge/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-teal hover:text-navy transition-colors">
+              <span>Explore workflow</span>
+              <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+        </div>
+
+        <!-- Clean Hairline Index for the Remaining 4 -->
+        <div class="divide-y divide-mist border-t border-b border-mist">
+          <a href="https://layyzee.github.io/scrum-master-career-portal/retro-studio/" target="_blank" rel="noopener noreferrer" class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
+            <div>
+              <span class="font-display font-bold text-base text-ink group-hover:text-teal transition-colors">BalaBoard Retro Studio</span>
+              <span class="text-sm text-slateText sm:ml-3">8 retrospective formats, anonymous dot voting, and Jira CSV export.</span>
+            </div>
+            <span class="font-mono text-xs text-steel shrink-0">React 19 ↗</span>
+          </a>
+
+          <a href="https://layyzee.github.io/tracker.html" target="_blank" rel="noopener noreferrer" class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
+            <div>
+              <span class="font-display font-bold text-base text-ink group-hover:text-teal transition-colors">AppTracker Pro CRM</span>
+              <span class="text-sm text-slateText sm:ml-3">6-stage pipeline Kanban, 77 verified roles, and keyboard command palette.</span>
+            </div>
+            <span class="font-mono text-xs text-steel shrink-0">React 19 ↗</span>
+          </a>
+
+          <a href="https://balagpt.onrender.com" target="_blank" rel="noopener noreferrer" class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
+            <div>
+              <span class="font-display font-bold text-base text-ink group-hover:text-teal transition-colors">BalaGPT Personal AI</span>
+              <span class="text-sm text-slateText sm:ml-3">Local-first Llama-3.3 70B assistant with SQLite vector memory.</span>
+            </div>
+            <span class="font-mono text-xs text-steel shrink-0">Node 22 ↗</span>
+          </a>
+
+          <a href="https://github.com/layyzee/slotcraft" target="_blank" rel="noopener noreferrer" class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
+            <div>
+              <span class="font-display font-bold text-base text-ink group-hover:text-teal transition-colors">SlotCraft Queue SaaS</span>
+              <span class="text-sm text-slateText sm:ml-3">Zero-cloud-fee clinic queue system with 80mm thermal slip printing.</span>
+            </div>
+            <span class="font-mono text-xs text-steel shrink-0">Next.js 16 ↗</span>
           </a>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="p-6 rounded-xl bg-card border border-sand-border shadow-xs">
-          <div class="font-mono text-xs uppercase tracking-wider text-[#244B39] font-semibold mb-2">Days 1–2 • Workflow Audit</div>
-          <h3 class="font-serif text-xl font-medium text-ink mb-2">Spot Delivery Bottlenecks</h3>
-          <p class="text-sm text-ink-muted leading-relaxed">
-            Inspect your Jira, Linear, or GitHub Projects board to pinpoint stalled PRs, unclear acceptance criteria, and recurring sprint spillover.
-          </p>
-        </div>
-        <div class="p-6 rounded-xl bg-card border border-sand-border shadow-xs">
-          <div class="font-mono text-xs uppercase tracking-wider text-[#244B39] font-semibold mb-2">Days 3–4 • Cadence Reset</div>
-          <h3 class="font-serif text-xl font-medium text-ink mb-2">Streamline Team Rituals</h3>
-          <p class="text-sm text-ink-muted leading-relaxed">
-            Tighten standups, backlog grooming, and sprint planning so engineers stay in deep work instead of status meetings.
-          </p>
-        </div>
-        <div class="p-6 rounded-xl bg-card border border-sand-border shadow-xs">
-          <div class="font-mono text-xs uppercase tracking-wider text-terracotta font-semibold mb-2">Day 5 • Delivery Scorecard</div>
-          <h3 class="font-serif text-xl font-medium text-ink mb-2">Action Plan &amp; Optional Retainer</h3>
-          <p class="text-sm text-ink-muted leading-relaxed">
-            Receive a 1-page Velocity &amp; Risk Scorecard. Love the impact? Continue via a light Fractional Scrum retainer (10–15 hrs/wk) or full-time role.
-          </p>
-        </div>
-      </div>
-
-      <!-- Interactive 30-Second Sprint Symptom Check -->
-      <div class="mt-8 p-6 rounded-xl bg-card border border-sand-border shadow-xs">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+      <div id="j-exp" role="tabpanel" hidden class="divide-y divide-mist border-t border-b border-mist">
+        <a href="https://layyzee.github.io/sai-satcharitra-reader/" target="_blank" rel="noopener noreferrer" class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
           <div>
-            <div class="font-mono text-xs uppercase tracking-wider text-[#244B39] font-semibold">30-Second Sprint Symptom Check</div>
-            <p class="text-sm text-ink-muted mt-1">Select what's slowing your team down to pre-fill your tailored 5-day audit brief:</p>
+            <span class="font-display font-bold text-base text-ink group-hover:text-teal transition-colors">Sri Sai Satcharitra Reader</span>
+            <span class="text-sm text-slateText sm:ml-3">51-chapter offline PWA with synthesized Tanpura drone audio.</span>
           </div>
-          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-            <a id="audit-mailto-cta" href="mailto:balajinia@gmail.com?subject=5-Day%20Sprint%20Health%20Audit%20Request" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-md bg-[#244B39] hover:bg-[#1B382B] text-white font-mono text-xs font-semibold shadow-xs transition-colors">
-              <span>Send Tailored Audit Request</span>
-              <span class="material-symbols-outlined text-[16px]">mail</span>
-            </a>
-            <a href="https://cal.com/balaji-uzitrw/15min" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-md bg-card hover:bg-canvas-warm border border-sand-border hover:border-[#244B39] text-ink font-mono text-xs font-semibold shadow-xs transition-colors">
-              <span>Pick 15-Min Slot</span>
-              <span class="material-symbols-outlined text-[16px] text-[#244B39]">calendar_month</span>
-            </a>
-            <a href="https://wa.me/917540015522?text=Hi%20Balaji%2C%20I%27d%20like%20to%20book%20the%20Free%205-Day%20Sprint%20Health%20Audit%20for%20our%20team." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-md bg-card hover:bg-canvas-warm border border-sand-border hover:border-[#244B39] text-ink font-mono text-xs font-semibold shadow-xs transition-colors">
-              <span>WhatsApp 1-Click</span>
-              <span class="material-symbols-outlined text-[16px] text-[#244B39]">chat</span>
-            </a>
+          <span class="font-mono text-xs text-steel shrink-0">PWA · Web Audio ↗</span>
+        </a>
+        <a href="https://github.com/layyzee/clash_portfolio_3d" target="_blank" rel="noopener noreferrer" class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
+          <div>
+            <span class="font-display font-bold text-base text-ink group-hover:text-teal transition-colors">3D Agile Citadel Portfolio</span>
+            <span class="text-sm text-slateText sm:ml-3">60fps Three.js floating island visualizing delivery milestones.</span>
           </div>
+          <span class="font-mono text-xs text-steel shrink-0">Three.js ↗</span>
+        </a>
+        <a href="https://layyzee.github.io/scrum-master-career-portal/" target="_blank" rel="noopener noreferrer" class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
+          <div>
+            <span class="font-display font-bold text-base text-ink group-hover:text-teal transition-colors">Scrum Master Career Portal</span>
+            <span class="text-sm text-slateText sm:ml-3">58+ curated roles and Section 44ADA contractor tax calculator.</span>
+          </div>
+          <span class="font-mono text-xs text-steel shrink-0">Next.js ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 4: Recommendations (Human Voices) -->
+    <section id="recommendations" class="flex flex-col gap-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <h2 class="font-display text-3xl font-bold text-ink">From people I've shipped with</h2>
+        <a href="https://www.linkedin.com/in/balajipalani92/details/recommendations/" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-slateText hover:text-teal underline underline-offset-4">
+          Verified on LinkedIn ↗
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <blockquote class="spotlight-card bg-sandLight border border-sand rounded-2xl p-8 flex flex-col justify-between gap-6">
+          <p class="text-base text-ink leading-relaxed">
+            “He brought a deep, practical understanding of agile that is genuinely rare. He assessed each team's maturity, clearly presenting where they were and how he'd support them, then executed on his plan.”
+          </p>
+          <footer class="border-t border-sand pt-4">
+            <p class="text-sm font-semibold text-ink">John Waterhouse</p>
+            <p class="text-xs text-navy">Head of Development, Mutual Vision · Feb 2026</p>
+          </footer>
+        </blockquote>
+
+        <blockquote class="spotlight-card bg-sandLight border border-sand rounded-2xl p-8 flex flex-col justify-between gap-6">
+          <p class="text-base text-ink leading-relaxed">
+            “He facilitated Scrum events in a way that kept them focused and engaging, brought real clarity through strong documentation and stakeholder communication... the best Scrum Master I've worked with.”
+          </p>
+          <footer class="border-t border-sand pt-4">
+            <p class="text-sm font-semibold text-ink">Jamie Kirk</p>
+            <p class="text-xs text-navy">Lead Product Manager, Singlify · Mar 2026</p>
+          </footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Section 5: Honest ROI Estimator & 5-Day Sprint Audit -->
+    <section id="audit" class="grid grid-cols-1 lg:grid-cols-12 gap-10 border-t border-mist pt-16">
+      <div class="lg:col-span-6 flex flex-col gap-6">
+        <div>
+          <h2 class="font-display text-2xl font-bold text-ink">What reclaimed focus is worth</h2>
+          <p class="text-sm text-slateText mt-2">
+            Based on cutting 30% of meeting drag across squads (at an $80/hr blended engineering rate).
+          </p>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-medium text-ink">
-          <label class="flex items-center gap-2.5 p-3 min-h-[44px] rounded-lg bg-canvas-warm/60 border border-sand-border hover:border-[#244B39] cursor-pointer transition-colors">
-            <input type="checkbox" class="audit-symptom rounded text-[#244B39] focus:ring-[#244B39]" value="High sprint spillover &amp; missed release dates" onchange="updateAuditMailto()">
-            <span>High sprint spillover</span>
-          </label>
-          <label class="flex items-center gap-2.5 p-3 min-h-[44px] rounded-lg bg-canvas-warm/60 border border-sand-border hover:border-[#244B39] cursor-pointer transition-colors">
-            <input type="checkbox" class="audit-symptom rounded text-[#244B39] focus:ring-[#244B39]" value="Long standups &amp; meeting fatigue" onchange="updateAuditMailto()">
-            <span>Long standups / meetings</span>
-          </label>
-          <label class="flex items-center gap-2.5 p-3 min-h-[44px] rounded-lg bg-canvas-warm/60 border border-sand-border hover:border-[#244B39] cursor-pointer transition-colors">
-            <input type="checkbox" class="audit-symptom rounded text-[#244B39] focus:ring-[#244B39]" value="Messy Jira/Linear backlog &amp; scope creep" onchange="updateAuditMailto()">
-            <span>Messy backlog / scope creep</span>
-          </label>
-          <label class="flex items-center gap-2.5 p-3 min-h-[44px] rounded-lg bg-canvas-warm/60 border border-sand-border hover:border-[#244B39] cursor-pointer transition-colors">
-            <input type="checkbox" class="audit-symptom rounded text-[#244B39] focus:ring-[#244B39]" value="Blocked PRs &amp; cross-team dependencies" onchange="updateAuditMailto()">
-            <span>Blocked PRs / handoffs</span>
-          </label>
+
+        <div class="inline-flex self-start p-1 rounded-lg bg-white border border-mist" role="group" aria-label="Team size">
+          <button type="button" data-scale="1" aria-pressed="false" class="roi-scale-btn px-3.5 py-1.5 rounded-md text-slateText hover:text-ink font-mono text-xs">1 Squad</button>
+          <button type="button" data-scale="3" aria-pressed="true" class="roi-scale-btn px-3.5 py-1.5 rounded-md bg-navy text-white font-mono text-xs font-semibold">3 Squads</button>
+          <button type="button" data-scale="5" aria-pressed="false" class="roi-scale-btn px-3.5 py-1.5 rounded-md text-slateText hover:text-ink font-mono text-xs">5 Squads</button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 pt-2">
+          <div>
+            <p id="roi-hours" class="font-display text-2xl font-bold text-ink tabular-nums">150 hrs/mo</p>
+            <p class="text-xs text-slateText mt-1">Focus reclaimed</p>
+          </div>
+          <div>
+            <p id="roi-sp" class="font-display text-2xl font-bold text-teal tabular-nums">+108 SP</p>
+            <p class="text-xs text-slateText mt-1">Extra per quarter</p>
+          </div>
+          <div>
+            <p id="roi-value" class="font-display text-2xl font-bold text-ink tabular-nums">$144k/yr</p>
+            <p class="text-xs text-slateText mt-1">Capacity value</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Credentials & Recruiter Action -->
-  <section id="credentials" class="py-14 bg-canvas px-5 lg:px-8">
-    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-      <div id="contact" class="lg:col-span-7 p-6 sm:p-7 rounded-xl bg-card border border-sand-border shadow-xs flex flex-col justify-between">
+      <div class="lg:col-span-6 spotlight-card bg-white border border-mist rounded-2xl p-8 flex flex-col justify-between gap-6">
         <div class="flex flex-col gap-3">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-[#244B39]"></span>
-            <span class="font-mono text-xs text-[#244B39] font-semibold">Direct hiring contact</span>
-          </div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-normal text-ink tracking-tight">Available immediately — let's talk about your delivery team.</h2>
-          <p class="text-sm text-ink-muted leading-relaxed">
-            Currently serving 0 days notice period and available for immediate onboarding. Open to Senior Scrum Master, Agile Delivery Lead, and Agile Project Management roles worldwide (Remote, Hybrid, or On-site with relocation support).
+          <h3 class="font-display text-xl font-bold text-ink">Free 5-Day Sprint Health Audit</h3>
+          <p class="text-sm text-slateText leading-relaxed">
+            For CTOs and founders with 10–60 engineers: give me read-only access to your Jira or Linear board for five days. No sales pitch—you get a 1-page breakdown of where stories are stalling and how I'd fix it.
           </p>
         </div>
 
-        <div class="flex flex-col gap-4 pt-6">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <a href="https://wa.me/917540015522?text=Hi%20Balaji,%20reviewed%20your%20portfolio%20for%20a%20Scrum%20Master%20role." target="_blank" rel="noopener noreferrer" class="h-10 px-3.5 rounded-md bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/40 text-[#128C7E] font-mono text-xs font-semibold flex items-center gap-2 shadow-xs transition-colors">
-              <svg class="w-4 h-4 fill-current text-[#25D366]" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.062-2.18-.553-1.614-.668-2.678-2.316-2.758-2.423-.08-.106-.653-.872-.653-1.662 0-.79.414-1.178.559-1.338.145-.16.319-.201.425-.201.106 0 .213.001.306.006.1.005.233-.038.365.279.135.325.461 1.125.501 1.206.04.081.066.175.013.28-.053.106-.08.172-.16.265-.08.093-.168.208-.24.28-.08.08-.163.167-.07.327.093.16.413.682.885 1.104.608.544 1.12.712 1.28.792.16.08.253.067.346-.04.093-.107.4-.467.507-.627.106-.16.213-.133.359-.08.146.053.931.439 1.091.519.16.08.266.12.306.186.04.066.04.387-.104.792z"/></svg>
-              <span>Chat on WhatsApp</span>
-            </a>
-            <button onclick="copyToClipboard('balajinia@gmail.com', this)" class="h-10 px-3.5 rounded-md bg-canvas-warm hover:bg-canvas border border-sand-border text-ink font-mono text-xs flex items-center gap-2 transition-colors">
-              <span class="material-symbols-outlined text-[15px] text-terracotta">content_copy</span>
-              <span>Copy balajinia@gmail.com</span>
-            </button>
-            <button onclick="copyToClipboard('+917540015522', this)" class="h-10 px-3.5 rounded-md bg-canvas-warm hover:bg-canvas border border-sand-border text-ink font-mono text-xs flex items-center gap-2 transition-colors">
-              <span class="material-symbols-outlined text-[15px] text-terracotta">content_copy</span>
-              <span>Copy +91-7540015522</span>
-            </button>
-            <button type="button" onclick="copyRecruiterSummary(this)" class="h-10 px-3.5 rounded-md bg-canvas-warm hover:bg-canvas border border-sand-border text-ink font-mono text-xs flex items-center gap-2 transition-colors">
-              <span class="material-symbols-outlined text-[15px] text-[#244B39]">assignment</span>
-              <span>Copy Recruiter Brief</span>
-            </button>
-            <a href="./docs/resume/Balaji_Palani_Executive_Summary_1Page.pdf" download="Balaji_Palani_Executive_Summary_1Page.pdf" target="_blank" rel="noopener noreferrer" class="h-10 px-4 rounded-md bg-[#244B39] hover:bg-[#1B382B] text-white font-mono text-xs font-medium flex items-center gap-2 transition-colors shadow-xs">
-              <span class="material-symbols-outlined text-[16px]">download</span>
-              <span>Download 1-Page Summary (PDF)</span>
-            </a>
+        <div class="flex flex-col gap-3">
+          <p class="font-mono text-xs text-navy">What feels off right now?</p>
+          <div class="grid grid-cols-2 gap-2.5 text-xs text-ink">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" value="High sprint spillover" class="audit-check rounded text-teal focus:ring-teal">
+              <span>High sprint spillover</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" value="Long standups" class="audit-check rounded text-teal focus:ring-teal">
+              <span>Long standups</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" value="Unclear tickets" class="audit-check rounded text-teal focus:ring-teal">
+              <span>Unclear tickets</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" value="Blocked PRs" class="audit-check rounded text-teal focus:ring-teal">
+              <span>Blocked PRs</span>
+            </label>
           </div>
-          <div class="flex flex-wrap items-center gap-3 pt-1 text-xs font-mono text-ink-muted">
-            <a href="https://linkedin.com/in/balajipalani92" target="_blank" rel="noopener noreferrer" class="hover:text-terracotta transition-colors underline decoration-sand-border underline-offset-4">LinkedIn Profile</a>
-            <span class="text-sand-border">·</span>
-            <a href="https://github.com/layyzee" target="_blank" rel="noopener noreferrer" class="hover:text-terracotta transition-colors underline decoration-sand-border underline-offset-4">GitHub Repositories</a>
-            <span class="text-sand-border">·</span>
-            <a href="mailto:balajinia@gmail.com" class="hover:text-terracotta transition-colors underline decoration-sand-border underline-offset-4">Direct Email</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="lg:col-span-5 flex flex-col gap-3">
-        <div class="p-4 rounded-lg bg-card border border-sand-border shadow-xs flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-sage-light text-sage flex items-center justify-center shrink-0 border border-sage/20">
-              <span class="material-symbols-outlined text-sage text-[18px]">show_chart</span>
-            </div>
-            <div>
-              <div class="text-sm font-medium text-ink">Certified ScrumMaster® (CSM®)</div>
-              <div class="text-xs text-ink-muted font-mono">Scrum Alliance · Active</div>
-            </div>
-          </div>
-          <span class="px-2 py-0.5 rounded-full bg-sage-light text-sage border border-sage/25 font-mono text-xs font-semibold uppercase">VERIFIED</span>
         </div>
 
-        <div class="p-4 rounded-lg bg-card border border-sand-border shadow-xs flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-sage-light text-sage flex items-center justify-center shrink-0 border border-sage/20">
-              <span class="material-symbols-outlined text-[20px]">verified</span>
-            </div>
-            <div>
-              <div class="text-sm font-medium text-ink">SAFe® 6 Scrum Master (SSM)</div>
-              <div class="text-xs text-ink-muted font-mono">Scaled Agile, Inc. · Active</div>
-            </div>
-          </div>
-          <span class="px-2 py-0.5 rounded-full bg-sage-light text-sage border border-sage/25 font-mono text-xs font-semibold uppercase">VERIFIED</span>
-        </div>
+        <div id="audit-preview" role="status" aria-live="polite" hidden class="p-3 rounded-lg bg-sandLight border border-sand text-xs text-ink font-mono"></div>
 
-        <div class="p-4 rounded-lg bg-card border border-sand-border shadow-xs flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-canvas-warm text-ink-muted flex items-center justify-center shrink-0 border border-sand-border">
-              <span class="material-symbols-outlined text-[20px]">school</span>
-            </div>
-            <div>
-              <div class="text-sm font-medium text-ink">B.E. Computer Science &amp; Eng</div>
-              <div class="text-xs text-ink-muted font-mono">Anna University</div>
-            </div>
-          </div>
-          <span class="px-2 py-0.5 rounded-full bg-canvas-warm border border-sand-border text-ink-muted font-mono text-xs font-medium uppercase">DEGREE</span>
-        </div>
-
-        <div class="p-4 rounded-lg bg-ink text-canvas flex items-center justify-between">
-          <div>
-            <div class="font-mono text-xs text-sand-border uppercase font-medium">Notice Period Status</div>
-            <div class="font-serif text-lg font-normal">0 Days (Immediate)</div>
-          </div>
-          <a href="mailto:balajinia@gmail.com?subject=Senior%20Scrum%20Master%20Opportunity" class="px-3.5 py-1.5 rounded-md bg-[#244B39] hover:bg-[#1B382B] text-white font-mono text-xs font-semibold transition-colors shadow-xs">Initiate Offer</a>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<!-- Deep Dive SaaS Modal -->
-<div id="saas-modal" role="dialog" aria-modal="true" aria-labelledby="modal-app-title" class="fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm hidden flex items-center justify-center p-4">
-  <div id="saas-modal-card" class="w-full max-w-2xl rounded-xl bg-card border border-sand-border shadow-sm overflow-hidden flex flex-col">
-    <div class="p-5 bg-canvas-warm border-b border-sand-border flex items-start justify-between">
-      <div>
-        <div class="flex items-center gap-2">
-          <span id="modal-app-category" class="px-2.5 py-0.5 rounded-full bg-terracotta-light font-mono text-xs text-terracotta font-semibold uppercase">Category</span>
-          <span id="modal-app-arch" class="px-2.5 py-0.5 rounded-full bg-card border border-sand-border font-mono text-xs text-ink-muted font-medium">Arch</span>
-        </div>
-        <h2 id="modal-app-title" class="font-serif text-xl font-normal text-ink mt-2">App Title</h2>
-      </div>
-      <button type="button" onclick="closeSaaSModal()" aria-label="Close project details" class="p-1 rounded-md text-ink-muted hover:text-ink hover:bg-canvas transition-colors">
-        <span class="material-symbols-outlined text-[20px]">close</span>
-      </button>
-    </div>
-    <div class="p-6 flex flex-col gap-4 overflow-y-auto max-h-[70vh]">
-      <div class="p-4 rounded-lg bg-canvas-warm border border-sand-border">
-        <p id="modal-app-innovation" class="text-xs text-ink leading-relaxed"></p>
-      </div>
-      <div class="flex flex-col gap-1.5">
-        <span class="font-mono text-xs uppercase tracking-wider text-ink-muted font-semibold">Engineered Architecture:</span>
-        <div id="modal-app-tags" class="flex flex-wrap gap-1.5"></div>
-      </div>
-      <div class="flex flex-col gap-1.5">
-        <span class="font-mono text-xs uppercase tracking-wider text-ink-muted font-semibold">Key Capabilities &amp; Telemetry:</span>
-        <div id="modal-app-metrics" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-      </div>
-    </div>
-    <div class="p-4 bg-canvas-warm border-t border-sand-border flex items-center justify-between">
-      <button onclick="closeSaaSModal()" class="h-9 px-3.5 rounded-md bg-card hover:bg-canvas border border-sand-border text-ink font-mono text-xs font-medium">Close</button>
-      <div class="flex items-center gap-2">
-        <a id="modal-btn-source" href="https://github.com/layyzee" target="_blank" rel="noopener noreferrer" class="h-9 px-3.5 rounded-md bg-card border border-sand-border text-ink font-mono text-xs flex items-center gap-1 hover:border-terracotta">
-          <span class="material-symbols-outlined text-[15px]">code</span>
-          <span>Source</span>
-        </a>
-        <a id="modal-btn-launch" href="#" target="_blank" rel="noopener noreferrer" class="h-9 px-4 rounded-md bg-terracotta text-canvas hover:bg-terracotta-dark font-mono text-xs font-medium flex items-center gap-1 shadow-xs transition-colors">
-          <span>Launch Demo</span>
-          <span class="material-symbols-outlined text-[15px]">open_in_new</span>
+        <a id="audit-cta" href="mailto:balajinia@gmail.com?subject=5-Day%20Sprint%20Health%20Audit" class="self-start inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-teal text-white text-sm font-semibold hover:bg-navy transition-colors">
+          <span>Request 5-day audit</span>
+          <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
         </a>
       </div>
-    </div>
-  </div>
-</div>
+    </section>
 
-<!-- SCRIPTS -->
+  </main>
 
-
-
-
-
-
-<!-- Mobile Navigation Drawer -->
-<div id="mobileDrawerBackdrop" class="fixed inset-0 z-50 bg-ink/40 backdrop-blur-xs hidden transition-opacity duration-300" onclick="closeMobileDrawer()"></div>
-<div id="mobileDrawer" class="fixed top-0 right-0 bottom-0 z-50 w-72 max-w-[85vw] bg-canvas border-l border-sand-border shadow-sm transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between p-6">
-  <div class="flex flex-col gap-6">
-    <div class="flex items-center justify-between pb-4 border-b border-sand-border">
-      <div class="flex items-center gap-2.5">
-        <img src="assets/img/my-pic.jpg" alt="Balaji Palani" class="w-8 h-8 rounded-full object-cover border border-sand-border">
-        <div class="flex flex-col">
-          <span class="font-serif text-sm font-semibold text-ink">Balaji Palani</span>
-          <span class="text-xs font-mono text-sage font-semibold uppercase">0 Days Notice · Immediate</span>
+  <!-- Clean Midnight Footer -->
+  <footer id="contact" class="bg-midnight text-mist border-t border-navy/60">
+    <div class="max-w-5xl mx-auto px-6 py-16 flex flex-col md:flex-row justify-between gap-10">
+      <div class="flex flex-col gap-4 max-w-lg">
+        <h2 class="font-display text-2xl font-bold text-white">Let's talk about your engineering team.</h2>
+        <p class="text-sm text-mist leading-relaxed">
+          Available immediately (0 days notice) for Senior Scrum Master and Agile Delivery Lead roles—Remote, Hybrid, or On-site with relocation.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-2 text-sm">
+          <a href="mailto:balajinia@gmail.com" class="px-4 py-2.5 rounded-lg bg-teal text-white font-semibold hover:bg-steel transition-colors">
+            balajinia@gmail.com
+          </a>
+          <button id="copy-brief-btn" type="button" class="px-4 py-2.5 rounded-lg border border-navy text-sand hover:border-sand hover:text-white font-medium text-xs font-mono transition-colors">
+            Copy Recruiter Brief
+          </button>
+          <a href="https://wa.me/917540015522?text=Hi%20Balaji,%20reviewed%20your%20portfolio%20for%20a%20Scrum%20Master%20role." target="_blank" rel="noopener noreferrer" class="text-mist hover:text-white underline underline-offset-4">
+            WhatsApp +91-7540015522
+          </a>
+          <a href="https://linkedin.com/in/balajipalani92" target="_blank" rel="noopener noreferrer" class="text-sand hover:text-white">LinkedIn ↗</a>
+          <a href="https://github.com/layyzee" target="_blank" rel="noopener noreferrer" class="text-sand hover:text-white">GitHub ↗</a>
         </div>
       </div>
-      <button onclick="closeMobileDrawer()" class="p-1 rounded-md hover:bg-canvas-warm text-ink-muted" aria-label="Close menu">
-        <span class="material-symbols-outlined text-[20px]">close</span>
-      </button>
-    </div>
 
-    <nav class="flex flex-col gap-1.5 font-mono text-xs">
-      <a href="#overview" onclick="closeMobileDrawer()" class="px-3 py-2 rounded-md hover:bg-canvas-warm text-ink font-medium">Overview</a>
-      <a href="#saas-stack" onclick="closeMobileDrawer()" class="px-3 py-2 rounded-md hover:bg-canvas-warm text-ink font-medium">9 SaaS Systems</a>
-      <a href="#sprint-engine" onclick="closeMobileDrawer()" class="px-3 py-2 rounded-md hover:bg-canvas-warm text-ink font-medium">Cadence Engine</a>
-      <a href="#roi-calculator" onclick="closeMobileDrawer()" class="px-3 py-2 rounded-md hover:bg-canvas-warm text-ink font-medium">ROI Impact</a>
-      <a href="#case-studies" onclick="closeMobileDrawer()" class="px-3 py-2 rounded-md hover:bg-canvas-warm text-ink font-medium">Case Studies</a>
-      <a href="#sprint-audit" onclick="closeMobileDrawer()" class="px-3 py-2 rounded-md hover:bg-canvas-warm text-[#244B39] font-semibold">5-Day Startup Audit</a>
-      <a href="#credentials" onclick="closeMobileDrawer()" class="px-3 py-2 rounded-md hover:bg-canvas-warm text-ink font-medium">Credentials</a>
-      <a href="#contact" onclick="closeMobileDrawer()" class="px-3 py-2 rounded-md hover:bg-canvas-warm text-ink font-medium">Contact &amp; Hire</a>
-    </nav>
-  </div>
-  <div class="flex flex-col gap-2 pt-4 border-t border-sand-border">
-    <a href="https://wa.me/917540015522?text=Hi%20Balaji,%20reviewed%20your%20portfolio%20for%20a%20Scrum%20Master%20role." target="_blank" rel="noopener noreferrer" class="w-full h-9 rounded-md bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/40 text-[#128C7E] font-mono text-xs font-semibold flex items-center justify-center gap-2 shadow-xs transition-colors">
-      <svg class="w-4 h-4 fill-current text-[#25D366]" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.062-2.18-.553-1.614-.668-2.678-2.316-2.758-2.423-.08-.106-.653-.872-.653-1.662 0-.79.414-1.178.559-1.338.145-.16.319-.201.425-.201.106 0 .213.001.306.006.1.005.233-.038.365.279.135.325.461 1.125.501 1.206.04.081.066.175.013.28-.053.106-.08.172-.16.265-.08.093-.168.208-.24.28-.08.08-.163.167-.07.327.093.16.413.682.885 1.104.608.544 1.12.712 1.28.792.16.08.253.067.346-.04.093-.107.4-.467.507-.627.106-.16.213-.133.359-.08.146.053.931.439 1.091.519.16.08.266.12.306.186.04.066.04.387-.104.792z"/></svg>
-      <span>Chat on WhatsApp</span>
-    </a>
-    <a href="./docs/resume/Balaji_Palani_Senior_Scrum_Master.pdf" download="Balaji_Palani_Senior_Scrum_Master.pdf" target="_blank" rel="noopener noreferrer" class="w-full h-11 rounded-md bg-card border border-sand-border text-ink font-mono text-xs font-medium flex items-center justify-center gap-2 shadow-xs">
-      <span class="material-symbols-outlined text-[15px] text-[#244B39]">description</span>
-      <span>Download Resume PDF</span>
-    </a>
-  </div>
-</div>
-
-<!-- Floating Recruiter Dock -->
-<aside class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[95vw] transition-all duration-300">
-  <div class="flex items-center gap-2 sm:gap-3 px-3 py-2 rounded-full bg-card/95 backdrop-blur-md border border-sand-border shadow-lg">
-    <div class="flex items-center gap-2 pr-2 border-r border-sand-border shrink-0">
-      <div class="relative w-6 h-6 rounded-full overflow-hidden border border-sand-border">
-        <img src="assets/img/my-pic.jpg" alt="Balaji Palani" class="w-full h-full object-cover">
-      </div>
-      <span class="hidden md:inline font-serif text-xs font-medium text-ink">Balaji Palani</span>
-      <span class="flex items-center gap-1 font-mono text-xs text-sage font-semibold">
-        <span class="w-1.5 h-1.5 rounded-full bg-sage animate-pulse"></span>
-        <span class="hidden sm:inline">0 Days Notice</span>
-      </span>
-    </div>
-    <div class="flex items-center gap-1 sm:gap-1.5">
-      <a href="https://wa.me/917540015522?text=Hi%20Balaji,%20reviewed%20your%20portfolio%20for%20a%20Scrum%20Master%20role." target="_blank" rel="noopener noreferrer" class="h-7 px-2 sm:px-2.5 rounded-full bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/40 text-[#128C7E] font-mono text-xs font-semibold flex items-center gap-1 transition-colors" title="Chat on WhatsApp">
-        <svg class="w-3.5 h-3.5 fill-current text-[#25D366]" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.062-2.18-.553-1.614-.668-2.678-2.316-2.758-2.423-.08-.106-.653-.872-.653-1.662 0-.79.414-1.178.559-1.338.145-.16.319-.201.425-.201.106 0 .213.001.306.006.1.005.233-.038.365.279.135.325.461 1.125.501 1.206.04.081.066.175.013.28-.053.106-.08.172-.16.265-.08.093-.168.208-.24.28-.08.08-.163.167-.07.327.093.16.413.682.885 1.104.608.544 1.12.712 1.28.792.16.08.253.067.346-.04.093-.107.4-.467.507-.627.106-.16.213-.133.359-.08.146.053.931.439 1.091.519.16.08.266.12.306.186.04.066.04.387-.104.792z"/></svg>
-        <span class="hidden sm:inline">WhatsApp</span>
-      </a>
-      <button onclick="copyToClipboard('balajinia@gmail.com', this)" class="h-7 px-2.5 rounded-full bg-canvas-warm hover:bg-sand-border-subtle border border-sand-border/80 text-ink font-mono text-xs flex items-center gap-1.5 transition-colors" title="Copy Email">
-        <span class="material-symbols-outlined text-[14px] text-terracotta">mail</span>
-        <span class="hidden sm:inline">Email</span>
-      </button>
-      <button onclick="copyToClipboard('+917540015522', this)" class="h-7 px-2.5 rounded-full bg-canvas-warm hover:bg-sand-border-subtle border border-sand-border/80 text-ink font-mono text-xs flex items-center gap-1.5 transition-colors" title="Copy Phone">
-        <span class="material-symbols-outlined text-[14px] text-terracotta">call</span>
-        <span class="hidden sm:inline">Call</span>
-      </button>
-      <button onclick="openRecruiterModal()" class="h-7 px-3 rounded-full bg-[#244B39] hover:bg-[#1B382B] text-canvas font-mono text-xs font-medium flex items-center gap-1.5 transition-colors shadow-xs" title="Open Recruiter Command HUD (⌘K)">
-        <span class="material-symbols-outlined text-[14px]">terminal</span>
-        <span>Recruiter HUD</span>
-        <kbd class="hidden md:inline text-xs opacity-80 bg-white/20 px-1 py-0.2 rounded font-sans">⌘K</kbd>
-      </button>
-    </div>
-  </div>
-</aside>
-
-<!-- Recruiter Spotlight Modal (⌘K Command Palette) -->
-<div id="recruiter-modal" role="dialog" aria-modal="true" aria-labelledby="recruiter-modal-title" class="fixed inset-0 z-50 bg-ink/40 backdrop-blur-xs hidden items-center justify-center p-4">
-  <div class="bg-card border border-sand-border rounded-xl max-w-xl w-full p-5 sm:p-6 shadow-sm flex flex-col gap-4">
-    <div class="flex items-center justify-between pb-3 border-b border-sand-border">
-      <div class="flex items-center gap-2.5">
-        <span class="material-symbols-outlined text-[#244B39] text-[20px]">terminal</span>
-        <div>
-          <div id="recruiter-modal-title" class="font-serif text-base font-medium text-ink">Balaji Palani · Recruiter Quick Actions</div>
-          <div class="font-mono text-xs text-ink-muted">Immediate Joiner · Senior Scrum Master &amp; Agile Architect</div>
-        </div>
-      </div>
-      <button type="button" onclick="closeRecruiterModal()" aria-label="Close recruiter command palette" class="p-1 rounded-md hover:bg-canvas-warm text-ink-muted transition-colors">
-        <span class="material-symbols-outlined text-[20px]">close</span>
-      </button>
-    </div>
-    <div class="relative w-full">
-      <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted text-[18px]">search</span>
-      <input type="text" id="modal-search" oninput="filterModalCommands(this.value)" placeholder="Type a command or jump to section (e.g. resume, crm, email)..." class="w-full pl-9 pr-4 py-2 rounded-md bg-canvas-warm border border-sand-border text-ink font-mono text-xs focus:outline-none focus:border-[#244B39]">
-    </div>
-    <div id="modal-actions-list" class="flex flex-col gap-1.5 max-h-72 overflow-y-auto">
-      <a href="https://wa.me/917540015522?text=Hi%20Balaji,%20reviewed%20your%20portfolio%20for%20a%20Scrum%20Master%20role." target="_blank" rel="noopener noreferrer" class="modal-item flex items-center justify-between p-2.5 rounded-md hover:bg-canvas-warm transition-colors border border-transparent hover:border-sand-border">
-        <div class="flex items-center gap-2.5">
-          <span class="material-symbols-outlined text-[#25D366] text-[18px]">chat</span>
-          <span class="font-mono text-xs text-ink font-semibold">Direct WhatsApp Chat (Immediate Response)</span>
-        </div>
-        <span class="font-mono text-xs text-[#25D366] font-semibold">Active ↗</span>
-      </a>
-      <a href="./docs/resume/Balaji_Palani_Senior_Scrum_Master.pdf" download="Balaji_Palani_Senior_Scrum_Master.pdf" target="_blank" rel="noopener noreferrer" class="modal-item flex items-center justify-between p-2.5 rounded-md hover:bg-canvas-warm transition-colors border border-transparent hover:border-sand-border">
-        <div class="flex items-center gap-2.5">
-          <span class="material-symbols-outlined text-[#244B39] text-[18px]">description</span>
-          <span class="font-mono text-xs text-ink">Download Full Resume (PDF)</span>
-        </div>
-        <span class="font-mono text-xs text-ink-muted">PDF · 507KB</span>
-      </a>
-      <button onclick="copyToClipboard('balajinia@gmail.com', this); closeRecruiterModal();" class="modal-item flex items-center justify-between p-2.5 rounded-md hover:bg-canvas-warm transition-colors border border-transparent hover:border-sand-border text-left w-full">
-        <div class="flex items-center gap-2.5">
-          <span class="material-symbols-outlined text-terracotta text-[18px]">mail</span>
-          <span class="font-mono text-xs text-ink">Copy Email: balajinia@gmail.com</span>
-        </div>
-        <span class="font-mono text-xs text-ink-muted">Clipboard</span>
-      </button>
-      <button onclick="copyToClipboard('+917540015522', this); closeRecruiterModal();" class="modal-item flex items-center justify-between p-2.5 rounded-md hover:bg-canvas-warm transition-colors border border-transparent hover:border-sand-border text-left w-full">
-        <div class="flex items-center gap-2.5">
-          <span class="material-symbols-outlined text-terracotta text-[18px]">call</span>
-          <span class="font-mono text-xs text-ink">Copy Phone: +91-7540015522</span>
-        </div>
-        <span class="font-mono text-xs text-ink-muted">Clipboard</span>
-      </button>
-      <a href="https://layyzee.github.io/scrum-master-career-portal/" target="_blank" rel="noopener noreferrer" class="modal-item flex items-center justify-between p-2.5 rounded-md hover:bg-canvas-warm transition-colors border border-transparent hover:border-sand-border">
-        <div class="flex items-center gap-2.5">
-          <span class="material-symbols-outlined text-sage text-[18px]">badge</span>
-          <span class="font-mono text-xs text-ink">Launch Scrum Master Career Portal CRM</span>
-        </div>
-        <span class="font-mono text-xs text-sage font-medium">58+ Roles ↗</span>
-      </a>
-      <a href="https://layyzee.github.io/balaji-agile-playbook/" target="_blank" rel="noopener noreferrer" class="modal-item flex items-center justify-between p-2.5 rounded-md hover:bg-canvas-warm transition-colors border border-transparent hover:border-sand-border">
-        <div class="flex items-center gap-2.5">
-          <span class="material-symbols-outlined text-sage text-[18px]">menu_book</span>
-          <span class="font-mono text-xs text-ink">Launch Agile Delivery Playbook (Monte Carlo)</span>
-        </div>
-        <span class="font-mono text-xs text-sage font-medium">Cockpit ↗</span>
-      </a>
-      <a href="https://layyzee.github.io/scrum-master-career-portal/retro.html" target="_blank" rel="noopener noreferrer" class="modal-item flex items-center justify-between p-2.5 rounded-md hover:bg-canvas-warm transition-colors border border-transparent hover:border-sand-border">
-        <div class="flex items-center gap-2.5">
-          <span class="material-symbols-outlined text-sage text-[18px]">draw</span>
-          <span class="font-mono text-xs text-ink">Launch BalaBoard Real-Time Retro Studio</span>
-        </div>
-        <span class="font-mono text-xs text-sage font-medium">Live Canvas ↗</span>
-      </a>
-      <a href="#sprint-engine" onclick="closeRecruiterModal()" class="modal-item flex items-center justify-between p-2.5 rounded-md hover:bg-canvas-warm transition-colors border border-transparent hover:border-sand-border">
-        <div class="flex items-center gap-2.5">
-          <span class="material-symbols-outlined text-ink-muted text-[18px]">schedule</span>
-          <span class="font-mono text-xs text-ink">Jump to 10-Day Cadence Engine</span>
-        </div>
-        <span class="font-mono text-xs text-ink-muted">Telemetry</span>
-      </a>
-      <a href="#roi-calculator" onclick="closeRecruiterModal()" class="modal-item flex items-center justify-between p-2.5 rounded-md hover:bg-canvas-warm transition-colors border border-transparent hover:border-sand-border">
-        <div class="flex items-center gap-2.5">
-          <span class="material-symbols-outlined text-ink-muted text-[18px]">calculate</span>
-          <span class="font-mono text-xs text-ink">Jump to Executive ROI Multiplier</span>
-        </div>
-        <span class="font-mono text-xs text-ink-muted">Calculator</span>
-      </a>
-      <button type="button" onclick="copyRecruiterSummary(this);" class="modal-item flex items-center justify-between p-2.5 rounded-md hover:bg-canvas-warm transition-colors border border-transparent hover:border-sand-border text-left w-full">
-        <div class="flex items-center gap-2.5">
-          <span class="material-symbols-outlined text-[#244B39] text-[18px]">assignment</span>
-          <span class="font-mono text-xs text-ink">Copy 1-Click Recruiter Summary (Email / LinkedIn)</span>
-        </div>
-        <span class="font-mono text-xs text-ink-muted">Clipboard</span>
-      </button>
-      <a href="https://linkedin.com/in/balajipalani92" target="_blank" rel="noopener noreferrer" class="modal-item flex items-center justify-between p-2.5 rounded-md hover:bg-canvas-warm transition-colors border border-transparent hover:border-sand-border">
-        <div class="flex items-center gap-2.5">
-          <span class="material-symbols-outlined text-ink-muted text-[18px]">link</span>
-          <span class="font-mono text-xs text-ink">Open LinkedIn Profile</span>
-        </div>
-        <span class="font-mono text-xs text-ink-muted">External ↗</span>
-      </a>
-      <div id="modal-empty-state" role="status" aria-live="polite" class="hidden p-4 rounded-md bg-canvas-warm border border-sand-border text-xs font-mono text-ink-muted text-center">
-        No matching actions. Try "resume", "whatsapp", or "email".
+      <div class="flex flex-col gap-2 text-xs text-mist md:text-right">
+        <p class="font-semibold text-white">Verified Credentials</p>
+        <p><a href="https://bcert.me/seaqdjrdg" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-sand transition-colors">Certified ScrumMaster® (CSM®)</a> · Scrum Alliance</p>
+        <p>SAFe® 6 Scrum Master (SSM) · Scaled Agile</p>
+        <p>B.E. Computer Science &amp; Engineering · Anna University</p>
       </div>
     </div>
-  </div>
-</div>
+  </footer>
 
-<!-- Animation Engines: Lenis (Smooth Scroll) & GSAP (Scroll Roll-Ups) -->
-<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="assets/js/app.js"></script>
-
-</body></html>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
