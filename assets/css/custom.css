@@ -57,6 +57,12 @@ input:focus-visible {
   opacity: 1;
 }
 
+/* Subtle Hero Dot-Matrix Texture (zero JS / zero repaint cost) */
+.hero-dot-grid {
+  background-image: radial-gradient(rgba(214, 224, 234, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
 @media (prefers-reduced-motion: reduce), (pointer: coarse) {
   .spotlight-card::before {
     display: none;
