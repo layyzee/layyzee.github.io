@@ -1,31 +1,26 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ['./index.html', './assets/js/**/*.js'],
-  ...({
+  content: ['./index.html', './projects/**/*.html', './assets/js/**/*.js'],
   theme: {
     extend: {
       colors: {
-        canvas: '#FAF8F5',
-        'canvas-warm': '#F3EFEA',
-        card: '#FFFFFF',
-        ink: '#1F242D',
-        'ink-muted': '#5D6574',
-        'sand-border': '#E6E1D6',
-        'sand-border-subtle': '#EFECE6',
-        terracotta: '#C26447',
-        'terracotta-dark': '#A85035',
-        'terracotta-light': '#F8ECE7',
-        sage: '#2F5E48',
-        'sage-light': '#EBF2EE',
-        'sage-dark': '#234F3A',
-        clay: '#96432A'
+        midnight: '#0F0F18',
+        navy: '#33455B',
+        navyDeep: '#243142',
+        steel: '#486596',
+        mist: '#D6E0EA',
+        mistLight: '#F4F7FA',
+        sand: '#E5DCBD',
+        sandLight: '#F7F3E6',
+        teal: '#177354',
+        ink: '#151B26',
+        slateText: '#475569',
       },
       fontFamily: {
-        serif: ['Newsreader', 'Georgia', 'serif'],
-        sans: ['Hanken Grotesk', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace']
-      }
-    }
-  }
-})
+        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+        body: ['"Inter"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
+      },
+    },
+  },
 };
