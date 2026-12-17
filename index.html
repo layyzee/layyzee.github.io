@@ -57,7 +57,11 @@
         <a href="#recommendations" class="hover:text-white transition-colors">Notes</a>
       </nav>
 
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2.5">
+        <button id="cmdk-trigger" type="button" aria-label="Open quick actions (Command K)" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-navy text-xs font-mono text-mist hover:text-white hover:border-sand transition-colors">
+          <span>Quick jump</span>
+          <kbd class="text-xs px-1 rounded bg-navyDeep text-sand">⌘K</kbd>
+        </button>
         <a href="mailto:balajinia@gmail.com?subject=Intro%20Call" class="px-4 py-2 rounded-lg bg-teal text-white text-xs font-semibold hover:bg-steel transition-colors">
           Get in touch
         </a>
@@ -306,7 +310,7 @@
       <div id="j-core" role="tabpanel" class="flex flex-col gap-8">
         <!-- 2 Flagship Projects -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <article class="spotlight-card bg-white border border-mist rounded-2xl p-7 flex flex-col justify-between gap-6">
+          <article class="spotlight-card border-beam bg-white border border-mist rounded-2xl p-7 flex flex-col justify-between gap-6">
             <div class="flex flex-col gap-3">
               <div class="flex items-center justify-between text-xs font-mono text-steel">
                 <span>NEXT.JS 16 · SQLITE</span>
@@ -323,7 +327,7 @@
             </a>
           </article>
 
-          <article class="spotlight-card bg-white border border-mist rounded-2xl p-7 flex flex-col justify-between gap-6">
+          <article class="spotlight-card border-beam bg-white border border-mist rounded-2xl p-7 flex flex-col justify-between gap-6">
             <div class="flex flex-col gap-3">
               <div class="flex items-center justify-between text-xs font-mono text-steel">
                 <span>REACT 19 · AI BDD</span>
@@ -466,7 +470,7 @@
         </div>
       </div>
 
-      <div class="lg:col-span-6 spotlight-card bg-white border border-mist rounded-2xl p-8 flex flex-col justify-between gap-6">
+      <div class="lg:col-span-6 spotlight-card border-beam bg-white border border-mist rounded-2xl p-8 flex flex-col justify-between gap-6">
         <div class="flex flex-col gap-3">
           <h3 class="font-display text-xl font-bold text-ink">Free 5-Day Sprint Health Audit</h3>
           <p class="text-sm text-slateText leading-relaxed">
@@ -498,7 +502,7 @@
 
         <div id="audit-preview" role="status" aria-live="polite" hidden class="p-3 rounded-lg bg-sandLight border border-sand text-xs text-ink font-mono"></div>
 
-        <a id="audit-cta" href="mailto:balajinia@gmail.com?subject=5-Day%20Sprint%20Health%20Audit" class="self-start inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-teal text-white text-sm font-semibold hover:bg-navy transition-colors">
+        <a id="audit-cta" href="mailto:balajinia@gmail.com?subject=5-Day%20Sprint%20Health%20Audit" class="shimmer-btn self-start inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-teal text-white text-sm font-semibold hover:bg-navy transition-colors">
           <span>Request 5-day audit</span>
           <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
         </a>
@@ -538,6 +542,48 @@
       </div>
     </div>
   </footer>
+
+  <!-- ⌘K Quick-Jump & Recruiter Actions Palette -->
+  <div id="cmdk-modal" role="dialog" aria-modal="true" aria-labelledby="cmdk-title" hidden class="fixed inset-0 z-50 bg-midnight/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-white border border-mist p-5 flex flex-col gap-4">
+      <div class="flex items-center justify-between pb-3 border-b border-mist">
+        <div>
+          <h2 id="cmdk-title" class="font-display text-base font-bold text-ink">Quick Jump &amp; Recruiter Actions</h2>
+          <p class="font-mono text-xs text-slateText">Press Esc to close · 0 Days Notice</p>
+        </div>
+        <button id="cmdk-close" type="button" aria-label="Close quick jump palette" class="h-8 w-8 rounded-lg border border-mist text-slateText hover:text-ink flex items-center justify-center">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <input id="cmdk-search" type="search" aria-label="Filter quick actions" placeholder="Filter actions (e.g. apex, specforge, resume, copy)..." class="w-full px-3.5 py-2 rounded-lg bg-mistLight border border-mist text-sm text-ink font-mono">
+      <div id="cmdk-list" class="flex flex-col gap-1 max-h-72 overflow-y-auto">
+        <a href="projects/apex-agile.html" class="cmdk-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-mistLight text-sm text-ink">
+          <span>Apex Agile Case Study</span><span class="font-mono text-xs text-teal">38ms JQL →</span>
+        </a>
+        <a href="projects/specforge.html" class="cmdk-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-mistLight text-sm text-ink">
+          <span>SpecForge AI Studio Case Study</span><span class="font-mono text-xs text-teal">94/100 INVEST →</span>
+        </a>
+        <a href="./docs/resume/Balaji_Palani_Executive_Summary_1Page.pdf" download="Balaji_Palani_Executive_Summary_1Page.pdf" target="_blank" rel="noopener noreferrer" class="cmdk-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-mistLight text-sm text-ink">
+          <span>Download 1-Page Executive Summary</span><span class="font-mono text-xs text-slateText">PDF ↗</span>
+        </a>
+        <button id="cmdk-copy-brief" type="button" class="cmdk-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-mistLight text-sm text-ink text-left w-full">
+          <span>Copy Recruiter Brief to Clipboard</span><span class="font-mono text-xs text-slateText">Clipboard</span>
+        </button>
+        <a href="#cadence" class="cmdk-item cmdk-jump flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-mistLight text-sm text-ink">
+          <span>Jump to 10-Day Sprint Cadence</span><span class="font-mono text-xs text-slateText">Section</span>
+        </a>
+        <a href="#audit" class="cmdk-item cmdk-jump flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-mistLight text-sm text-ink">
+          <span>Jump to Free 5-Day Sprint Audit</span><span class="font-mono text-xs text-slateText">Section</span>
+        </a>
+        <a href="https://wa.me/917540015522?text=Hi%20Balaji,%20reviewed%20your%20portfolio%20for%20a%20Scrum%20Master%20role." target="_blank" rel="noopener noreferrer" class="cmdk-item flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-mistLight text-sm text-ink">
+          <span>Chat on WhatsApp (+91-7540015522)</span><span class="font-mono text-xs text-teal">Direct ↗</span>
+        </a>
+        <div id="cmdk-empty" role="status" aria-live="polite" hidden class="p-4 text-center font-mono text-xs text-slateText">
+          No matching actions. Try "apex", "resume", or "whatsapp".
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
   <script src="assets/js/app.js" defer></script>

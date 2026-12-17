@@ -255,4 +255,109 @@
     }
     requestAnimationFrame(raf);
   }
+
+  // 10. Subtle Section Reveal (below-the-fold sections)
+  if (!prefersReduced && 'IntersectionObserver' in window) {
+    const sections = document.querySelectorAll('main > section');
+    const obs = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    sections.forEach((sec) => {
+      sec.classList.add('reveal-up');
+      obs.observe(sec);
+    });
+  }
+
+  // 11. ⌘K Quick-Jump & Recruiter Actions Palette
+  const cmdkModal = document.getElementById('cmdk-modal');
+  const cmdkTrigger = document.getElementById('cmdk-trigger');
+  const cmdkClose = document.getElementById('cmdk-close');
+  const cmdkSearch = document.getElementById('cmdk-search');
+  const cmdkEmpty = document.getElementById('cmdk-empty');
+  const cmdkCopyBtn = document.getElementById('cmdk-copy-brief');
+  let lastFocusedEl = null;
+
+  const filterCmdk = (q) => {
+    const term = q.toLowerCase().trim();
+    let count = 0;
+    document.querySelectorAll('.cmdk-item').forEach((item) => {
+      const match = !term || item.innerText.toLowerCase().includes(term);
+      if (match) {
+        item.removeAttribute('hidden');
+        count++;
+      } else {
+        item.setAttribute('hidden', '');
+      }
+    });
+    if (cmdkEmpty) {
+      if (count === 0) cmdkEmpty.removeAttribute('hidden');
+      else cmdkEmpty.setAttribute('hidden', '');
+    }
+  };
+
+  const openCmdk = () => {
+    if (!cmdkModal) return;
+    lastFocusedEl = document.activeElement;
+    cmdkModal.removeAttribute('hidden');
+    if (cmdkSearch) {
+      cmdkSearch.value = '';
+      filterCmdk('');
+      cmdkSearch.focus();
+    }
+  };
+
+  const closeCmdk = () => {
+    if (!cmdkModal || cmdkModal.hasAttribute('hidden')) return;
+    cmdkModal.setAttribute('hidden', '');
+    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+      lastFocusedEl.focus();
+      lastFocusedEl = null;
+    }
+  };
+
+  if (cmdkTrigger) cmdkTrigger.addEventListener('click', openCmdk);
+  if (cmdkClose) cmdkClose.addEventListener('click', closeCmdk);
+  if (cmdkSearch) cmdkSearch.addEventListener('input', (e) => filterCmdk(e.target.value));
+  if (cmdkModal) {
+    cmdkModal.addEventListener('click', (e) => {
+      if (e.target === cmdkModal) closeCmdk();
+    });
+  }
+  document.querySelectorAll('.cmdk-jump').forEach((link) => {
+    link.addEventListener('click', closeCmdk);
+  });
+  if (cmdkCopyBtn && copyBriefBtn) {
+    cmdkCopyBtn.addEventListener('click', () => {
+      copyBriefBtn.click();
+      closeCmdk();
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (cmdkModal && cmdkModal.hasAttribute('hidden')) openCmdk();
+      else closeCmdk();
+    } else if (e.key === 'Escape') {
+      closeCmdk();
+    } else if (e.key === 'Tab' && cmdkModal && !cmdkModal.hasAttribute('hidden')) {
+      const focusable = Array.from(cmdkModal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])'))
+        .filter((el) => !el.hasAttribute('hidden') && el.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
 })();
