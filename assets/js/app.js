@@ -225,6 +225,23 @@
     });
   });
 
+  // 7b. Recruiter & CTO FAQ Accordion
+  document.querySelectorAll('.faq-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const panel = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!panel) return;
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!isExpanded));
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (icon) icon.style.transform = !isExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+      if (isExpanded) {
+        panel.setAttribute('hidden', '');
+      } else {
+        panel.removeAttribute('hidden');
+      }
+    });
+  });
+
   // 8. React Bits-style Cursor Spotlight (desktop fine pointer only)
   if (!prefersReduced && !window.matchMedia('(pointer: coarse)').matches) {
     document.querySelectorAll('.spotlight-card').forEach((card) => {

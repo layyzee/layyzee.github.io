@@ -38,7 +38,7 @@
   <div id="scroll-progress" aria-hidden="true" class="fixed top-0 left-0 right-0 h-[2px] bg-teal z-50 pointer-events-none origin-left" style="transform: scaleX(0);"></div>
 
   <!-- Editorial Midnight Header & Human Hero -->
-  <div class="bg-midnight text-mist">
+  <div class="bg-midnight hero-dot-grid text-mist">
     <header class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between border-b border-navy/60">
       <a href="#top" class="inline-flex items-center gap-2.5 font-display font-bold text-base text-white tracking-tight whitespace-nowrap shrink-0">
         <svg width="20" height="20" class="w-5 h-5 shrink-0" viewBox="0 0 32 32" aria-hidden="true">
@@ -294,6 +294,68 @@
       </div>
     </section>
 
+    <!-- Section 2b: Before / After Delivery Difference -->
+    <section id="difference" class="flex flex-col gap-8">
+      <div class="max-w-xl">
+        <h2 class="font-display text-3xl font-bold text-ink">The difference in sprint execution</h2>
+        <p class="text-sm text-slateText mt-2">
+          Same engineering team, same backlog—here is what changes when delivery friction is removed.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white border border-mist rounded-2xl p-7 flex flex-col gap-5">
+          <div class="flex items-center justify-between pb-3 border-b border-mist">
+            <h3 class="font-display text-lg font-bold text-slateText">Without structured delivery</h3>
+            <span class="font-mono text-xs text-slateText">Common friction</span>
+          </div>
+          <ul class="flex flex-col gap-3.5 text-sm text-slateText">
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs text-slateText mt-0.5 shrink-0" aria-hidden="true">✕</span>
+              <span>Vague tickets entering sprint planning, causing Day-4 rework</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs text-slateText mt-0.5 shrink-0" aria-hidden="true">✕</span>
+              <span>40-minute status standups pulling developers out of deep work</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs text-slateText mt-0.5 shrink-0" aria-hidden="true">✕</span>
+              <span>Silent cross-team API blockers discovered right before demo</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs text-slateText mt-0.5 shrink-0" aria-hidden="true">✕</span>
+              <span>Manual, inconsistent sprint reporting across Jira and spreadsheets</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="spotlight-card bg-midnight text-mist border border-navy rounded-2xl p-7 flex flex-col gap-5">
+          <div class="flex items-center justify-between pb-3 border-b border-navy/60">
+            <h3 class="font-display text-lg font-bold text-white">With my delivery system</h3>
+            <span class="font-mono text-xs text-sand">Verified outcomes</span>
+          </div>
+          <ul class="flex flex-col gap-3.5 text-sm text-mist">
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs text-teal font-semibold mt-0.5 shrink-0" aria-hidden="true">✓</span>
+              <span>Automated DoR/DoD gates cutting planning overhead by 30%</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs text-teal font-semibold mt-0.5 shrink-0" aria-hidden="true">✓</span>
+              <span>Focused 12-minute flow-walk standups protecting 3.5h coding blocks</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs text-teal font-semibold mt-0.5 shrink-0" aria-hidden="true">✓</span>
+              <span>48-hour RAID blocker SLA reducing mid-sprint impediments by 40%</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs text-teal font-semibold mt-0.5 shrink-0" aria-hidden="true">✓</span>
+              <span>Sprint goal predictability lifted from 68% to 88%+ with DORA telemetry</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- Section 3: Tools Built -->
     <section id="tools" class="flex flex-col gap-10">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -502,10 +564,60 @@
 
         <div id="audit-preview" role="status" aria-live="polite" hidden class="p-3 rounded-lg bg-sandLight border border-sand text-xs text-ink font-mono"></div>
 
-        <a id="audit-cta" href="mailto:balajinia@gmail.com?subject=5-Day%20Sprint%20Health%20Audit" class="shimmer-btn self-start inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-teal text-white text-sm font-semibold hover:bg-navy transition-colors">
+        <a href="mailto:balajinia@gmail.com?subject=5-Day%20Sprint%20Health%20Audit" class="shimmer-btn self-start inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-teal text-white text-sm font-semibold hover:bg-navy transition-colors" id="audit-cta">
           <span>Request 5-day audit</span>
           <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
         </a>
+      </div>
+    </section>
+
+    <!-- Section 6: Recruiter & CTO FAQ -->
+    <section id="faq" class="flex flex-col gap-8 border-t border-mist pt-16">
+      <div class="max-w-xl">
+        <h2 class="font-display text-2xl font-bold text-ink">Common questions from hiring teams</h2>
+        <p class="text-sm text-slateText mt-2">Quick answers on availability, timezone overlap, and tooling.</p>
+      </div>
+
+      <div class="divide-y divide-mist border-t border-b border-mist">
+        <div>
+          <button type="button" aria-expanded="false" aria-controls="faq-1" class="faq-toggle w-full py-5 flex items-center justify-between gap-4 text-left">
+            <span class="font-display text-base font-bold text-ink">What is your notice period and engagement availability?</span>
+            <span class="material-symbols-outlined text-lg text-slateText transition-transform shrink-0" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="faq-1" hidden class="pb-5 text-sm text-slateText leading-relaxed max-w-3xl">
+            0 days notice—available immediately. Open to full-time Senior Scrum Master / Agile Delivery Lead roles, contract engagements, or fractional startup advisory.
+          </div>
+        </div>
+
+        <div>
+          <button type="button" aria-expanded="false" aria-controls="faq-2" class="faq-toggle w-full py-5 flex items-center justify-between gap-4 text-left">
+            <span class="font-display text-base font-bold text-ink">Can you overlap with UK GMT or US EST engineering teams?</span>
+            <span class="material-symbols-outlined text-lg text-slateText transition-transform shrink-0" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="faq-2" hidden class="pb-5 text-sm text-slateText leading-relaxed max-w-3xl">
+            Yes. I have led distributed squads for UK BFSI (MITS Global) and US Verizon Telecom (Incedo), and regularly work UK GMT and US EST overlap hours from Mumbai, or relocate within India (Pune, Bengaluru, Hyderabad, Chennai).
+          </div>
+        </div>
+
+        <div>
+          <button type="button" aria-expanded="false" aria-controls="faq-3" class="faq-toggle w-full py-5 flex items-center justify-between gap-4 text-left">
+            <span class="font-display text-base font-bold text-ink">Are you hands-on with Jira, Azure DevOps, and CI/CD pipelines?</span>
+            <span class="material-symbols-outlined text-lg text-slateText transition-transform shrink-0" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="faq-3" hidden class="pb-5 text-sm text-slateText leading-relaxed max-w-3xl">
+            Yes. Beyond facilitation, I configure Jira workflow validators, JQL filters, Azure DevOps boards, and Power BI DORA dashboards—and with 7.5+ years in React and AWS (S3, Amplify, ECS), I help squads diagnose build and API blockers directly.
+          </div>
+        </div>
+
+        <div>
+          <button type="button" aria-expanded="false" aria-controls="faq-4" class="faq-toggle w-full py-5 flex items-center justify-between gap-4 text-left">
+            <span class="font-display text-base font-bold text-ink">How does the Free 5-Day Sprint Health Audit work?</span>
+            <span class="material-symbols-outlined text-lg text-slateText transition-transform shrink-0" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="faq-4" hidden class="pb-5 text-sm text-slateText leading-relaxed max-w-3xl">
+            Give me read-only access to your Jira or Linear board for 5 days. I review ticket readiness, cycle time, and blocker patterns, then hand over a 1-page action plan—zero cost and zero lock-in.
+          </div>
+        </div>
       </div>
     </section>
 
