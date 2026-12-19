@@ -208,6 +208,36 @@
     });
   }
 
+  // 6b. Hero shortcut for Recruiter Brief & Audit email fallback
+  const heroCopyBrief = document.getElementById('hero-copy-brief');
+  if (heroCopyBrief && copyBriefBtn) {
+    heroCopyBrief.addEventListener('click', () => {
+      copyBriefBtn.click();
+      const orig = heroCopyBrief.textContent;
+      heroCopyBrief.textContent = 'Brief copied';
+      setTimeout(() => { heroCopyBrief.textContent = orig; }, 2000);
+    });
+  }
+
+  const copyEmailBtn = document.getElementById('copy-email-btn');
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', () => {
+      const label = copyEmailBtn.querySelector('span:last-child');
+      const orig = label ? label.textContent : '';
+      const done = () => {
+        if (label) {
+          label.textContent = 'Copied balajinia@gmail.com';
+          setTimeout(() => { label.textContent = orig; }, 2200);
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('balajinia@gmail.com').then(done).catch(done);
+      } else {
+        done();
+      }
+    });
+  }
+
   // 7. Expandable Key Deliverables per Experience Role
   document.querySelectorAll('.role-toggle').forEach((btn) => {
     btn.addEventListener('click', () => {
