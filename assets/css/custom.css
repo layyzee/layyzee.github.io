@@ -33,34 +33,13 @@ input:focus-visible {
   }
 }
 
-/* Subtle React Bits-style cursor spotlight on flagship cards */
-.spotlight-card {
-  position: relative;
-  overflow: hidden;
+/* Subtle border hover highlight (zero continuous repaint cost) */
+.border-beam {
+  transition: border-color 200ms ease;
 }
 
-.spotlight-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 250ms ease;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(23, 115, 84, 0.07),
-    transparent 65%
-  );
-}
-
-.spotlight-card:hover::before {
-  opacity: 1;
-}
-
-/* Subtle Hero Dot-Matrix Texture (zero JS / zero repaint cost) */
-.hero-dot-grid {
-  background-image: radial-gradient(rgba(214, 224, 234, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
+.border-beam:hover {
+  border-color: rgba(23, 115, 84, 0.55);
 }
 
 /* Gliding Nav Pill (Linear / Rauno style) */
@@ -88,46 +67,12 @@ input:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce), (pointer: coarse) {
-  .spotlight-card::before {
-    display: none;
-  }
   .hero-tilt {
     transform: none !important;
   }
   .nav-pill-indicator {
     transition: none;
   }
-}
-
-/* Subtle hover border highlight (zero continuous repaint cost) */
-.border-beam {
-  transition: border-color 200ms ease;
-}
-
-.border-beam:hover {
-  border-color: rgba(23, 115, 84, 0.55);
-}
-
-/* Magic UI-style Subtle Shimmer CTA */
-.shimmer-btn {
-  position: relative;
-  overflow: hidden;
-}
-
-.shimmer-btn::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -120%;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
-  transition: left 550ms ease;
-  pointer-events: none;
-}
-
-.shimmer-btn:hover::after {
-  left: 140%;
 }
 
 /* Subtle section reveal */
@@ -143,10 +88,6 @@ input:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .border-beam::after,
-  .shimmer-btn::after {
-    display: none;
-  }
   .reveal-up {
     opacity: 1;
     transform: none;

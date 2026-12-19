@@ -242,18 +242,7 @@
     });
   });
 
-  // 8. React Bits-style Cursor Spotlight (desktop fine pointer only)
-  if (!prefersReduced && !window.matchMedia('(pointer: coarse)').matches) {
-    document.querySelectorAll('.spotlight-card').forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-      });
-    });
-  }
-
-  // 9. GPU-composited 2px Reading Progress Bar (native smooth scroll, zero wheel lag)
+  // 8. GPU-composited 2px Reading Progress Bar (native smooth scroll, zero wheel lag)
   const progressEl = document.getElementById('scroll-progress');
   let progressTicking = false;
   const updateProgress = () => {
