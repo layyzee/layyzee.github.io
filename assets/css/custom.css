@@ -46,6 +46,26 @@ input:focus-visible {
   border-color: rgba(23, 115, 84, 0.55);
 }
 
+/* Editorial 4:5 hero portrait frame with seamless midnight bottom fade */
+.hero-portrait-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.hero-portrait-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(15, 15, 24, 0.88) 0%,
+    rgba(15, 15, 24, 0.25) 22%,
+    rgba(15, 15, 24, 0) 42%
+  );
+}
+
 /* Gliding Nav Pill (Linear / Rauno style) */
 .nav-pill-track {
   position: relative;
