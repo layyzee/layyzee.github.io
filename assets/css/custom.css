@@ -3,6 +3,10 @@ html {
   scroll-padding-top: 5rem;
 }
 
+body {
+  overflow-x: clip;
+}
+
 .material-symbols-outlined {
   display: inline-block;
   width: 1em;
