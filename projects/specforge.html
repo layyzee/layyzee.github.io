@@ -47,14 +47,15 @@
           <span class="material-symbols-outlined text-lg" aria-hidden="true">play_arrow</span>
           <span>Launch live studio</span>
         </a>
-        <a href="https://github.com/layyzee/scrum-master-career-portal" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-sand text-midnight text-sm font-semibold hover:bg-white transition-colors">
+        <a href="https://github.com/layyzee/scrum-master-career-portal" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-navy text-mist text-sm font-medium hover:border-sand hover:text-white transition-colors">
           <span class="material-symbols-outlined text-lg" aria-hidden="true">code</span>
           <span>Inspect GitHub source</span>
         </a>
-        <a href="mailto:balajinia@gmail.com?subject=SpecForge%20AI%20Studio%20Walkthrough" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-navy text-mist text-sm font-medium hover:border-sand hover:text-white transition-colors">
-          <span>Book a 15-min walkthrough</span>
-        </a>
       </div>
+      <p class="text-xs text-mist">
+        Want a quick tour?
+        <a href="mailto:balajinia@gmail.com?subject=SpecForge%20AI%20Studio%20Walkthrough" class="text-sand hover:text-white underline underline-offset-4 ml-1">Book a 15-min walkthrough</a>
+      </p>
 
       <!-- Quiet Facts Strip -->
       <div class="mt-6 pt-6 border-t border-navy/60 grid grid-cols-2 md:grid-cols-4 gap-6">
@@ -80,6 +81,12 @@
 
   <main class="max-w-5xl mx-auto px-6 py-14 flex flex-col gap-16">
 
+    <!-- Live Product Screenshot -->
+    <figure class="rounded-2xl overflow-hidden border border-mist bg-white">
+      <img src="../assets/img/specforge-preview.png" width="1280" height="720" alt="SpecForge AI Studio interface evaluating a user story against INVEST criteria" class="w-full object-cover object-top">
+      <figcaption class="px-5 py-3 border-t border-mist text-xs text-slateText">Live screenshot of SpecForge AI Studio evaluating requirements against INVEST criteria.</figcaption>
+    </figure>
+
     <!-- Interactive INVEST & Gherkin Preview -->
     <section class="bg-white border border-mist rounded-2xl overflow-hidden">
       <div class="px-6 py-4 border-b border-mist bg-mistLight/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -94,9 +101,9 @@
       </div>
 
       <div class="p-6 flex flex-col gap-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-mistLight border border-mist rounded-lg px-4 py-2.5 font-mono text-xs">
-          <span id="sf-title" class="text-navy font-semibold">PAY-204 · PSD2 Webhook Retry &amp; Idempotency Gate</span>
-          <span id="sf-score" class="text-teal font-semibold tabular-nums">INVEST 94/100 · READY</span>
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-mistLight border border-mist rounded-lg px-4 py-2.5 text-xs">
+          <span id="sf-title" class="text-navy font-semibold font-mono">PAY-204 · PSD2 Webhook Retry &amp; Idempotency Gate</span>
+          <span id="sf-score" class="text-teal font-semibold tabular-nums">INVEST 94/100 · Ready</span>
         </div>
 
         <pre id="sf-body" class="p-4 rounded-xl bg-midnight text-mist font-mono text-xs leading-relaxed overflow-x-auto">Scenario: Duplicate webhook delivery is safely ignored
@@ -125,7 +132,10 @@
 
     <!-- Sibling Navigation -->
     <div class="border-t border-mist pt-8 flex items-center justify-between">
-      <a href="apex-agile.html" class="text-sm font-medium text-slateText hover:text-ink">← Previous: Apex Agile</a>
+      <a href="apex-agile.html" class="inline-flex items-center gap-1.5 text-sm font-medium text-slateText hover:text-ink">
+        <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>
+        <span>Previous: Apex Agile</span>
+      </a>
       <a href="../index.html#tools" class="inline-flex items-center gap-1.5 text-sm font-semibold text-teal hover:text-navy">
         <span>Back to all 9 tools</span>
         <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
@@ -139,7 +149,7 @@
       const states = {
         after: {
           title: 'PAY-204 · PSD2 Webhook Retry & Idempotency Gate',
-          score: 'INVEST 94/100 · READY',
+          score: 'INVEST 94/100 · Ready',
           scoreClass: 'text-teal font-semibold tabular-nums',
           body: [
             'Scenario: Duplicate webhook delivery is safely ignored',
@@ -151,7 +161,7 @@
         },
         before: {
           title: 'PAY-204 · Handle payment webhooks',
-          score: 'INVEST 42/100 · BLOCKED (3 GAPS)',
+          score: 'INVEST 42/100 · Blocked (3 gaps)',
           scoreClass: 'text-steel font-semibold tabular-nums',
           body: [
             'Description: "Make sure payment webhooks work properly when bank sends status."',
