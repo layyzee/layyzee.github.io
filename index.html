@@ -38,7 +38,7 @@
   <div id="scroll-progress" aria-hidden="true" class="fixed top-0 left-0 right-0 h-[2px] bg-teal z-50 pointer-events-none origin-left" style="transform: scaleX(0);"></div>
 
   <!-- Editorial Midnight Header & Human Hero -->
-  <div class="bg-midnight hero-dot-grid text-mist">
+  <div class="bg-midnight text-mist">
     <header class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between border-b border-navy/60">
       <a href="#top" class="inline-flex items-center gap-2.5 font-display font-bold text-base text-white tracking-tight whitespace-nowrap shrink-0">
         <svg width="20" height="20" class="w-5 h-5 shrink-0" viewBox="0 0 32 32" aria-hidden="true">
@@ -97,17 +97,20 @@
           </p>
 
           <div class="flex flex-wrap items-center gap-4 pt-2">
-            <a href="#experience" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-sand text-midnight font-semibold text-sm hover:bg-white transition-colors">
+            <a href="#experience" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-teal text-white font-semibold text-sm hover:bg-steel transition-colors">
               <span>Read my story</span>
               <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_downward</span>
             </a>
             <a href="#audit" class="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-navy text-mist text-sm font-medium hover:border-sand hover:text-white transition-colors">
               <span>Book a 15-min chat</span>
             </a>
-            <a href="./docs/resume/Balaji_Palani_Executive_Summary_1Page.pdf" download="Balaji_Palani_Executive_Summary_1Page.pdf" target="_blank" rel="noopener noreferrer" class="text-sm text-sand hover:text-white underline underline-offset-4 px-2">
-              1-page summary (PDF)
-            </a>
           </div>
+          <p class="text-xs text-mist">
+            Prefer the short version?
+            <a href="./docs/resume/Balaji_Palani_Executive_Summary_1Page.pdf" download="Balaji_Palani_Executive_Summary_1Page.pdf" target="_blank" rel="noopener noreferrer" class="text-sand hover:text-white underline underline-offset-4 ml-1">
+              Download 1-page summary (PDF)
+            </a>
+          </p>
         </div>
 
         <div class="lg:col-span-4 flex lg:justify-end">
@@ -272,11 +275,11 @@
         <div class="p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-4 flex flex-col gap-4 lg:border-r lg:border-mist lg:pr-8">
             <div class="flex items-baseline justify-between">
-              <span class="font-mono text-xs text-slateText">REMAINING</span>
+              <span class="text-xs text-slateText">Remaining</span>
               <span id="j-left" class="font-display text-2xl font-bold text-ink tabular-nums">150 SP</span>
             </div>
             <div class="flex items-baseline justify-between">
-              <span class="font-mono text-xs text-slateText">COMPLETED</span>
+              <span class="text-xs text-slateText">Completed</span>
               <span id="j-burn" class="font-display text-2xl font-bold text-teal tabular-nums">0%</span>
             </div>
             <div class="w-full h-1.5 bg-mistLight rounded-full overflow-hidden mt-1">
@@ -335,15 +338,15 @@
 
         <div class="grid grid-cols-3 gap-4 pt-2 border-t border-mist text-xs">
           <div>
-            <span class="font-mono text-slateText">CYCLE TIME</span>
+            <span class="text-slateText">Cycle time</span>
             <p id="wip-cycle" class="font-display text-lg font-bold text-ink mt-0.5 tabular-nums">2.1 days</p>
           </div>
           <div>
-            <span class="font-mono text-slateText">PREDICTABILITY</span>
+            <span class="text-slateText">Predictability</span>
             <p id="wip-pred" class="font-display text-lg font-bold text-teal mt-0.5 tabular-nums">88%+</p>
           </div>
           <div>
-            <span class="font-mono text-slateText">SPRINT SPILLOVER</span>
+            <span class="text-slateText">Sprint spillover</span>
             <p id="wip-spill" class="font-display text-lg font-bold text-ink mt-0.5 tabular-nums">0 stories</p>
           </div>
         </div>
@@ -367,44 +370,44 @@
           </div>
           <ul class="flex flex-col gap-3.5 text-sm text-slateText">
             <li class="flex items-start gap-3">
-              <span class="font-mono text-xs text-slateText mt-0.5 shrink-0" aria-hidden="true">✕</span>
+              <span class="material-symbols-outlined text-base text-slateText mt-0.5 shrink-0" aria-hidden="true">close</span>
               <span>Vague tickets entering sprint planning, causing Day-4 rework</span>
             </li>
             <li class="flex items-start gap-3">
-              <span class="font-mono text-xs text-slateText mt-0.5 shrink-0" aria-hidden="true">✕</span>
+              <span class="material-symbols-outlined text-base text-slateText mt-0.5 shrink-0" aria-hidden="true">close</span>
               <span>40-minute status standups pulling developers out of deep work</span>
             </li>
             <li class="flex items-start gap-3">
-              <span class="font-mono text-xs text-slateText mt-0.5 shrink-0" aria-hidden="true">✕</span>
+              <span class="material-symbols-outlined text-base text-slateText mt-0.5 shrink-0" aria-hidden="true">close</span>
               <span>Silent cross-team API blockers discovered right before demo</span>
             </li>
             <li class="flex items-start gap-3">
-              <span class="font-mono text-xs text-slateText mt-0.5 shrink-0" aria-hidden="true">✕</span>
+              <span class="material-symbols-outlined text-base text-slateText mt-0.5 shrink-0" aria-hidden="true">close</span>
               <span>Manual, inconsistent sprint reporting across Jira and spreadsheets</span>
             </li>
           </ul>
         </div>
 
-        <div class="spotlight-card bg-midnight text-mist border border-navy rounded-2xl p-7 flex flex-col gap-5">
+        <div class="bg-midnight text-mist border border-navy rounded-2xl p-7 flex flex-col gap-5">
           <div class="flex items-center justify-between pb-3 border-b border-navy/60">
             <h3 class="font-display text-lg font-bold text-white">With my delivery system</h3>
             <span class="font-mono text-xs text-sand">Verified outcomes</span>
           </div>
           <ul class="flex flex-col gap-3.5 text-sm text-mist">
             <li class="flex items-start gap-3">
-              <span class="font-mono text-xs text-teal font-semibold mt-0.5 shrink-0" aria-hidden="true">✓</span>
+              <span class="material-symbols-outlined text-base text-teal mt-0.5 shrink-0" aria-hidden="true">check</span>
               <span>Automated DoR/DoD gates cutting planning overhead by 30%</span>
             </li>
             <li class="flex items-start gap-3">
-              <span class="font-mono text-xs text-teal font-semibold mt-0.5 shrink-0" aria-hidden="true">✓</span>
+              <span class="material-symbols-outlined text-base text-teal mt-0.5 shrink-0" aria-hidden="true">check</span>
               <span>Focused 12-minute flow-walk standups protecting 3.5h coding blocks</span>
             </li>
             <li class="flex items-start gap-3">
-              <span class="font-mono text-xs text-teal font-semibold mt-0.5 shrink-0" aria-hidden="true">✓</span>
+              <span class="material-symbols-outlined text-base text-teal mt-0.5 shrink-0" aria-hidden="true">check</span>
               <span>48-hour RAID blocker SLA reducing mid-sprint impediments by 40%</span>
             </li>
             <li class="flex items-start gap-3">
-              <span class="font-mono text-xs text-teal font-semibold mt-0.5 shrink-0" aria-hidden="true">✓</span>
+              <span class="material-symbols-outlined text-base text-teal mt-0.5 shrink-0" aria-hidden="true">check</span>
               <span>Sprint goal predictability lifted from 68% to 88%+ with DORA telemetry</span>
             </li>
           </ul>
@@ -428,11 +431,11 @@
       <div id="j-core" role="tabpanel" class="flex flex-col gap-8">
         <!-- 2 Flagship Projects -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <article class="spotlight-card border-beam bg-white border border-mist rounded-2xl p-7 flex flex-col justify-between gap-6">
+          <article class="border-beam bg-white border border-mist rounded-2xl p-7 flex flex-col justify-between gap-6">
             <div class="flex flex-col gap-3">
-              <div class="flex items-center justify-between text-xs font-mono text-steel">
-                <span>NEXT.JS 16 · SQLITE</span>
-                <span class="text-teal font-semibold">38ms queries</span>
+              <div class="flex items-center justify-between text-xs text-steel">
+                <span>Next.js 16 · SQLite</span>
+                <span class="text-teal font-semibold font-mono tabular-nums">38ms queries</span>
               </div>
               <h3 class="font-display text-xl font-bold text-ink">Apex Agile</h3>
               <p class="text-sm text-slateText leading-relaxed">
@@ -445,11 +448,11 @@
             </a>
           </article>
 
-          <article class="spotlight-card border-beam bg-white border border-mist rounded-2xl p-7 flex flex-col justify-between gap-6">
+          <article class="border-beam bg-white border border-mist rounded-2xl p-7 flex flex-col justify-between gap-6">
             <div class="flex flex-col gap-3">
-              <div class="flex items-center justify-between text-xs font-mono text-steel">
-                <span>REACT 19 · AI BDD</span>
-                <span class="text-teal font-semibold">94/100 INVEST</span>
+              <div class="flex items-center justify-between text-xs text-steel">
+                <span>React 19 · AI BDD</span>
+                <span class="text-teal font-semibold font-mono tabular-nums">94/100 INVEST</span>
               </div>
               <h3 class="font-display text-xl font-bold text-ink">SpecForge AI Studio</h3>
               <p class="text-sm text-slateText leading-relaxed">
@@ -534,7 +537,7 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <blockquote class="spotlight-card bg-sandLight border border-sand rounded-2xl p-8 flex flex-col justify-between gap-6">
+        <blockquote class="bg-sandLight border border-sand rounded-2xl p-8 flex flex-col justify-between gap-6">
           <p class="text-base text-ink leading-relaxed">
             “He brought a deep, practical understanding of agile that is genuinely rare. He assessed each team's maturity, clearly presenting where they were and how he'd support them, then executed on his plan.”
           </p>
@@ -544,7 +547,7 @@
           </footer>
         </blockquote>
 
-        <blockquote class="spotlight-card bg-sandLight border border-sand rounded-2xl p-8 flex flex-col justify-between gap-6">
+        <blockquote class="bg-sandLight border border-sand rounded-2xl p-8 flex flex-col justify-between gap-6">
           <p class="text-base text-ink leading-relaxed">
             “He facilitated Scrum events in a way that kept them focused and engaging, brought real clarity through strong documentation and stakeholder communication... the best Scrum Master I've worked with.”
           </p>
@@ -588,7 +591,7 @@
         </div>
       </div>
 
-      <div class="lg:col-span-6 spotlight-card border-beam bg-white border border-mist rounded-2xl p-8 flex flex-col justify-between gap-6">
+      <div class="lg:col-span-6 border-beam bg-white border border-mist rounded-2xl p-8 flex flex-col justify-between gap-6">
         <div class="flex flex-col gap-3">
           <h3 class="font-display text-xl font-bold text-ink">Free 5-Day Sprint Health Audit</h3>
           <p class="text-sm text-slateText leading-relaxed">
@@ -620,7 +623,7 @@
 
         <div id="audit-preview" role="status" aria-live="polite" hidden class="p-3 rounded-lg bg-sandLight border border-sand text-xs text-ink font-mono"></div>
 
-        <a href="mailto:balajinia@gmail.com?subject=5-Day%20Sprint%20Health%20Audit" class="shimmer-btn self-start inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-teal text-white text-sm font-semibold hover:bg-navy transition-colors" id="audit-cta">
+        <a href="mailto:balajinia@gmail.com?subject=5-Day%20Sprint%20Health%20Audit" class="self-start inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-teal text-white text-sm font-semibold hover:bg-navy transition-colors" id="audit-cta">
           <span>Request 5-day audit</span>
           <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
         </a>
