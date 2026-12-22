@@ -37,13 +37,59 @@ input:focus-visible {
   }
 }
 
-/* Subtle border hover highlight (zero continuous repaint cost) */
+/* Pointer-driven Gradient Border Flashlight (lights surface + 1px rim across gutters) */
 .border-beam {
+  position: relative;
   transition: border-color 200ms ease;
 }
 
 .border-beam:hover {
-  border-color: rgba(23, 115, 84, 0.55);
+  border-color: rgba(23, 115, 84, 0.45);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .border-beam::before,
+  .border-beam::after {
+    content: "";
+    position: absolute;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--fx-on, 0);
+    transition: opacity 220ms ease;
+  }
+
+  /* Subtle surface wash */
+  .border-beam::before {
+    inset: 0;
+    background: radial-gradient(
+      240px circle at var(--fx-x, -999px) var(--fx-y, -999px),
+      rgba(23, 115, 84, 0.055),
+      transparent 70%
+    );
+  }
+
+  /* 1px masked border rim that tracks pointer across adjacent cards */
+  .border-beam::after {
+    inset: -1px;
+    padding: 1px;
+    background: radial-gradient(
+      240px circle at var(--fx-x, -999px) var(--fx-y, -999px),
+      rgba(23, 115, 84, 0.85),
+      rgba(23, 115, 84, 0.25) 45%,
+      transparent 72%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+}
+
+@media (forced-colors: active) {
+  .border-beam::before,
+  .border-beam::after {
+    display: none;
+  }
 }
 
 /* Editorial 4:5 hero portrait frame with seamless midnight bottom fade */
@@ -96,6 +142,13 @@ input:focus-visible {
   }
   .nav-pill-indicator {
     transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-beam::before,
+  .border-beam::after {
+    transition: none !important;
   }
 }
 

@@ -504,4 +504,84 @@
   });
   renderWip('on');
 
+  // 14. Pointer-driven Gradient Border Flashlight (across adjacent cards)
+  const canHoverFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const beamCards = Array.from(document.querySelectorAll('.border-beam'));
+  if (canHoverFine && beamCards.length) {
+    const visibleCards = new Set();
+    const pointer = { x: 0, y: 0, active: false };
+    let rafId = 0;
+    const radius = 240;
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visibleCards.add(entry.target);
+          else {
+            visibleCards.delete(entry.target);
+            entry.target.style.setProperty('--fx-on', '0');
+          }
+        });
+      });
+      beamCards.forEach((card) => io.observe(card));
+    } else {
+      beamCards.forEach((card) => visibleCards.add(card));
+    }
+
+    const updateFlashlight = () => {
+      rafId = 0;
+      if (!pointer.active) {
+        visibleCards.forEach((card) => card.style.setProperty('--fx-on', '0'));
+        return;
+      }
+      // Batch DOM reads before writes to avoid layout thrashing
+      const targets = Array.from(visibleCards);
+      const rects = targets.map((card) => card.getBoundingClientRect());
+
+      for (let i = 0; i < targets.length; i++) {
+        const rect = rects[i];
+        const x = pointer.x - rect.left;
+        const y = pointer.y - rect.top;
+        const dx = Math.max(0, -x, x - rect.width);
+        const dy = Math.max(0, -y, y - rect.height);
+        const lit = Math.hypot(dx, dy) < radius;
+        const style = targets[i].style;
+        if (lit) {
+          style.setProperty('--fx-x', `${x.toFixed(1)}px`);
+          style.setProperty('--fx-y', `${y.toFixed(1)}px`);
+          style.setProperty('--fx-on', '1');
+        } else {
+          style.setProperty('--fx-on', '0');
+        }
+      }
+    };
+
+    const scheduleUpdate = () => {
+      if (!rafId) rafId = requestAnimationFrame(updateFlashlight);
+    };
+
+    const clearFlashlight = () => {
+      pointer.active = false;
+      scheduleUpdate();
+    };
+
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.active = true;
+      scheduleUpdate();
+    }, { passive: true });
+
+    window.addEventListener('scroll', () => {
+      if (pointer.active) scheduleUpdate();
+    }, { passive: true });
+    window.addEventListener('resize', () => {
+      if (pointer.active) scheduleUpdate();
+    }, { passive: true });
+    window.addEventListener('blur', clearFlashlight);
+    document.documentElement.addEventListener('mouseleave', clearFlashlight);
+    document.addEventListener('pointercancel', clearFlashlight);
+  }
+
 })();
