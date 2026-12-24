@@ -92,17 +92,16 @@ input:focus-visible {
   }
 }
 
-/* Editorial 4:5 hero portrait frame with subtle border and bottom fade */
+/* Editorial 4:5 hero portrait frame with seamless midnight bottom fade */
 .hero-portrait-frame {
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 1rem;
-  border: 1px solid rgba(214, 224, 234, 0.14);
 }
 
 .hero-portrait-frame img {
-  object-position: 38% center;
+  object-position: 42% top;
 }
 
 .hero-portrait-frame::after {
