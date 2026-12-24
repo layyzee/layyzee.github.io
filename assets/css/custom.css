@@ -92,11 +92,16 @@ input:focus-visible {
   }
 }
 
-/* Editorial 4:5 hero portrait frame with seamless midnight bottom fade */
+/* Editorial 4:5 hero portrait frame with seamless 4-edge midnight blend */
 .hero-portrait-frame {
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
+  border-radius: 1rem;
+}
+
+.hero-portrait-frame img {
+  object-position: 42% top;
 }
 
 .hero-portrait-frame::after {
@@ -104,12 +109,9 @@ input:focus-visible {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(
-    to top,
-    rgba(15, 15, 24, 0.88) 0%,
-    rgba(15, 15, 24, 0.25) 22%,
-    rgba(15, 15, 24, 0) 42%
-  );
+  background:
+    radial-gradient(ellipse at 54% 42%, transparent 48%, rgba(15, 15, 24, 0.72) 82%, #0F0F18 100%),
+    linear-gradient(to top, #0F0F18 0%, rgba(15, 15, 24, 0.35) 20%, transparent 42%);
 }
 
 /* Gliding Nav Pill (Linear / Rauno style) */
