@@ -101,7 +101,7 @@ input:focus-visible {
 }
 
 .hero-portrait-frame img {
-  object-position: 42% top;
+  object-position: 38% center;
 }
 
 .hero-portrait-frame::after {
@@ -110,8 +110,11 @@ input:focus-visible {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 54% 42%, transparent 48%, rgba(15, 15, 24, 0.72) 82%, #0F0F18 100%),
-    linear-gradient(to top, #0F0F18 0%, rgba(15, 15, 24, 0.35) 20%, transparent 42%);
+    radial-gradient(ellipse at 46% 46%, transparent 38%, rgba(15, 15, 24, 0.85) 76%, #0F0F18 98%),
+    linear-gradient(to bottom, #0F0F18 0%, transparent 16%),
+    linear-gradient(to right, #0F0F18 0%, transparent 14%),
+    linear-gradient(to left, #0F0F18 0%, transparent 16%),
+    linear-gradient(to top, #0F0F18 0%, rgba(15, 15, 24, 0.45) 22%, transparent 44%);
 }
 
 /* Gliding Nav Pill (Linear / Rauno style) */
