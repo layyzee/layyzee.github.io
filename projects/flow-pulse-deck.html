@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlowPulse — Executive Presentation Deck | Balaji Palani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-outer: #09090b;
+      --bg-dark: #0f1219;
+      --bg-light: #f8fafc;
+      --surface-light: #ffffff;
+      --surface-dark: #161b26;
+      --border-light: #e2e8f0;
+      --border-dark: rgba(255, 255, 255, 0.1);
+      --ink: #0f172a;
+      --muted: #64748b;
+      --indigo: #4f46e5;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      background: var(--bg-outer);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .stage-wrapper {
+      width: 100vw; height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+
+    .stage {
+      width: 1920px; height: 1080px;
+      position: relative;
+      transform-origin: center center;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .slide {
+      position: absolute; inset: 0;
+      width: 1920px; height: 1080px;
+      padding: 96px 112px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      transform: translateY(14px);
+    }
+
+    .slide.active {
+      opacity: 1; pointer-events: auto; transform: translateY(0);
+    }
+
+    .slide-dark { background: var(--bg-dark); color: #f8fafc; }
+    .slide-light { background: var(--bg-light); color: var(--ink); }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--indigo); font-weight: 600;
+    }
+    .slide-dark .eyebrow { color: #818cf8; }
+
+    h1 { font-size: 84px; line-height: 1.06; letter-spacing: -0.03em; font-weight: 800; max-width: 1380px; }
+    h2 { font-size: 56px; line-height: 1.12; letter-spacing: -0.025em; font-weight: 700; }
+
+    .lead { font-size: 28px; line-height: 1.5; color: var(--muted); max-width: 1120px; }
+    .slide-dark .lead { color: #94a3b8; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+
+    .card-light {
+      background: var(--surface-light);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 36px;
+    }
+    .card-dark {
+      background: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 36px;
+    }
+
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600;
+    }
+    .badge-emerald { background: rgba(16,185,129,0.12); color: #059669; }
+    .badge-indigo { background: rgba(79,70,229,0.12); color: #4f46e5; }
+    .badge-amber { background: rgba(245,158,11,0.14); color: #b45309; }
+
+    .kpi-val { font-size: 58px; font-weight: 800; letter-spacing: -0.03em; margin: 18px 0 10px; }
+    .kpi-label { font-size: 20px; color: var(--muted); font-weight: 500; }
+
+    .bar-track { height: 42px; border-radius: 10px; overflow: hidden; display: flex; background: #e2e8f0; }
+    .bar-seg { height: 100%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 600; font-size: 18px; }
+
+    .footer-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid var(--border-light); padding-top: 24px;
+      font-size: 18px; color: var(--muted);
+    }
+    .slide-dark .footer-bar { border-color: var(--border-dark); color: #94a3b8; }
+
+    .controls {
+      position: fixed; bottom: 20px; right: 24px; z-index: 50;
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(15, 18, 25, 0.88); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 999px;
+      padding: 8px 16px; color: #f8fafc; font-size: 13px;
+    }
+    .controls button {
+      background: transparent; border: none; color: #f8fafc; cursor: pointer;
+      padding: 4px 10px; border-radius: 999px; font-weight: 600;
+    }
+    .controls button:hover { background: rgba(255,255,255,0.12); }
+  </style>
+</head>
+<body>
+  <div class="stage-wrapper">
+    <div class="stage" id="stage">
+
+      <!-- Slide 1: Title -->
+      <section class="slide slide-dark active">
+        <div class="eyebrow">FlowPulse · DORA &amp; Flow Engineering Hub</div>
+        <div style="display:flex; flex-direction:column; gap:32px;">
+          <h1>From Story Points to Delivery Predictability.</h1>
+          <p class="lead">
+            A ₹0, local-first engineering telemetry instrument for Senior Scrum Masters, Release Train Engineers, and Agile Delivery Leads.
+          </p>
+          <div style="display:flex; gap:16px; margin-top:12px;">
+            <span class="badge" style="background:rgba(79,70,229,0.22); color:#c7d2fe;">Next.js 16 + node:sqlite</span>
+            <span class="badge" style="background:rgba(16,185,129,0.18); color:#6ee7b7;">DORA 4-Keys + Flow Metrics</span>
+            <span class="badge" style="background:rgba(255,255,255,0.08); color:#e2e8f0;">flow-pulse-one.vercel.app</span>
+          </div>
+        </div>
+        <div class="footer-bar">
+          <span>Balaji Palani · Senior Scrum Master (CSM® · SAFe® 6.0)</span>
+          <span class="mono">01 / 06</span>
+        </div>
+      </section>
+
+      <!-- Slide 2: The Problem -->
+      <section class="slide slide-light">
+        <div class="eyebrow">01 · The Enterprise Delivery Gap</div>
+        <div style="display:flex; flex-direction:column; gap:40px;">
+          <h2>Why Story Points Blind Leadership.</h2>
+          <div class="grid-3">
+            <div class="card-light">
+              <div class="mono" style="font-size:16px; color:var(--rose); font-weight:600;">BLIND SPOT 01</div>
+              <h3 style="font-size:28px; margin:14px 0;">Hidden Queue Wait</h3>
+              <p style="font-size:21px; color:var(--muted); line-height:1.5;">
+                Teams hit 100% sprint velocity while Pull Requests sit 50+ hours waiting for review and QA handoffs.
+              </p>
+            </div>
+            <div class="card-light">
+              <div class="mono" style="font-size:16px; color:var(--amber); font-weight:600;">BLIND SPOT 02</div>
+              <h3 style="font-size:28px; margin:14px 0;">Unmeasured Stability</h3>
+              <p style="font-size:21px; color:var(--muted); line-height:1.5;">
+                Jira boards track tickets, not Change Failure Rate or Mean Time to Recovery when releases roll back.
+              </p>
+            </div>
+            <div class="card-light">
+              <div class="mono" style="font-size:16px; color:var(--indigo); font-weight:600;">BLIND SPOT 03</div>
+              <h3 style="font-size:28px; margin:14px 0;">$30/User SaaS Tax</h3>
+              <p style="font-size:21px; color:var(--muted); line-height:1.5;">
+                Enterprise telemetry tools (Swarmia, LinearB) lock DORA &amp; Flow insights behind expensive per-seat licenses.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bar">
+          <span>FlowPulse · Problem Statement</span>
+          <span class="mono">02 / 06</span>
+        </div>
+      </section>
+
+      <!-- Slide 3: DORA 4 Keys -->
+      <section class="slide slide-light">
+        <div class="eyebrow">02 · DORA 4 Key Metrics</div>
+        <div style="display:flex; flex-direction:column; gap:36px;">
+          <h2>Speed &amp; Stability Benchmarked Across 10 ART Squads.</h2>
+          <div class="grid-4">
+            <div class="card-light">
+              <span class="badge badge-emerald">ELITE</span>
+              <div class="kpi-val tabular">15.6 / wk</div>
+              <div class="kpi-label">Deployment Frequency</div>
+            </div>
+            <div class="card-light">
+              <span class="badge badge-indigo">HIGH</span>
+              <div class="kpi-val tabular">3.1 days</div>
+              <div class="kpi-label">Lead Time for Changes</div>
+            </div>
+            <div class="card-light">
+              <span class="badge badge-amber">MEDIUM</span>
+              <div class="kpi-val tabular">13.4%</div>
+              <div class="kpi-label">Change Failure Rate</div>
+            </div>
+            <div class="card-light">
+              <span class="badge badge-emerald">ELITE</span>
+              <div class="kpi-val tabular">51 mins</div>
+              <div class="kpi-label">Mean Time to Recovery</div>
+            </div>
+          </div>
+          <div class="card-light" style="display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-size:22px; font-weight:600;">Interactive Squad Drill-Down &amp; 1-Click CAB Executive Brief</span>
+            <span class="mono" style="font-size:18px; color:var(--indigo);">Click any squad row &rarr; instant ART isolation</span>
+          </div>
+        </div>
+        <div class="footer-bar">
+          <span>FlowPulse · DORA Executive Scorecard</span>
+          <span class="mono">03 / 06</span>
+        </div>
+      </section>
+
+      <!-- Slide 4: Flow & Bottleneck Radar -->
+      <section class="slide slide-light">
+        <div class="eyebrow">03 · Flow &amp; PR Bottleneck Radar</div>
+        <div style="display:flex; flex-direction:column; gap:36px;">
+          <h2>64% of Cycle Time Was Lost Waiting for Review.</h2>
+          <div class="card-light" style="display:flex; flex-direction:column; gap:24px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:24px; font-weight:700;">4-Stage Cycle Time Breakdown (77h Total)</span>
+              <span class="badge badge-amber">Flow Efficiency: 34%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-seg" style="width:23%; background:#4f46e5;">Coding 18h</div>
+              <div class="bar-seg" style="width:34%; background:#f59e0b;">Pickup Wait 26h</div>
+              <div class="bar-seg" style="width:30%; background:#ef4444;">Review 23h</div>
+              <div class="bar-seg" style="width:13%; background:#10b981;">Deploy 10h</div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card-light">
+              <h3 style="font-size:24px; margin-bottom:10px;">85th Percentile Aging WIP Alerts</h3>
+              <p style="font-size:20px; color:var(--muted); line-height:1.5;">Surfaces blocked QA &amp; Review items with slide-over Scrum Master swarming recommendations.</p>
+            </div>
+            <div class="card-light">
+              <h3 style="font-size:24px; margin-bottom:10px;">Risky &amp; Stale PR Detection</h3>
+              <p style="font-size:20px; color:var(--muted); line-height:1.5;">Flags oversized PRs (&gt; 500 LOC) and unreviewed branches before they cause merge conflicts.</p>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bar">
+          <span>FlowPulse · Flow Bottleneck Radar</span>
+          <span class="mono">04 / 06</span>
+        </div>
+      </section>
+
+      <!-- Slide 5: What-If Coaching Simulator -->
+      <section class="slide slide-dark">
+        <div class="eyebrow">04 · What-If Coaching Simulator</div>
+        <div style="display:flex; flex-direction:column; gap:40px;">
+          <h2>Test Process Changes Before Sprint Retro.</h2>
+          <div class="grid-3">
+            <div class="card-dark">
+              <div class="mono" style="color:#818cf8; font-size:16px;">LEVER 01</div>
+              <div class="kpi-val tabular" style="color:#fff;">26h &rarr; 6h</div>
+              <div class="kpi-label" style="color:#94a3b8;">Target PR Pickup SLA</div>
+            </div>
+            <div class="card-dark">
+              <div class="mono" style="color:#6ee7b7; font-size:16px;">PROJECTED IMPACT</div>
+              <div class="kpi-val tabular" style="color:#6ee7b7;">3.1d &rarr; 1.9d</div>
+              <div class="kpi-label" style="color:#94a3b8;">Lead Time (-39%)</div>
+            </div>
+            <div class="card-dark">
+              <div class="mono" style="color:#6ee7b7; font-size:16px;">PREDICTABILITY</div>
+              <div class="kpi-val tabular" style="color:#fff;">72% &rarr; 87%</div>
+              <div class="kpi-label" style="color:#94a3b8;">Sprint Commitment Confidence</div>
+            </div>
+          </div>
+          <p class="lead">One-click Coaching Playbook presets snap sliders to real Scrum Master interventions: 4h PR SLA, WIP caps, and story splitting.</p>
+        </div>
+        <div class="footer-bar">
+          <span>FlowPulse · What-If Simulator</span>
+          <span class="mono">05 / 06</span>
+        </div>
+      </section>
+
+      <!-- Slide 6: Architecture & Live Links -->
+      <section class="slide slide-light">
+        <div class="eyebrow">05 · Zero-Cost Architecture &amp; Live Ecosystem</div>
+        <div style="display:flex; flex-direction:column; gap:36px;">
+          <h2>Local-First Speed. Live Portfolio Integration.</h2>
+          <div class="grid-2">
+            <div class="card-light">
+              <h3 style="font-size:26px; margin-bottom:12px;">Live Data Bridges</h3>
+              <p style="font-size:21px; color:var(--muted); line-height:1.55;">
+                Syncs issues, blockers, and releases from <strong>Apex Agile</strong> (:3004 / Vercel) and analyzes any public <strong>GitHub Repo</strong> with zero API keys.
+              </p>
+            </div>
+            <div class="card-light">
+              <h3 style="font-size:26px; margin-bottom:12px;">Strict ₹0 Stack</h3>
+              <p style="font-size:21px; color:var(--muted); line-height:1.55;">
+                Next.js 16 App Router + native <code class="mono">node:sqlite</code> locally, with automatic in-memory fallback on Vercel Hobby tier.
+              </p>
+            </div>
+          </div>
+          <div class="card-light" style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-dark); color:#fff; border-color:transparent;">
+            <div>
+              <div class="mono" style="font-size:15px; color:#818cf8;">TRY IT LIVE</div>
+              <div style="font-size:28px; font-weight:700; margin-top:4px;">https://flow-pulse-one.vercel.app</div>
+            </div>
+            <div class="mono" style="font-size:18px; color:#94a3b8;">github.com/layyzee/flow-pulse</div>
+          </div>
+        </div>
+        <div class="footer-bar">
+          <span>Balaji Palani · Immediate Joiner (0-Day Notice)</span>
+          <span class="mono">06 / 06</span>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="prevBtn" type="button">&larr; Prev</button>
+    <span id="counter" class="mono">1 / 6</span>
+    <button id="nextBtn" type="button">Next &rarr;</button>
+  </div>
+
+  <script>
+    const stage = document.getElementById('stage');
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counter = document.getElementById('counter');
+    let idx = 0;
+
+    function scaleStage() {
+      const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      stage.style.transform = `scale(${s})`;
+    }
+    window.addEventListener('resize', scaleStage);
+    scaleStage();
+
+    function show(n) {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach((el, i) => el.classList.toggle('active', i === idx));
+      counter.textContent = `${idx + 1} / ${slides.length}`;
+    }
+
+    document.getElementById('prevBtn').onclick = () => show(idx - 1);
+    document.getElementById('nextBtn').onclick = () => show(idx + 1);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') show(idx + 1);
+      if (e.key === 'ArrowLeft') show(idx - 1);
+    });
+  </script>
+</body>
+</html>
