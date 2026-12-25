@@ -82,6 +82,40 @@
       <figcaption class="px-5 py-3 border-t border-mist text-xs text-slateText">FlowPulse DORA Executive Scorecard with Elite/High/Medium/Low benchmarks, 12-week deployment timeline, Investment Mix, and Light/Dark mode.</figcaption>
     </figure>
 
+    <section class="bg-white border border-mist rounded-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-mist bg-mistLight/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-display text-lg font-bold text-ink">Interactive What-If SLA Preview</h2>
+          <p class="text-xs text-slateText">Compare baseline cycle time against enforcing a 4h PR Pickup SLA &amp; WIP cap.</p>
+        </div>
+        <div class="inline-flex p-1 rounded-lg bg-white border border-mist" role="group" aria-label="Simulation mode">
+          <button type="button" data-sim="baseline" aria-pressed="true" class="fp-btn px-3 py-1 rounded-md bg-navy text-white font-mono text-xs font-semibold">Baseline (3.1d)</button>
+          <button type="button" data-sim="target" aria-pressed="false" class="fp-btn px-3 py-1 rounded-md text-slateText hover:text-ink font-mono text-xs">4h SLA + WIP Cap (1.9d)</button>
+        </div>
+      </div>
+
+      <div class="p-6 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-mistLight border border-mist rounded-lg px-4 py-2.5 text-xs">
+          <span id="fp-summary" class="text-navy font-semibold font-mono">Total Cycle Time: 77h · Flow Efficiency: 34%</span>
+          <span id="fp-tier" class="text-teal font-semibold tabular-nums">HIGH Tier · 3.1 days</span>
+        </div>
+
+        <div class="h-4 w-full rounded-full overflow-hidden flex bg-mist">
+          <div id="fp-code" style="width:23%" class="bg-navy transition-all duration-300" title="Coding"></div>
+          <div id="fp-pickup" style="width:34%" class="bg-sand transition-all duration-300" title="Pickup Wait"></div>
+          <div id="fp-review" style="width:30%" class="bg-teal transition-all duration-300" title="Review Time"></div>
+          <div id="fp-deploy" style="width:13%" class="bg-steel transition-all duration-300" title="Deploy"></div>
+        </div>
+
+        <div id="fp-legend" class="flex flex-wrap gap-4 text-xs text-slateText font-mono tabular-nums">
+          <span>Coding: 18h</span>
+          <span>Pickup Wait: 26h</span>
+          <span>Review: 23h</span>
+          <span>Deploy: 10h</span>
+        </div>
+      </div>
+    </section>
+
     <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div class="bg-white border border-mist rounded-2xl p-6 space-y-2">
         <h2 class="font-display text-base font-bold text-ink">Flow &amp; PR Bottleneck Radar</h2>
@@ -93,6 +127,53 @@
       </div>
     </section>
   </main>
+
+  <script>
+    const fpButtons = document.querySelectorAll('.fp-btn');
+    const fpSummary = document.getElementById('fp-summary');
+    const fpTier = document.getElementById('fp-tier');
+    const fpLegend = document.getElementById('fp-legend');
+    const fpCode = document.getElementById('fp-code');
+    const fpPickup = document.getElementById('fp-pickup');
+    const fpReview = document.getElementById('fp-review');
+    const fpDeploy = document.getElementById('fp-deploy');
+
+    const states = {
+      baseline: {
+        summary: 'Total Cycle Time: 77h · Flow Efficiency: 34%',
+        tier: 'HIGH Tier · 3.1 days',
+        widths: ['23%', '34%', '30%', '13%'],
+        legend: '<span>Coding: 18h</span><span>Pickup Wait: 26h</span><span>Review: 23h</span><span>Deploy: 10h</span>',
+      },
+      target: {
+        summary: 'Total Cycle Time: 48h (-38%) · Flow Efficiency: 47%',
+        tier: 'ELITE Trajectory · 1.9 days',
+        widths: ['33%', '13%', '33%', '21%'],
+        legend: '<span>Coding: 16h</span><span>Pickup Wait: 6h</span><span>Review: 16h</span><span>Deploy: 10h</span>',
+      },
+    };
+
+    fpButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-sim');
+        const s = states[mode];
+        fpButtons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.className = active
+            ? 'fp-btn px-3 py-1 rounded-md bg-navy text-white font-mono text-xs font-semibold'
+            : 'fp-btn px-3 py-1 rounded-md text-slateText hover:text-ink font-mono text-xs';
+        });
+        fpSummary.textContent = s.summary;
+        fpTier.textContent = s.tier;
+        fpCode.style.width = s.widths[0];
+        fpPickup.style.width = s.widths[1];
+        fpReview.style.width = s.widths[2];
+        fpDeploy.style.width = s.widths[3];
+        fpLegend.innerHTML = s.legend;
+      });
+    });
+  </script>
 
 </body>
 </html>
