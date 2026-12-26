@@ -756,6 +756,9 @@
           <button id="copy-brief-btn" type="button" class="px-4 py-2.5 rounded-lg border border-navy text-sand hover:border-sand hover:text-white font-medium text-xs font-mono transition-colors">
             Copy Recruiter Brief
           </button>
+          <button id="skim-open-btn" type="button" class="px-4 py-2.5 rounded-lg border border-navy text-mist hover:border-sand hover:text-white font-medium text-xs font-mono transition-colors">
+            Skim 30s Brief
+          </button>
           <a href="https://wa.me/917540015522?text=Hi%20Balaji,%20reviewed%20your%20portfolio%20for%20a%20Scrum%20Master%20role." target="_blank" rel="noopener noreferrer" class="text-mist hover:text-white underline underline-offset-4">
             WhatsApp +91-7540015522
           </a>
@@ -769,9 +772,74 @@
         <p><a href="https://bcert.me/seaqdjrdg" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-sand transition-colors">Certified ScrumMaster® (CSM®)</a> · Scrum Alliance</p>
         <p>SAFe® 6 Scrum Master (SSM) · Scaled Agile</p>
         <p>B.E. Computer Science &amp; Engineering · Anna University</p>
+        <p id="mumbai-clock" class="font-mono text-sand pt-2">Mumbai · IST</p>
       </div>
     </div>
   </footer>
+
+  <!-- 30-Second Executive "Skim it" Brief Modal (inspired by benroachdesign.com) -->
+  <div id="skim-modal" role="dialog" aria-modal="true" aria-labelledby="skim-title" hidden class="fixed inset-0 z-50 bg-midnight/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl rounded-2xl bg-white border border-mist overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 bg-midnight text-mist flex items-center justify-between border-b border-navy/60">
+        <div>
+          <h2 id="skim-title" class="font-display text-lg font-bold text-white">Balaji Palani — 30-Second Brief</h2>
+          <p class="text-xs font-mono text-sand">Senior Scrum Master · Agile Delivery Lead · 0 Days Notice</p>
+        </div>
+        <button id="skim-close" type="button" aria-label="Close brief modal" class="h-8 w-8 rounded-lg border border-navy text-mist hover:text-white flex items-center justify-center">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-12 gap-6 text-xs">
+        <div class="sm:col-span-4 space-y-4">
+          <div class="p-3 rounded-xl bg-mistLight border border-mist space-y-2.5">
+            <div><div class="font-display text-xl font-bold text-ink">+20%</div><div class="text-navy">Velocity across 3 UK BFSI squads</div></div>
+            <div><div class="font-display text-xl font-bold text-ink">-40%</div><div class="text-navy">Mid-sprint blockers cut</div></div>
+            <div><div class="font-display text-xl font-bold text-ink">10 Teams</div><div class="text-navy">Verizon SAFe ART PI Planning</div></div>
+          </div>
+          <div class="text-navy space-y-1">
+            <div><strong class="text-ink">Certs:</strong> CSM® · SAFe® 6 SSM</div>
+            <div><strong class="text-ink">Base:</strong> Mumbai (GMT / EST overlap)</div>
+            <div><strong class="text-ink">Prior:</strong> React.js, AWS, CI/CD (7.5+ yrs)</div>
+          </div>
+        </div>
+        <div class="sm:col-span-8 space-y-3 text-slateText leading-relaxed">
+          <div><h3 class="font-display text-xs font-bold text-ink mb-0.5">Context</h3><p>Teams lose velocity to unclear API contracts, oversized stories, noisy ceremonies, and hidden cross-squad blockers.</p></div>
+          <div><h3 class="font-display text-xs font-bold text-ink mb-0.5">What I do</h3><p>Combine hands-on engineering fluency with calm Scrum/SAFe facilitation — enforcing crisp DoR/DoD gates, WIP limits, and blameless post-mortems.</p></div>
+          <div><h3 class="font-display text-xs font-bold text-ink mb-0.5">Live proof built (₹0 open source)</h3><p>Shipped a full interconnected Agile suite: <strong>Apex Agile</strong> (sub-50ms Jira alt), <strong>Cadence</strong> (21 retro &amp; illustrated boards), <strong>FlowPulse</strong> (DORA), <strong>SprintFlight</strong> (Monte Carlo), <strong>Dependency Radar</strong> (ROAM), <strong>IncidentOps</strong> (MTTR), and <strong>StandupCopilot</strong>.</p></div>
+          <div class="pt-2 flex flex-wrap gap-2">
+            <a href="https://balaboard-2skm.onrender.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-teal hover:bg-steel text-white font-semibold transition-colors">Try Cadence ↗</a>
+            <a href="https://layyzee.github.io/sprint-flight/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg border border-mist hover:border-teal text-ink font-semibold transition-colors">Try SprintFlight ↗</a>
+            <a href="mailto:balajinia@gmail.com" class="px-3 py-1.5 rounded-lg border border-mist hover:border-teal text-ink font-semibold transition-colors">Email Balaji</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      // Live Mumbai · IST clock
+      const clockEl = document.getElementById('mumbai-clock');
+      const tick = () => {
+        if (!clockEl) return;
+        const t = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true });
+        clockEl.textContent = `Mumbai · ${t} IST`;
+      };
+      tick();
+      setInterval(tick, 30000);
+
+      // 30s Executive "Skim it" Brief modal
+      const modal = document.getElementById('skim-modal');
+      const openBtn = document.getElementById('skim-open-btn');
+      const closeBtn = document.getElementById('skim-close');
+      if (modal && openBtn && closeBtn) {
+        const close = () => { modal.hidden = true; };
+        openBtn.addEventListener('click', () => { modal.hidden = false; closeBtn.focus(); });
+        closeBtn.addEventListener('click', close);
+        modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) close(); });
+      }
+    })();
+  </script>
 
   <!-- ⌘K Quick-Jump & Recruiter Actions Palette -->
   <div id="cmdk-modal" role="dialog" aria-modal="true" aria-labelledby="cmdk-title" hidden class="fixed inset-0 z-50 bg-midnight/75 backdrop-blur-sm flex items-center justify-center p-4">
