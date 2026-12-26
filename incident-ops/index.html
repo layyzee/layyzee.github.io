@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IncidentOps — Blameless Post-Mortem &amp; MTTR Studio</title>
+  <meta name="description" content="Calculate MTTD/MTTR automatically, document blameless incident timelines, export post-mortem Markdown, and send corrective actions directly to Apex Agile." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0F0F18',
+            navyDeep: '#243142',
+            navy: '#33455B',
+            steel: '#486596',
+            mist: '#D6E0EA',
+            mistLight: '#F4F7FA',
+            sand: '#E5DCBD',
+            teal: '#177354',
+            ink: '#151B26'
+          },
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #F4F7FA; color: #151B26; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    :focus-visible { outline: 2px solid #177354; outline-offset: 2px; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <header class="bg-midnight text-mist border-b border-navy/60">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#177354" />
+          <path d="M7 16H11L14 9L18 23L21 16H25" stroke="#F4F7FA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="flex items-center gap-2">
+          <span class="font-display font-bold text-white text-base tracking-tight">IncidentOps</span>
+          <span class="text-[11px] font-mono text-sand hidden sm:inline">Post-Mortem &amp; MTTR</span>
+        </div>
+      </div>
+      <nav class="flex items-center gap-2 text-xs">
+        <a href="https://layyzee.github.io/" class="px-2.5 py-1.5 rounded-lg text-mist hover:text-white hover:bg-navyDeep transition-colors">← Portfolio</a>
+        <a href="https://balaboard-2skm.onrender.com/?room=rca-5whys" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-lg border border-navy text-mist hover:text-white hover:border-sand transition-colors">Open 5 Whys in Cadence ↗</a>
+        <button id="copy-pm-btn" class="px-3 py-1.5 rounded-lg bg-teal hover:bg-steel text-white font-semibold transition-colors">
+          Copy Post-Mortem
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-5 py-8 space-y-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+          Blameless Incident Post-Mortem Studio
+        </h1>
+        <p class="text-sm text-navy mt-1 max-w-2xl">
+          Reconstruct incident timelines, auto-compute MTTD and MTTR, export clean post-mortem docs, and push corrective actions directly to Apex Agile.
+        </p>
+      </div>
+      <button id="send-apex-btn" class="px-3.5 py-2 rounded-lg bg-teal hover:bg-steel text-white text-xs font-semibold transition-colors shrink-0">
+        Send Actions to Apex Agile ↗
+      </button>
+    </div>
+
+    <p id="apex-status" class="hidden text-xs font-mono px-3 py-2 rounded-lg border"></p>
+
+    <!-- MTTR / MTTD KPIs -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white border border-mist rounded-xl p-4">
+        <div class="text-xs text-navy">Severity</div>
+        <select id="inc-sev" class="mt-1 font-display text-xl font-bold text-ink bg-transparent focus:outline-none">
+          <option value="SEV-1">SEV-1</option>
+          <option value="SEV-2" selected>SEV-2</option>
+          <option value="SEV-3">SEV-3</option>
+        </select>
+      </div>
+      <div class="bg-white border border-mist rounded-xl p-4">
+        <div class="text-xs text-navy">MTTD (detect)</div>
+        <div id="kpi-mttd" class="font-display text-2xl font-bold text-ink mt-1 tabular-nums">—</div>
+      </div>
+      <div class="bg-white border border-teal/50 rounded-xl p-4">
+        <div class="text-xs text-teal font-semibold">MTTR (resolve)</div>
+        <div id="kpi-mttr" class="font-display text-2xl font-bold text-ink mt-1 tabular-nums">—</div>
+      </div>
+      <div class="bg-white border border-mist rounded-xl p-4">
+        <div class="text-xs text-navy">Corrective actions</div>
+        <div id="kpi-actions" class="font-display text-2xl font-bold text-ink mt-1 tabular-nums">0</div>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Incident Summary & Blameless Reflection -->
+      <div class="lg:col-span-7 bg-white border border-mist rounded-xl p-6 space-y-4">
+        <h2 class="font-display text-base font-semibold text-ink">Incident summary</h2>
+        <div>
+          <label class="block text-xs font-medium text-navy mb-1">Title</label>
+          <input id="inc-title" type="text" value="Checkout payment timeout spike after DB migration" class="w-full px-3 py-2 text-xs rounded-lg border border-mist bg-mistLight focus:bg-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-navy mb-1">Customer impact</label>
+          <input id="inc-impact" type="text" value="~14% of UK card checkouts returned HTTP 504 for 18 minutes" class="w-full px-3 py-2 text-xs rounded-lg border border-mist bg-mistLight focus:bg-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-navy mb-1">Contributing factors (blameless)</label>
+          <textarea id="inc-root" rows="3" class="w-full px-3 py-2 text-xs rounded-lg border border-mist bg-mistLight focus:bg-white">Missing composite index triggered full table scan under Friday traffic peak. CI migration check validated syntax but not query execution plan against prod-sized row counts.</textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-navy mb-1">Corrective actions (one per line)</label>
+          <textarea id="inc-actions" rows="3" class="w-full px-3 py-2 text-xs font-mono rounded-lg border border-mist bg-mistLight focus:bg-white">Add automated EXPLAIN query-plan gate to CI before migrations
+Create P95 latency burn-rate alert on checkout payment endpoint
+Document fast-rollback runbook for zero-downtime DB releases</textarea>
+        </div>
+      </div>
+
+      <!-- Timeline Scrubber -->
+      <div class="lg:col-span-5 bg-white border border-mist rounded-xl p-6 space-y-4">
+        <h2 class="font-display text-base font-semibold text-ink">Incident timeline (UTC)</h2>
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div>
+            <label class="block text-[11px] font-medium text-navy mb-1">Impact started</label>
+            <input id="t-start" type="time" value="14:02" class="w-full px-2.5 py-2 font-mono rounded-lg border border-mist bg-mistLight" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-navy mb-1">Alert fired (detected)</label>
+            <input id="t-detect" type="time" value="14:06" class="w-full px-2.5 py-2 font-mono rounded-lg border border-mist bg-mistLight" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-navy mb-1">Mitigated</label>
+            <input id="t-mitigate" type="time" value="14:20" class="w-full px-2.5 py-2 font-mono rounded-lg border border-mist bg-mistLight" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-navy mb-1">Fully resolved</label>
+            <input id="t-resolve" type="time" value="14:38" class="w-full px-2.5 py-2 font-mono rounded-lg border border-mist bg-mistLight" />
+          </div>
+        </div>
+
+        <div id="timeline-rail" class="pt-4 border-t border-mist space-y-3 text-xs"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const toMins = (hhmm) => {
+      const [h, m] = (hhmm || '00:00').split(':').map(Number);
+      return h * 60 + m;
+    };
+
+    function updateMetrics() {
+      const s = toMins(document.getElementById('t-start').value);
+      const d = toMins(document.getElementById('t-detect').value);
+      const m = toMins(document.getElementById('t-mitigate').value);
+      const r = toMins(document.getElementById('t-resolve').value);
+
+      const mttd = Math.max(0, d - s);
+      const mttr = Math.max(0, r - s);
+      document.getElementById('kpi-mttd').textContent = `${mttd} min`;
+      document.getElementById('kpi-mttr').textContent = `${mttr} min`;
+
+      const actions = document.getElementById('inc-actions').value.split('\n').map(l => l.trim()).filter(Boolean);
+      document.getElementById('kpi-actions').textContent = actions.length;
+
+      const rail = [
+        { time: document.getElementById('t-start').value, label: 'Impact began', color: 'bg-rose-500' },
+        { time: document.getElementById('t-detect').value, label: `Detected (+${mttd}m MTTD)`, color: 'bg-amber-500' },
+        { time: document.getElementById('t-mitigate').value, label: `Mitigated (+${Math.max(0, m - s)}m)`, color: 'bg-sky-500' },
+        { time: document.getElementById('t-resolve').value, label: `Resolved (+${mttr}m MTTR)`, color: 'bg-teal' }
+      ];
+      document.getElementById('timeline-rail').innerHTML = rail.map(item => `
+        <div class="flex items-center gap-3">
+          <span class="font-mono text-[11px] text-navy w-12 tabular-nums">${item.time}</span>
+          <span class="w-2.5 h-2.5 rounded-full ${item.color} shrink-0"></span>
+          <span class="font-medium text-ink">${item.label}</span>
+        </div>
+      `).join('');
+    }
+
+    ['t-start', 't-detect', 't-mitigate', 't-resolve', 'inc-actions'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateMetrics);
+    });
+
+    document.getElementById('copy-pm-btn').addEventListener('click', () => {
+      const sev = document.getElementById('inc-sev').value;
+      const title = document.getElementById('inc-title').value;
+      const impact = document.getElementById('inc-impact').value;
+      const root = document.getElementById('inc-root').value;
+      const actions = document.getElementById('inc-actions').value.split('\n').map(l => l.trim()).filter(Boolean);
+      const md = [
+        `# [${sev}] Blameless Post-Mortem: ${title}`,
+        `- **MTTD:** ${document.getElementById('kpi-mttd').textContent}`,
+        `- **MTTR:** ${document.getElementById('kpi-mttr').textContent}`,
+        `- **Impact:** ${impact}`,
+        '',
+        `## Contributing Factors`,
+        root,
+        '',
+        `## Corrective Actions`,
+        ...actions.map(a => `- [ ] ${a}`)
+      ].join('\n');
+      navigator.clipboard.writeText(md);
+      const btn = document.getElementById('copy-pm-btn');
+      btn.textContent = 'Copied Post-Mortem';
+      setTimeout(() => btn.textContent = 'Copy Post-Mortem', 1800);
+    });
+
+    document.getElementById('send-apex-btn').addEventListener('click', async () => {
+      const actions = document.getElementById('inc-actions').value.split('\n').map(l => l.trim()).filter(Boolean);
+      const status = document.getElementById('apex-status');
+      status.classList.remove('hidden');
+      status.className = 'text-xs font-mono px-3 py-2 rounded-lg border bg-white border-mist text-navy';
+      status.textContent = 'Sending corrective actions to Apex Agile…';
+
+      let sent = 0;
+      const sev = document.getElementById('inc-sev').value;
+      const incTitle = document.getElementById('inc-title').value;
+      for (const action of actions) {
+        try {
+          const res = await fetch('https://apex-agile.vercel.app/api/issues', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              project_id: 'proj-bfsi',
+              title: `[${sev}] ${action}`,
+              description: `Corrective action from IncidentOps post-mortem: ${incTitle}`,
+              issue_type: 'task',
+              priority: sev === 'SEV-1' ? 'critical' : 'high',
+              story_points: 2
+            })
+          });
+          if (res.ok) sent++;
+        } catch {}
+      }
+
+      if (sent > 0) {
+        status.className = 'text-xs font-mono px-3 py-2 rounded-lg border bg-emerald-50 border-emerald-200 text-emerald-900';
+        status.textContent = `Sent ${sent}/${actions.length} corrective actions directly to Apex Agile.`;
+      } else {
+        status.className = 'text-xs font-mono px-3 py-2 rounded-lg border bg-amber-50 border-amber-200 text-amber-900';
+        status.textContent = 'Could not reach Apex Agile right now — use Copy Post-Mortem.';
+      }
+    });
+
+    updateMetrics();
+  </script>
+</body>
+</html>

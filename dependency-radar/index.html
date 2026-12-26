@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dependency Radar — Cross-Team ROAM &amp; Critical-Path Graph</title>
+  <meta name="description" content="Visualize cross-team dependencies across Agile Release Trains, detect circular blockers automatically, manage ROAM status, and export executive RAID briefs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0F0F18',
+            navyDeep: '#243142',
+            navy: '#33455B',
+            steel: '#486596',
+            mist: '#D6E0EA',
+            mistLight: '#F4F7FA',
+            sand: '#E5DCBD',
+            teal: '#177354',
+            ink: '#151B26'
+          },
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #F4F7FA; color: #151B26; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    :focus-visible { outline: 2px solid #177354; outline-offset: 2px; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <header class="bg-midnight text-mist border-b border-navy/60">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#177354" />
+          <circle cx="10" cy="11" r="3" fill="#E5DCBD" />
+          <circle cx="22" cy="11" r="3" fill="#F4F7FA" />
+          <circle cx="16" cy="22" r="3" fill="#F4F7FA" />
+          <path d="M12.5 12.5L19.5 12.5M11.5 13.5L14.5 19.5M20.5 13.5L17.5 19.5" stroke="#E5DCBD" stroke-width="1.8" />
+        </svg>
+        <div class="flex items-center gap-2">
+          <span class="font-display font-bold text-white text-base tracking-tight">Dependency Radar</span>
+          <span class="text-[11px] font-mono text-sand hidden sm:inline">ROAM &amp; Critical Path</span>
+        </div>
+      </div>
+      <nav class="flex items-center gap-2 text-xs">
+        <a href="https://layyzee.github.io/" class="px-2.5 py-1.5 rounded-lg text-mist hover:text-white hover:bg-navyDeep transition-colors">← Portfolio</a>
+        <a href="https://layyzee.github.io/sprint-flight/" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-lg border border-navy text-mist hover:text-white hover:border-sand transition-colors">SprintFlight</a>
+        <a href="https://balaboard-2skm.onrender.com" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex px-2.5 py-1.5 rounded-lg border border-navy text-mist hover:text-white hover:border-sand transition-colors">Cadence ↗</a>
+        <button id="copy-roam-btn" class="px-3 py-1.5 rounded-lg bg-teal hover:bg-steel text-white font-semibold transition-colors">
+          Copy ROAM Brief
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-5 py-8 space-y-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+          Cross-Team Dependency &amp; ROAM Board
+        </h1>
+        <p class="text-sm text-navy mt-1 max-w-2xl">
+          Map who blocks whom across squads, automatically detect circular deadlocks, and track ROAM mitigation before PI Planning or steering reviews.
+        </p>
+      </div>
+      <button id="reset-demo-btn" class="px-3 py-1.5 rounded-lg bg-white border border-mist hover:border-teal text-xs font-medium text-ink transition-colors shrink-0">
+        Reset Sample ART
+      </button>
+    </div>
+
+    <!-- KPI Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white border border-mist rounded-xl p-4">
+        <div class="text-xs text-navy">Total dependencies</div>
+        <div id="kpi-total" class="font-display text-2xl font-bold text-ink mt-1 tabular-nums">0</div>
+      </div>
+      <div class="bg-white border border-rose-200 rounded-xl p-4">
+        <div class="text-xs text-rose-700 font-medium">High-risk / blocked</div>
+        <div id="kpi-blocked" class="font-display text-2xl font-bold text-ink mt-1 tabular-nums">0</div>
+      </div>
+      <div class="bg-white border border-mist rounded-xl p-4">
+        <div class="text-xs text-navy">Circular loops detected</div>
+        <div id="kpi-cycles" class="font-display text-2xl font-bold text-ink mt-1 tabular-nums">0</div>
+      </div>
+      <div class="bg-white border border-teal/50 rounded-xl p-4">
+        <div class="text-xs text-teal font-semibold">Resolved / mitigated</div>
+        <div id="kpi-mitigated" class="font-display text-2xl font-bold text-ink mt-1 tabular-nums">0%</div>
+      </div>
+    </section>
+
+    <div id="cycle-alert" class="hidden px-4 py-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs font-medium"></div>
+
+    <!-- Interactive Graph + Add Form -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-8 bg-white border border-mist rounded-xl p-4 flex flex-col">
+        <div class="flex items-center justify-between mb-3 px-1">
+          <h2 class="font-display text-sm font-semibold text-ink">Squad dependency graph</h2>
+          <span class="text-[11px] font-mono text-navy">Arrow = blocks → blocked by</span>
+        </div>
+        <div class="bg-mistLight border border-mist rounded-lg overflow-hidden">
+          <svg id="dep-svg" viewBox="0 0 720 340" class="w-full h-[300px] sm:h-[340px]"></svg>
+        </div>
+      </div>
+
+      <form id="add-dep-form" class="lg:col-span-4 bg-white border border-mist rounded-xl p-5 space-y-4">
+        <h2 class="font-display text-sm font-semibold text-ink">Add dependency</h2>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-medium text-navy mb-1">Upstream squad</label>
+            <select id="from-squad" class="w-full px-2.5 py-2 text-xs rounded-lg border border-mist bg-mistLight"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-navy mb-1">Blocked squad</label>
+            <select id="to-squad" class="w-full px-2.5 py-2 text-xs rounded-lg border border-mist bg-mistLight"></select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-medium text-navy mb-1">Dependency summary</label>
+          <input id="dep-label" type="text" required placeholder="e.g. Payments webhook v2 schema" class="w-full px-3 py-2 text-xs rounded-lg border border-mist bg-mistLight focus:bg-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-medium text-navy mb-1">ROAM status</label>
+            <select id="dep-roam" class="w-full px-2.5 py-2 text-xs rounded-lg border border-mist bg-mistLight">
+              <option value="Owned">Owned</option>
+              <option value="Mitigated">Mitigated</option>
+              <option value="Resolved">Resolved</option>
+              <option value="Accepted">Accepted</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-navy mb-1">Owner</label>
+            <input id="dep-owner" type="text" placeholder="e.g. Sarah" class="w-full px-2.5 py-2 text-xs rounded-lg border border-mist bg-mistLight focus:bg-white" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-teal hover:bg-steel text-white text-xs font-semibold transition-colors">
+          Add to Dependency Radar
+        </button>
+      </form>
+    </section>
+
+    <!-- ROAM Register Table -->
+    <section class="bg-white border border-mist rounded-xl overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-mist flex items-center justify-between">
+        <h2 class="font-display text-sm font-semibold text-ink">Active ROAM Register</h2>
+        <span class="text-[11px] font-mono text-navy">Click status badge to cycle ROAM</span>
+      </div>
+      <div id="roam-list" class="divide-y divide-mist text-xs"></div>
+    </section>
+  </main>
+
+  <script>
+    const SQUADS = [
+      { id: 'Payments', x: 130, y: 90, color: '#177354' },
+      { id: 'Identity', x: 360, y: 65, color: '#486596' },
+      { id: 'Web App', x: 590, y: 95, color: '#33455B' },
+      { id: 'Mobile', x: 520, y: 260, color: '#7c69a8' },
+      { id: 'Platform', x: 200, y: 260, color: '#c97a3d' }
+    ];
+
+    const DEFAULT_DEPS = [
+      { id: 'd1', from: 'Identity', to: 'Web App', label: 'OAuth2 SSO token refresh contract', roam: 'Owned', owner: 'Alex' },
+      { id: 'd2', from: 'Payments', to: 'Mobile', label: '3DS2 settlement webhook payload', roam: 'Mitigated', owner: 'Sarah' },
+      { id: 'd3', from: 'Platform', to: 'Payments', label: 'Staging DB read-replica parity', roam: 'Owned', owner: 'David' },
+      { id: 'd4', from: 'Web App', to: 'Identity', label: 'Shared session cookie policy', roam: 'Accepted', owner: 'Maya' },
+      { id: 'd5', from: 'Platform', to: 'Web App', label: 'CDN cache-purge API endpoint', roam: 'Resolved', owner: 'Balaji' }
+    ];
+
+    const ROAM_CYCLE = ['Owned', 'Mitigated', 'Resolved', 'Accepted'];
+    const ROAM_STYLE = {
+      Resolved: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+      Mitigated: 'bg-sky-50 text-sky-800 border-sky-200',
+      Owned: 'bg-amber-50 text-amber-800 border-amber-200',
+      Accepted: 'bg-rose-50 text-rose-800 border-rose-200'
+    };
+
+    let deps = JSON.parse(localStorage.getItem('dep_radar_items') || 'null') || [...DEFAULT_DEPS];
+
+    function save() {
+      localStorage.setItem('dep_radar_items', JSON.stringify(deps));
+    }
+
+    function detectCycles(edges) {
+      const adj = new Map();
+      edges.forEach(e => {
+        if (e.roam === 'Resolved') return;
+        if (!adj.has(e.from)) adj.set(e.from, []);
+        adj.get(e.from).push(e.to);
+      });
+      const cyclePairs = new Set();
+      edges.forEach(e => {
+        if (e.roam === 'Resolved') return;
+        const visited = new Set();
+        const stack = [e.to];
+        while (stack.length) {
+          const cur = stack.pop();
+          if (cur === e.from) { cyclePairs.add(e.id); break; }
+          if (visited.has(cur)) continue;
+          visited.add(cur);
+          (adj.get(cur) || []).forEach(n => stack.push(n));
+        }
+      });
+      return cyclePairs;
+    }
+
+    function render() {
+      const squadMap = Object.fromEntries(SQUADS.map(s => [s.id, s]));
+      const cycles = detectCycles(deps);
+
+      document.getElementById('kpi-total').textContent = deps.length;
+      document.getElementById('kpi-blocked').textContent = deps.filter(d => d.roam === 'Owned' || d.roam === 'Accepted').length;
+      document.getElementById('kpi-cycles').textContent = Math.floor(cycles.size / 2);
+      const safe = deps.filter(d => d.roam === 'Resolved' || d.roam === 'Mitigated').length;
+      document.getElementById('kpi-mitigated').textContent = deps.length ? `${Math.round((safe / deps.length) * 100)}%` : '0%';
+
+      const alertEl = document.getElementById('cycle-alert');
+      if (cycles.size > 0) {
+        alertEl.classList.remove('hidden');
+        alertEl.textContent = `Circular dependency detected across ${cycles.size} link(s) — highlighted in rose on the graph. Resolve one side to unblock delivery.`;
+      } else {
+        alertEl.classList.add('hidden');
+      }
+
+      // Render SVG graph
+      const svg = document.getElementById('dep-svg');
+      const arrowDefs = `
+        <defs>
+          <marker id="arr-ok" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#486596" />
+          </marker>
+          <marker id="arr-risk" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 Z" fill="#e11d48" />
+          </marker>
+        </defs>
+      `;
+
+      const edgesHtml = deps.map((d, i) => {
+        const a = squadMap[d.from], b = squadMap[d.to];
+        if (!a || !b) return '';
+        const isCycle = cycles.has(d.id);
+        const mx = (a.x + b.x) / 2;
+        const my = (a.y + b.y) / 2 + (i % 2 === 0 ? -18 : 18);
+        const stroke = isCycle ? '#e11d48' : d.roam === 'Resolved' ? '#10b981' : '#486596';
+        const dash = d.roam === 'Resolved' ? 'stroke-dasharray="5 5"' : '';
+        return `<path d="M${a.x} ${a.y} Q${mx} ${my} ${b.x} ${b.y}" fill="none" stroke="${stroke}" stroke-width="${isCycle ? 2.5 : 1.75}" ${dash} opacity="${d.roam === 'Resolved' ? 0.45 : 0.85}" marker-end="url(#${isCycle ? 'arr-risk' : 'arr-ok'})" />`;
+      }).join('');
+
+      const nodesHtml = SQUADS.map(s => `
+        <g transform="translate(${s.x}, ${s.y})">
+          <rect x="-54" y="-20" width="108" height="40" rx="10" fill="#FFFFFF" stroke="${s.color}" stroke-width="2" />
+          <circle cx="-36" cy="0" r="4" fill="${s.color}" />
+          <text x="-24" y="4" fill="#151B26" font-size="12" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">${s.id}</text>
+        </g>
+      `).join('');
+
+      svg.innerHTML = arrowDefs + edgesHtml + nodesHtml;
+
+      // Render ROAM register
+      const list = document.getElementById('roam-list');
+      list.innerHTML = deps.length === 0
+        ? '<div class="p-5 text-navy text-center">No active dependencies. Add one above to visualize the ART.</div>'
+        : deps.map(d => `
+          <div class="px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white hover:bg-mistLight/50 transition-colors">
+            <div class="min-w-0">
+              <div class="font-medium text-ink flex items-center gap-2 flex-wrap">
+                <span class="font-mono text-[11px] text-navy">${d.from} → ${d.to}</span>
+                <span>${d.label}</span>
+                ${cycles.has(d.id) ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-rose-100 text-rose-800">Cycle</span>' : ''}
+              </div>
+              <div class="text-[11px] text-navy mt-0.5">Owner: ${d.owner || 'Unassigned'}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button data-cycle="${d.id}" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono border ${ROAM_STYLE[d.roam]} transition-colors">${d.roam}</button>
+              <button data-del="${d.id}" class="text-slate-400 hover:text-rose-600 px-1.5 text-xs" title="Remove">×</button>
+            </div>
+          </div>
+        `).join('');
+
+      list.querySelectorAll('[data-cycle]').forEach(btn => {
+        btn.onclick = () => {
+          const item = deps.find(d => d.id === btn.dataset.cycle);
+          if (!item) return;
+          item.roam = ROAM_CYCLE[(ROAM_CYCLE.indexOf(item.roam) + 1) % ROAM_CYCLE.length];
+          save(); render();
+        };
+      });
+      list.querySelectorAll('[data-del]').forEach(btn => {
+        btn.onclick = () => {
+          deps = deps.filter(d => d.id !== btn.dataset.del);
+          save(); render();
+        };
+      });
+    }
+
+    // Populate dropdowns
+    ['from-squad', 'to-squad'].forEach((id, idx) => {
+      const el = document.getElementById(id);
+      el.innerHTML = SQUADS.map(s => `<option value="${s.id}">${s.id}</option>`).join('');
+      el.selectedIndex = idx === 0 ? 0 : 2;
+    });
+
+    document.getElementById('add-dep-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const from = document.getElementById('from-squad').value;
+      const to = document.getElementById('to-squad').value;
+      const label = document.getElementById('dep-label').value.trim();
+      const roam = document.getElementById('dep-roam').value;
+      const owner = document.getElementById('dep-owner').value.trim() || 'Unassigned';
+      if (!label || from === to) return;
+      deps.unshift({ id: 'd-' + Date.now(), from, to, label, roam, owner });
+      document.getElementById('dep-label').value = '';
+      save(); render();
+    });
+
+    document.getElementById('reset-demo-btn').addEventListener('click', () => {
+      deps = [...DEFAULT_DEPS]; save(); render();
+    });
+
+    document.getElementById('copy-roam-btn').addEventListener('click', () => {
+      const md = [
+        '# ART Cross-Team ROAM Brief',
+        ...deps.map(d => `- **[${d.roam}]** ${d.from} → ${d.to}: ${d.label} (Owner: ${d.owner})`)
+      ].join('\n');
+      navigator.clipboard.writeText(md);
+      const btn = document.getElementById('copy-roam-btn');
+      btn.textContent = 'Copied Brief';
+      setTimeout(() => btn.textContent = 'Copy ROAM Brief', 1800);
+    });
+
+    render();
+  </script>
+</body>
+</html>

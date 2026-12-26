@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SprintFlight — Monte Carlo Forecast &amp; Readiness Simulator</title>
+  <meta name="description" content="10,000-trial probabilistic sprint delivery forecaster and INVEST/DoR pre-sprint readiness auditor. Zero cost, runs 100% locally in your browser." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0F0F18',
+            navyDeep: '#243142',
+            navy: '#33455B',
+            steel: '#486596',
+            mist: '#D6E0EA',
+            mistLight: '#F4F7FA',
+            sand: '#E5DCBD',
+            teal: '#177354',
+            ink: '#151B26'
+          },
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #F4F7FA; color: #151B26; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    :focus-visible { outline: 2px solid #177354; outline-offset: 2px; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Midnight Header matching layyzee.github.io -->
+  <header class="bg-midnight text-mist border-b border-navy/60">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#177354" />
+          <path d="M8 22L15 15L19 18L24 10" stroke="#F4F7FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="24" cy="10" r="2.5" fill="#E5DCBD" />
+        </svg>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-bold text-white text-base tracking-tight">SprintFlight</span>
+            <span class="text-[11px] font-mono text-sand hidden sm:inline">Monte Carlo Forecaster</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-2 text-xs">
+        <a href="https://layyzee.github.io/" class="px-2.5 py-1.5 rounded-lg text-mist hover:text-white hover:bg-navyDeep transition-colors">← Portfolio</a>
+        <a href="https://apex-agile.vercel.app" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-lg border border-navy text-mist hover:text-white hover:border-sand transition-colors">Apex Agile ↗</a>
+        <a href="https://balaboard-2skm.onrender.com" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex px-2.5 py-1.5 rounded-lg border border-navy text-mist hover:text-white hover:border-sand transition-colors">Cadence ↗</a>
+        <button id="copy-brief-btn" class="px-3 py-1.5 rounded-lg bg-teal hover:bg-steel text-white font-semibold transition-colors">
+          Copy Brief
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-5 py-8 space-y-8">
+    <!-- Hero Strip -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+          Probabilistic Delivery Forecasting
+        </h1>
+        <p class="text-sm text-navy mt-1 max-w-2xl">
+          Run 10,000 Monte Carlo trials directly in your browser to answer <em>"When will it be done?"</em> with honest percentiles — plus audit backlog readiness before Sprint Planning.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="sync-apex-btn" class="px-3 py-2 rounded-lg bg-white border border-mist hover:border-teal text-ink text-xs font-semibold transition-colors">
+          Sync from Apex Agile
+        </button>
+        <button id="rerun-btn" class="px-3.5 py-2 rounded-lg bg-teal hover:bg-steel text-white text-xs font-semibold transition-colors">
+          Run 10,000 Trials
+        </button>
+      </div>
+    </div>
+
+    <p id="sync-status" class="hidden text-xs font-mono px-3 py-2 rounded-lg border"></p>
+
+    <!-- Primary Percentile KPI Row -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white border border-mist rounded-xl p-5">
+        <div class="text-xs text-navy font-medium">50% confidence (coin flip)</div>
+        <div id="kpi-p50" class="font-display text-2xl font-bold text-ink mt-1 tabular-nums">—</div>
+        <div id="kpi-p50-sprints" class="text-xs font-mono text-navy mt-1 tabular-nums">—</div>
+      </div>
+      <div class="bg-white border border-teal/50 rounded-xl p-5">
+        <div class="text-xs text-teal font-semibold">85% confidence (recommended)</div>
+        <div id="kpi-p85" class="font-display text-2xl font-bold text-ink mt-1 tabular-nums">—</div>
+        <div id="kpi-p85-sprints" class="text-xs font-mono text-teal mt-1 tabular-nums">—</div>
+      </div>
+      <div class="bg-white border border-mist rounded-xl p-5">
+        <div class="text-xs text-navy font-medium">95% confidence (safe commit)</div>
+        <div id="kpi-p95" class="font-display text-2xl font-bold text-ink mt-1 tabular-nums">—</div>
+        <div id="kpi-p95-sprints" class="text-xs font-mono text-navy mt-1 tabular-nums">—</div>
+      </div>
+      <div class="bg-white border border-mist rounded-xl p-5">
+        <div class="text-xs text-navy font-medium">Backlog readiness (DoR)</div>
+        <div id="kpi-readiness" class="font-display text-2xl font-bold text-ink mt-1 tabular-nums">—</div>
+        <div id="kpi-readiness-sub" class="text-xs font-mono text-navy mt-1 tabular-nums">—</div>
+      </div>
+    </section>
+
+    <!-- Controls + Distribution Chart -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Input Panel -->
+      <div class="lg:col-span-4 bg-white border border-mist rounded-xl p-6 space-y-5">
+        <h2 class="font-display text-base font-semibold text-ink">Simulation inputs</h2>
+
+        <div>
+          <label for="throughput-input" class="block text-xs font-medium text-navy mb-1.5">
+            Past sprint throughput (items completed, comma-separated)
+          </label>
+          <input id="throughput-input" type="text" value="8, 11, 9, 13, 10, 12, 7, 11" class="w-full px-3 py-2 text-xs font-mono rounded-lg border border-mist bg-mistLight focus:bg-white transition-colors" />
+          <p class="text-[11px] text-navy/80 mt-1">Minimum 3 past sprints recommended for realistic variance.</p>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="scope-range" class="text-xs font-medium text-navy">Remaining backlog items</label>
+            <span id="scope-value" class="text-xs font-mono font-semibold text-teal tabular-nums">42 items</span>
+          </div>
+          <input id="scope-range" type="range" min="5" max="150" value="42" class="w-full accent-teal" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="sprint-length" class="block text-xs font-medium text-navy mb-1.5">Sprint length</label>
+            <select id="sprint-length" class="w-full px-2.5 py-2 text-xs rounded-lg border border-mist bg-mistLight focus:bg-white">
+              <option value="7">1 week</option>
+              <option value="14" selected>2 weeks</option>
+              <option value="21">3 weeks</option>
+            </select>
+          </div>
+          <div>
+            <label for="start-date" class="block text-xs font-medium text-navy mb-1.5">Start date</label>
+            <input id="start-date" type="date" class="w-full px-2.5 py-2 text-xs font-mono rounded-lg border border-mist bg-mistLight focus:bg-white" />
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-mist text-xs text-navy space-y-1">
+          <div class="flex justify-between"><span>Mean throughput</span><span id="stat-mean" class="font-mono font-medium text-ink tabular-nums">—</span></div>
+          <div class="flex justify-between"><span>Range (min – max)</span><span id="stat-range" class="font-mono font-medium text-ink tabular-nums">—</span></div>
+          <div class="flex justify-between"><span>Trials executed</span><span class="font-mono font-medium text-ink tabular-nums">10,000</span></div>
+        </div>
+      </div>
+
+      <!-- Distribution Chart -->
+      <div class="lg:col-span-8 bg-white border border-mist rounded-xl p-6 flex flex-col">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="font-display text-base font-semibold text-ink">Completion probability distribution</h2>
+            <p class="text-xs text-navy">Share of 10,000 simulated timelines finishing in each sprint count</p>
+          </div>
+          <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-mistLight border border-mist text-navy">Cumulative &amp; per-sprint</span>
+        </div>
+
+        <div id="chart-bars" class="flex-1 min-h-[240px] flex items-end gap-2 pt-6 pb-2 border-b border-mist"></div>
+        <div class="flex items-center justify-between text-[11px] font-mono text-navy pt-3">
+          <span>Earlier finish (higher risk)</span>
+          <span class="text-teal font-semibold">Teal = 85% confidence threshold</span>
+          <span>Later finish (safer)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pre-Sprint Readiness Auditor (INVEST / DoR) -->
+    <section class="bg-white border border-mist rounded-xl p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="font-display text-base font-semibold text-ink">Pre-Sprint Readiness Auditor (DoR / INVEST)</h2>
+          <p class="text-xs text-navy">One story per line: <span class="font-mono">Title | Points | AC (yes/no)</span>. Catches missing AC and oversized stories before planning.</p>
+        </div>
+        <button id="audit-btn" class="px-3 py-1.5 rounded-lg bg-midnight hover:bg-navyDeep text-white text-xs font-semibold transition-colors shrink-0">
+          Audit Backlog
+        </button>
+      </div>
+
+      <textarea id="backlog-input" rows="5" class="w-full p-3 text-xs font-mono rounded-lg border border-mist bg-mistLight focus:bg-white transition-colors" placeholder="Title | Story Points | AC yes/no">Add OAuth2 SSO login | 5 | yes
+Refactor legacy payment webhook retry queue | 13 | no
+API rate limit telemetry dashboard | 3 | yes
+Partner schema contract check | 8 | no
+Improve loading state on checkout | 2 | yes</textarea>
+
+      <div id="audit-results" class="divide-y divide-mist border border-mist rounded-lg overflow-hidden text-xs"></div>
+    </section>
+  </main>
+
+  <script>
+    const startDateInput = document.getElementById('start-date');
+    startDateInput.value = new Date().toISOString().slice(0, 10);
+
+    const fmtDate = (base, days) => {
+      const d = new Date(base + 'T00:00:00');
+      d.setDate(d.getDate() + days);
+      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    };
+
+    let lastForecast = null;
+
+    function runSimulation() {
+      const raw = document.getElementById('throughput-input').value;
+      const samples = raw.split(/[\s,;]+/).map(Number).filter(n => Number.isFinite(n) && n > 0);
+      if (samples.length === 0) return;
+
+      const scope = Number(document.getElementById('scope-range').value);
+      const sprintDays = Number(document.getElementById('sprint-length').value);
+      const startDate = startDateInput.value || new Date().toISOString().slice(0, 10);
+      document.getElementById('scope-value').textContent = `${scope} items`;
+
+      const TRIALS = 10000;
+      const results = new Array(TRIALS);
+      const counts = new Map();
+
+      for (let t = 0; t < TRIALS; t++) {
+        let done = 0;
+        let sprints = 0;
+        while (done < scope && sprints < 100) {
+          done += samples[Math.floor(Math.random() * samples.length)];
+          sprints++;
+        }
+        results[t] = sprints;
+        counts.set(sprints, (counts.get(sprints) || 0) + 1);
+      }
+
+      results.sort((a, b) => a - b);
+      const p50 = results[Math.floor(TRIALS * 0.50)];
+      const p85 = results[Math.floor(TRIALS * 0.85)];
+      const p95 = results[Math.floor(TRIALS * 0.95)];
+
+      document.getElementById('kpi-p50').textContent = fmtDate(startDate, p50 * sprintDays);
+      document.getElementById('kpi-p50-sprints').textContent = `${p50} sprint${p50 === 1 ? '' : 's'}`;
+      document.getElementById('kpi-p85').textContent = fmtDate(startDate, p85 * sprintDays);
+      document.getElementById('kpi-p85-sprints').textContent = `${p85} sprint${p85 === 1 ? '' : 's'}`;
+      document.getElementById('kpi-p95').textContent = fmtDate(startDate, p95 * sprintDays);
+      document.getElementById('kpi-p95-sprints').textContent = `${p95} sprint${p95 === 1 ? '' : 's'}`;
+
+      const mean = samples.reduce((a, b) => a + b, 0) / samples.length;
+      document.getElementById('stat-mean').textContent = `${mean.toFixed(1)} items/sprint`;
+      document.getElementById('stat-range').textContent = `${Math.min(...samples)} – ${Math.max(...samples)}`;
+
+      // Render histogram
+      const keys = [...counts.keys()].sort((a, b) => a - b);
+      const maxCount = Math.max(...counts.values());
+      const chart = document.getElementById('chart-bars');
+      chart.innerHTML = keys.map(k => {
+        const c = counts.get(k);
+        const pct = ((c / TRIALS) * 100).toFixed(1);
+        const h = Math.max(8, Math.round((c / maxCount) * 200));
+        const isP85 = k === p85;
+        const barColor = isP85 ? 'bg-teal' : k < p85 ? 'bg-steel/70' : 'bg-mist';
+        return `
+          <div class="flex-1 flex flex-col items-center gap-1 min-w-[24px]">
+            <span class="text-[10px] font-mono text-navy tabular-nums">${pct}%</span>
+            <div class="w-full rounded-t-md ${barColor} transition-all" style="height:${h}px" title="S${k}: ${pct}% of trials"></div>
+            <span class="text-[11px] font-mono ${isP85 ? 'text-teal font-semibold' : 'text-navy'} tabular-nums">S${k}</span>
+          </div>
+        `;
+      }).join('');
+
+      lastForecast = { scope, sprintDays, p50, p85, p95, mean: mean.toFixed(1), startDate };
+    }
+
+    function runAudit() {
+      const lines = document.getElementById('backlog-input').value
+        .split('\n').map(l => l.trim()).filter(Boolean);
+      const resultsEl = document.getElementById('audit-results');
+      if (lines.length === 0) {
+        resultsEl.innerHTML = '<div class="p-4 text-navy">Add at least one story to audit.</div>';
+        document.getElementById('kpi-readiness').textContent = '—';
+        document.getElementById('kpi-readiness-sub').textContent = '0 items';
+        return;
+      }
+
+      let readyCount = 0;
+      const rows = lines.map(line => {
+        const [titleRaw = '', ptsRaw = '0', acRaw = 'no'] = line.split('|').map(s => s.trim());
+        const pts = Number(ptsRaw) || 0;
+        const hasAc = /^y(es)?|true|1$/i.test(acRaw);
+        const flags = [];
+        if (!hasAc) flags.push('Missing AC');
+        if (pts >= 8) flags.push(`Oversized (${pts} pts — split)`);
+        if (titleRaw.split(/\s+/).length < 3) flags.push('Title too vague');
+
+        const isReady = flags.length === 0;
+        if (isReady) readyCount++;
+
+        return `
+          <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white">
+            <div class="min-w-0">
+              <div class="font-medium text-ink truncate">${titleRaw}</div>
+              <div class="text-[11px] font-mono text-navy">${pts} pts · AC: ${hasAc ? 'yes' : 'no'}</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              ${isReady
+                ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-emerald-50 text-emerald-800 border border-emerald-200">Ready</span>'
+                : flags.map(f => `<span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-rose-50 text-rose-800 border border-rose-200">${f}</span>`).join('')
+              }
+            </div>
+          </div>
+        `;
+      });
+
+      resultsEl.innerHTML = rows.join('');
+      const pct = Math.round((readyCount / lines.length) * 100);
+      document.getElementById('kpi-readiness').textContent = `${pct}%`;
+      document.getElementById('kpi-readiness-sub').textContent = `${readyCount}/${lines.length} stories ready`;
+    }
+
+    async function syncFromApex() {
+      const status = document.getElementById('sync-status');
+      status.classList.remove('hidden');
+      status.className = 'text-xs font-mono px-3 py-2 rounded-lg border bg-white border-mist text-navy';
+      status.textContent = 'Connecting to Apex Agile…';
+
+      const urls = ['http://127.0.0.1:3004/api/issues?project_id=proj-bfsi', 'https://apex-agile.vercel.app/api/issues?project_id=proj-bfsi'];
+      for (const url of urls) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const issues = data.issues || [];
+          if (issues.length > 0) {
+            const openCount = issues.filter(i => i.status_category !== 'done').length;
+            document.getElementById('scope-range').value = Math.max(5, Math.min(150, openCount || issues.length));
+            document.getElementById('backlog-input').value = issues.slice(0, 12).map(i =>
+              `${i.title} | ${i.story_points || 3} | ${i.acceptance_criteria ? 'yes' : 'no'}`
+            ).join('\n');
+            runSimulation();
+            runAudit();
+            status.className = 'text-xs font-mono px-3 py-2 rounded-lg border bg-emerald-50 border-emerald-200 text-emerald-900';
+            status.textContent = `Synced ${issues.length} issues from Apex Agile (${openCount} open).`;
+            return;
+          }
+        } catch {}
+      }
+      status.className = 'text-xs font-mono px-3 py-2 rounded-lg border bg-amber-50 border-amber-200 text-amber-900';
+      status.textContent = 'Could not reach Apex Agile right now — using sample backlog.';
+    }
+
+    document.getElementById('rerun-btn').addEventListener('click', runSimulation);
+    document.getElementById('scope-range').addEventListener('input', runSimulation);
+    document.getElementById('throughput-input').addEventListener('change', runSimulation);
+    document.getElementById('sprint-length').addEventListener('change', runSimulation);
+    startDateInput.addEventListener('change', runSimulation);
+    document.getElementById('audit-btn').addEventListener('click', runAudit);
+    document.getElementById('sync-apex-btn').addEventListener('click', syncFromApex);
+    document.getElementById('copy-brief-btn').addEventListener('click', () => {
+      if (!lastForecast) return;
+      const md = [
+        `# SprintFlight Executive Delivery Forecast`,
+        `- **Remaining Scope:** ${lastForecast.scope} items`,
+        `- **Historical Throughput:** ${lastForecast.mean} items / sprint (${lastForecast.sprintDays}-day sprints)`,
+        `- **50% Confidence:** ${lastForecast.p50} sprints`,
+        `- **85% Confidence (Recommended):** ${lastForecast.p85} sprints`,
+        `- **95% Confidence (Safe Commit):** ${lastForecast.p95} sprints`,
+        `- **Readiness (DoR):** ${document.getElementById('kpi-readiness').textContent} (${document.getElementById('kpi-readiness-sub').textContent})`
+      ].join('\n');
+      navigator.clipboard.writeText(md);
+      const btn = document.getElementById('copy-brief-btn');
+      btn.textContent = 'Copied Brief';
+      setTimeout(() => btn.textContent = 'Copy Brief', 1800);
+    });
+
+    runSimulation();
+    runAudit();
+  </script>
+</body>
+</html>
