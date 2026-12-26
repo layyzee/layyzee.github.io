@@ -9,7 +9,7 @@
   <link rel="alternate icon" href="../favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/tailwind.css">
   <link rel="stylesheet" href="../assets/css/custom.css">
@@ -30,10 +30,10 @@
     </header>
 
     <section class="max-w-5xl mx-auto px-6 py-14 flex flex-col gap-6">
-      <p class="font-mono text-xs text-sand">Built for Senior Scrum Masters &amp; Delivery Leads · ₹0 Local-First</p>
+      <p class="font-mono text-xs text-sand">Built for Senior Scrum Masters &amp; Delivery Leads · Local-first SQLite</p>
 
-      <h1 class="font-display text-3xl lg:text-4xl font-bold text-white leading-tight text-balance max-w-3xl">
-        FlowPulse: DORA 4-Key Telemetry, Flow Bottleneck Radar &amp; Coaching Simulator.
+      <h1 class="font-display text-3xl lg:text-4xl font-semibold text-white leading-tight text-balance max-w-3xl">
+        FlowPulse: DORA 4-Key Telemetry, Flow Bottleneck Radar &amp; Coaching Simulator
       </h1>
 
       <p class="text-base text-mist max-w-2xl leading-relaxed">
@@ -49,44 +49,48 @@
           <span class="material-symbols-outlined text-lg" aria-hidden="true">code</span>
           <span>Inspect GitHub source</span>
         </a>
-        <a href="flow-pulse-deck.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-navy text-mist text-sm font-medium hover:border-sand hover:text-white transition-colors">
-          <span class="material-symbols-outlined text-lg" aria-hidden="true">slideshow</span>
-          <span>View 16:9 pitch deck</span>
-        </a>
       </div>
+      <p class="text-xs text-mist flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span>
+          Want a quick tour?
+          <a href="mailto:balajinia@gmail.com?subject=FlowPulse%20Walkthrough" class="text-sand hover:text-white underline underline-offset-4 ml-1">Book a 15-min walkthrough</a>
+        </span>
+        <span class="text-navy" aria-hidden="true">·</span>
+        <a href="flow-pulse-deck.html" class="text-sand hover:text-white underline underline-offset-4">View 16:9 pitch deck</a>
+      </p>
 
       <div class="mt-6 pt-6 border-t border-navy/60 grid grid-cols-2 md:grid-cols-4 gap-6">
         <div>
-          <p class="font-display text-2xl font-bold text-white tabular-nums">4 Keys</p>
+          <p class="font-display text-2xl font-semibold text-white tabular-nums">4 Keys</p>
           <p class="text-xs text-mist mt-0.5">DF, Lead Time, CFR, MTTR</p>
         </div>
         <div>
-          <p class="font-display text-2xl font-bold text-sand tabular-nums">10 Squads</p>
+          <p class="font-display text-2xl font-semibold text-sand tabular-nums">10 Squads</p>
           <p class="text-xs text-mist mt-0.5">12-week BFSI ART telemetry</p>
         </div>
         <div>
-          <p class="font-display text-2xl font-bold text-white">4-Stage</p>
+          <p class="font-display text-2xl font-semibold text-white">4-Stage</p>
           <p class="text-xs text-mist mt-0.5">Coding, Pickup, Review, Deploy</p>
         </div>
         <div>
-          <p class="font-display text-2xl font-bold text-sand">1-Click</p>
+          <p class="font-display text-2xl font-semibold text-sand">1-Click</p>
           <p class="text-xs text-mist mt-0.5">Executive Brief &amp; Apex Sync</p>
         </div>
       </div>
     </section>
   </div>
 
-  <main class="max-w-5xl mx-auto px-6 py-14 flex flex-col gap-12">
+  <main class="max-w-5xl mx-auto px-6 py-14 flex flex-col gap-16">
     <figure class="rounded-2xl overflow-hidden border border-mist bg-white">
       <img src="../assets/img/flow-pulse-preview.png" width="1280" height="720" alt="FlowPulse DORA Scorecard Dashboard showing 4 DORA KPIs, 12-week timeline, and Squad DORA Tiers" class="w-full object-cover object-top">
-      <figcaption class="px-5 py-3 border-t border-mist text-xs text-slateText">FlowPulse DORA Executive Scorecard with Elite/High/Medium/Low benchmarks, 12-week deployment timeline, Investment Mix, and Light/Dark mode.</figcaption>
+      <figcaption class="px-5 py-3 border-t border-mist text-xs text-slateText">FlowPulse DORA Executive Scorecard with Elite/High/Medium/Low benchmarks, 12-week deployment timeline, Investment Mix, and Light/Dark mode</figcaption>
     </figure>
 
     <section class="bg-white border border-mist rounded-2xl overflow-hidden">
       <div class="px-6 py-4 border-b border-mist bg-mistLight/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 class="font-display text-lg font-bold text-ink">Interactive What-If SLA Preview</h2>
-          <p class="text-xs text-slateText">Compare baseline cycle time against enforcing a 4h PR Pickup SLA &amp; WIP cap.</p>
+          <h2 class="font-display text-lg font-semibold text-ink">Interactive What-If SLA Preview</h2>
+          <p class="text-xs text-slateText">Compare baseline cycle time against enforcing a 4h PR Pickup SLA &amp; WIP cap</p>
         </div>
         <div class="inline-flex p-1 rounded-lg bg-white border border-mist" role="group" aria-label="Simulation mode">
           <button type="button" data-sim="baseline" aria-pressed="true" class="fp-btn px-3 py-1 rounded-md bg-navy text-white font-mono text-xs font-semibold">Baseline (3.1d)</button>
@@ -96,15 +100,15 @@
 
       <div class="p-6 flex flex-col gap-4">
         <div class="flex flex-wrap items-center justify-between gap-2 bg-mistLight border border-mist rounded-lg px-4 py-2.5 text-xs">
-          <span id="fp-summary" class="text-navy font-semibold font-mono">Total Cycle Time: 77h · Flow Efficiency: 34%</span>
+          <span id="fp-summary" class="text-navy font-semibold font-mono tabular-nums">Total Cycle Time: 77h · Flow Efficiency: 34%</span>
           <span id="fp-tier" class="text-teal font-semibold tabular-nums">HIGH Tier · 3.1 days</span>
         </div>
 
         <div class="h-4 w-full rounded-full overflow-hidden flex bg-mist">
-          <div id="fp-code" style="width:23%" class="bg-navy transition-all duration-300" title="Coding"></div>
-          <div id="fp-pickup" style="width:34%" class="bg-sand transition-all duration-300" title="Pickup Wait"></div>
-          <div id="fp-review" style="width:30%" class="bg-teal transition-all duration-300" title="Review Time"></div>
-          <div id="fp-deploy" style="width:13%" class="bg-steel transition-all duration-300" title="Deploy"></div>
+          <div id="fp-code" style="width:23%" class="bg-navy transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" title="Coding"></div>
+          <div id="fp-pickup" style="width:34%" class="bg-sand transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" title="Pickup Wait"></div>
+          <div id="fp-review" style="width:30%" class="bg-teal transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" title="Review Time"></div>
+          <div id="fp-deploy" style="width:13%" class="bg-steel transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" title="Deploy"></div>
         </div>
 
         <div id="fp-legend" class="flex flex-wrap gap-4 text-xs text-slateText font-mono tabular-nums">
@@ -116,16 +120,31 @@
       </div>
     </section>
 
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="bg-white border border-mist rounded-2xl p-6 space-y-2">
-        <h2 class="font-display text-base font-bold text-ink">Flow &amp; PR Bottleneck Radar</h2>
-        <p class="text-sm text-slateText leading-relaxed">Splits total lead time into Coding, Pickup Wait, Review Time, and Deploy stages, while flagging 85th-percentile Aging WIP items and oversized/stale pull requests.</p>
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-mist pt-12">
+      <div class="flex flex-col gap-2">
+        <h2 class="font-display text-lg font-semibold text-ink">Flow &amp; PR Bottleneck Radar</h2>
+        <p class="text-sm text-slateText leading-relaxed">
+          Splits total lead time into Coding, Pickup Wait, Review Time, and Deploy stages, while flagging 85th-percentile Aging WIP items and oversized or stale pull requests.
+        </p>
       </div>
-      <div class="bg-white border border-mist rounded-2xl p-6 space-y-2">
-        <h2 class="font-display text-base font-bold text-ink">What-If Coaching Simulator</h2>
-        <p class="text-sm text-slateText leading-relaxed">Lets Scrum Masters model PR Review SLA targets, WIP caps, and batch size reductions before proposing process changes in Sprint Retrospectives.</p>
+      <div class="bg-sandLight border border-sand rounded-2xl p-6 flex flex-col gap-2">
+        <h2 class="font-display text-lg font-semibold text-ink">What-If Coaching Simulator</h2>
+        <p class="text-sm text-ink leading-relaxed">
+          Lets Scrum Masters model PR Review SLA targets, WIP caps, and batch size reductions before proposing process changes in Sprint Retrospectives.
+        </p>
       </div>
     </section>
+
+    <div class="border-t border-mist pt-8 flex items-center justify-between">
+      <a href="specforge.html" class="inline-flex items-center gap-1.5 text-sm font-medium text-slateText hover:text-ink">
+        <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>
+        <span>Previous: SpecForge AI Studio</span>
+      </a>
+      <a href="../index.html#tools" class="inline-flex items-center gap-1.5 text-sm font-semibold text-teal hover:text-navy">
+        <span>Back to all 9 tools</span>
+        <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
   </main>
 
   <script>
