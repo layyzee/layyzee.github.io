@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StandupCopilot — 60-Second Async &amp; Voice Standup Board</title>
+  <meta name="description" content="Run crisp daily standups with optional browser voice dictation, automatic blocker detection, Markdown digest export, and 1-click Apex Agile sync." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0F0F18',
+            navyDeep: '#243142',
+            navy: '#33455B',
+            steel: '#486596',
+            mist: '#D6E0EA',
+            mistLight: '#F4F7FA',
+            sand: '#E5DCBD',
+            teal: '#177354',
+            ink: '#151B26'
+          },
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #F4F7FA; color: #151B26; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    :focus-visible { outline: 2px solid #177354; outline-offset: 2px; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <header class="bg-midnight text-mist border-b border-navy/60">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#177354" />
+          <rect x="13" y="7" width="6" height="12" rx="3" fill="#F4F7FA" />
+          <path d="M10 16C10 19.3 12.7 22 16 22C19.3 22 22 19.3 22 16M16 22V25" stroke="#E5DCBD" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <div class="flex items-center gap-2">
+          <span class="font-display font-bold text-white text-base tracking-tight">StandupCopilot</span>
+          <span class="text-[11px] font-mono text-sand hidden sm:inline">Async &amp; Voice Standup</span>
+        </div>
+      </div>
+      <nav class="flex items-center gap-2 text-xs">
+        <a href="https://layyzee.github.io/" class="px-2.5 py-1.5 rounded-lg text-mist hover:text-white hover:bg-navyDeep transition-colors">← Portfolio</a>
+        <a href="https://apex-agile.vercel.app" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-lg border border-navy text-mist hover:text-white hover:border-sand transition-colors">Apex Agile ↗</a>
+        <button id="copy-digest-btn" class="px-3 py-1.5 rounded-lg bg-teal hover:bg-steel text-white font-semibold transition-colors">
+          Copy Digest
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-5 py-8 space-y-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+          60-Second Daily Standup Board
+        </h1>
+        <p class="text-sm text-navy mt-1 max-w-2xl">
+          Capture crisp async updates (or dictate using your browser's free Web Speech API), automatically surface blockers, and send impediments straight to Apex Agile.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="px-3 py-2 rounded-lg bg-white border border-mist font-mono text-xs text-ink tabular-nums" id="timer-display">01:00</div>
+        <button id="timer-btn" class="px-3 py-2 rounded-lg bg-midnight hover:bg-navyDeep text-white text-xs font-semibold transition-colors">Start 60s</button>
+        <button id="send-blockers-btn" class="px-3 py-2 rounded-lg bg-teal hover:bg-steel text-white text-xs font-semibold transition-colors">Send Blockers to Apex ↗</button>
+      </div>
+    </div>
+
+    <p id="status-banner" class="hidden text-xs font-mono px-3 py-2 rounded-lg border"></p>
+
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Add Update Form -->
+      <form id="update-form" class="lg:col-span-5 bg-white border border-mist rounded-xl p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display text-base font-semibold text-ink">Post update</h2>
+          <button type="button" id="voice-btn" class="px-2.5 py-1 rounded-lg border border-mist hover:border-teal text-[11px] font-medium text-ink transition-colors">
+            Voice Dictate
+          </button>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-navy mb-1">Name</label>
+          <input id="u-name" type="text" required placeholder="e.g. Alex" class="w-full px-3 py-2 text-xs rounded-lg border border-mist bg-mistLight focus:bg-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-navy mb-1">Yesterday</label>
+          <input id="u-yday" type="text" placeholder="Completed webhook retry tests" class="w-full px-3 py-2 text-xs rounded-lg border border-mist bg-mistLight focus:bg-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-navy mb-1">Today</label>
+          <input id="u-today" type="text" required placeholder="Finishing OAuth token refresh PR" class="w-full px-3 py-2 text-xs rounded-lg border border-mist bg-mistLight focus:bg-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-navy mb-1">Blocker (leave empty if none)</label>
+          <input id="u-blocker" type="text" placeholder="Waiting on staging API key from partner" class="w-full px-3 py-2 text-xs rounded-lg border border-mist bg-mistLight focus:bg-white" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-teal hover:bg-steel text-white text-xs font-semibold transition-colors">
+          Add Standup Update
+        </button>
+      </form>
+
+      <!-- Live Standup Feed -->
+      <div class="lg:col-span-7 bg-white border border-mist rounded-xl overflow-hidden flex flex-col">
+        <div class="px-5 py-3.5 border-b border-mist flex items-center justify-between">
+          <h2 class="font-display text-sm font-semibold text-ink">Today's squad updates</h2>
+          <span id="blocker-count" class="text-[11px] font-mono text-navy tabular-nums">0 blockers</span>
+        </div>
+        <div id="updates-list" class="divide-y divide-mist text-xs flex-1"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const DEFAULT_UPDATES = [
+      { id: 's1', name: 'Sarah', yday: 'Cut CI staging deploy to 8m', today: 'Adding smoke test gate', blocker: '' },
+      { id: 's2', name: 'Alex', yday: 'Merged payment retry queue', today: 'Debugging timeout under peak load', blocker: 'Waiting on staging DB read-replica access' },
+      { id: 's3', name: 'Maya', yday: 'Finished checkout UX polish', today: 'Partner API integration tests', blocker: '' }
+    ];
+
+    let updates = JSON.parse(localStorage.getItem('standup_copilot_items') || 'null') || [...DEFAULT_UPDATES];
+    let timer = null;
+    let remaining = 60;
+
+    const save = () => localStorage.setItem('standup_copilot_items', JSON.stringify(updates));
+
+    function render() {
+      const blockers = updates.filter(u => u.blocker && u.blocker.trim());
+      document.getElementById('blocker-count').textContent = `${blockers.length} blocker${blockers.length === 1 ? '' : 's'}`;
+      const list = document.getElementById('updates-list');
+      list.innerHTML = updates.length === 0
+        ? '<div class="p-6 text-center text-navy">No updates posted yet.</div>'
+        : updates.map(u => `
+          <div class="px-5 py-4 space-y-1.5 bg-white">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-semibold text-ink">${u.name}</span>
+              <div class="flex items-center gap-2">
+                ${u.blocker ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-rose-50 text-rose-800 border border-rose-200">Blocker</span>' : '<span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-50 text-emerald-800 border border-emerald-200">On track</span>'}
+                <button data-del="${u.id}" class="text-slate-400 hover:text-rose-600 px-1" title="Remove">×</button>
+              </div>
+            </div>
+            ${u.yday ? `<div class="text-navy"><span class="font-mono text-[10px] text-slate-500">YDAY:</span> ${u.yday}</div>` : ''}
+            <div class="text-ink"><span class="font-mono text-[10px] text-slate-500">TODAY:</span> ${u.today}</div>
+            ${u.blocker ? `<div class="text-rose-800 font-medium"><span class="font-mono text-[10px]">BLOCKED:</span> ${u.blocker}</div>` : ''}
+          </div>
+        `).join('');
+
+      list.querySelectorAll('[data-del]').forEach(btn => {
+        btn.onclick = () => { updates = updates.filter(u => u.id !== btn.dataset.del); save(); render(); };
+      });
+    }
+
+    document.getElementById('update-form').addEventListener('submit', e => {
+      e.preventDefault();
+      updates.unshift({
+        id: 's-' + Date.now(),
+        name: document.getElementById('u-name').value.trim(),
+        yday: document.getElementById('u-yday').value.trim(),
+        today: document.getElementById('u-today').value.trim(),
+        blocker: document.getElementById('u-blocker').value.trim()
+      });
+      e.target.reset();
+      save(); render();
+    });
+
+    document.getElementById('timer-btn').addEventListener('click', () => {
+      const btn = document.getElementById('timer-btn');
+      if (timer) {
+        clearInterval(timer); timer = null; remaining = 60;
+        document.getElementById('timer-display').textContent = '01:00';
+        btn.textContent = 'Start 60s';
+        return;
+      }
+      btn.textContent = 'Reset';
+      timer = setInterval(() => {
+        remaining--;
+        const s = String(Math.max(0, remaining)).padStart(2, '0');
+        document.getElementById('timer-display').textContent = `00:${s}`;
+        if (remaining <= 0) { clearInterval(timer); timer = null; btn.textContent = 'Start 60s'; remaining = 60; }
+      }, 1000);
+    });
+
+    document.getElementById('voice-btn').addEventListener('click', () => {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const banner = document.getElementById('status-banner');
+      if (!SpeechRec) {
+        banner.className = 'text-xs font-mono px-3 py-2 rounded-lg border bg-amber-50 border-amber-200 text-amber-900';
+        banner.textContent = 'Voice dictation requires Chrome/Edge/Safari Web Speech API.';
+        return;
+      }
+      const rec = new SpeechRec();
+      rec.lang = 'en-US';
+      banner.className = 'text-xs font-mono px-3 py-2 rounded-lg border bg-white border-mist text-navy';
+      banner.textContent = 'Listening… speak your update for Today.';
+      rec.onresult = (ev) => {
+        document.getElementById('u-today').value = ev.results[0][0].transcript;
+        banner.textContent = 'Captured voice update into "Today".';
+      };
+      rec.onerror = () => { banner.textContent = 'Voice capture cancelled or mic blocked.'; };
+      rec.start();
+    });
+
+    document.getElementById('copy-digest-btn').addEventListener('click', () => {
+      const md = [
+        `# Daily Standup Digest (${new Date().toLocaleDateString('en-GB')})`,
+        ...updates.map(u => `- **${u.name}:** Today — ${u.today}${u.blocker ? ` | **Blocker:** ${u.blocker}` : ''}`)
+      ].join('\n');
+      navigator.clipboard.writeText(md);
+      const btn = document.getElementById('copy-digest-btn');
+      btn.textContent = 'Copied Digest';
+      setTimeout(() => btn.textContent = 'Copy Digest', 1800);
+    });
+
+    document.getElementById('send-blockers-btn').addEventListener('click', async () => {
+      const blockers = updates.filter(u => u.blocker && u.blocker.trim());
+      const banner = document.getElementById('status-banner');
+      banner.classList.remove('hidden');
+      if (blockers.length === 0) {
+        banner.className = 'text-xs font-mono px-3 py-2 rounded-lg border bg-white border-mist text-navy';
+        banner.textContent = 'No active blockers to send.';
+        return;
+      }
+      let sent = 0;
+      for (const b of blockers) {
+        try {
+          const res = await fetch('https://apex-agile.vercel.app/api/issues', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              project_id: 'proj-bfsi',
+              title: `[Blocker] ${b.blocker}`,
+              description: `Raised by ${b.name} during StandupCopilot daily standup.`,
+              issue_type: 'bug',
+              priority: 'high',
+              story_points: 2
+            })
+          });
+          if (res.ok) sent++;
+        } catch {}
+      }
+      banner.className = sent > 0
+        ? 'text-xs font-mono px-3 py-2 rounded-lg border bg-emerald-50 border-emerald-200 text-emerald-900'
+        : 'text-xs font-mono px-3 py-2 rounded-lg border bg-amber-50 border-amber-200 text-amber-900';
+      banner.textContent = sent > 0
+        ? `Sent ${sent}/${blockers.length} blocker(s) to Apex Agile.`
+        : 'Could not reach Apex Agile right now — use Copy Digest.';
+    });
+
+    render();
+  </script>
+</body>
+</html>
