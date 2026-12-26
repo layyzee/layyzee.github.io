@@ -31,7 +31,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/tailwind.css">
-  <link rel="stylesheet" href="assets/css/custom.css?v=20261226d">
+  <link rel="stylesheet" href="assets/css/custom.css?v=20261226e">
 </head>
 <body class="bg-mistLight text-ink font-body antialiased min-h-screen">
   <!-- 2px Reading Progress Bar (GPU-composited scaleX) -->
@@ -439,8 +439,9 @@
           </article>
         </div>
 
-        <!-- Compact 2-Column Index for the Remaining 4 Tools -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Compact 2-Column Index (Desktop) / Swipe Carousel (Mobile) for Remaining 8 Tools -->
+        <p class="tool-carousel-hint text-xs font-mono text-slateText">Swipe to browse all 8 tools →</p>
+        <div class="tool-carousel grid grid-cols-1 md:grid-cols-2 gap-4">
           <a href="projects/flow-pulse.html" class="tool-card bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
             <img src="assets/img/flow-pulse-preview.png" width="1280" height="720" loading="lazy" alt="FlowPulse DORA Scorecard and Flow Bottleneck Telemetry Hub" class="rounded-lg border border-mist object-cover object-top shrink-0" style="width: 6rem; aspect-ratio: 16 / 9;">
             <div class="min-w-0 flex-1">
