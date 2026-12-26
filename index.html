@@ -31,7 +31,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/tailwind.css">
-  <link rel="stylesheet" href="assets/css/custom.css?v=20261226c">
+  <link rel="stylesheet" href="assets/css/custom.css?v=20261226d">
 </head>
 <body class="bg-mistLight text-ink font-body antialiased min-h-screen">
   <!-- 2px Reading Progress Bar (GPU-composited scaleX) -->
@@ -65,16 +65,25 @@
           Get in touch
         </a>
         <button id="mobile-nav-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-panel" class="md:hidden h-9 w-9 rounded-lg border border-navy text-mist hover:text-white flex items-center justify-center">
-          <span class="material-symbols-outlined text-lg" aria-hidden="true">menu</span>
+          <svg class="hamburger-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line class="hamburger-line hamburger-line-top" x1="4" y1="8" x2="20" y2="8" />
+            <line class="hamburger-line hamburger-line-bottom" x1="4" y1="16" x2="20" y2="16" />
+          </svg>
         </button>
       </div>
     </header>
 
-    <!-- Mobile Navigation Panel -->
-    <nav id="mobile-nav-panel" aria-label="Mobile Navigation" hidden class="md:hidden max-w-5xl mx-auto px-6 py-4 border-b border-navy/60 flex flex-col gap-3 text-sm text-mist">
-      <a href="#experience" class="mobile-nav-link py-1 hover:text-white transition-colors">Experience</a>
-      <a href="#cadence" class="mobile-nav-link py-1 hover:text-white transition-colors">How I Work</a>
-      <a href="#tools" class="mobile-nav-link py-1 hover:text-white transition-colors">Tools Built</a>
+    <!-- Mobile Navigation Panel (Smooth animated drawer) -->
+    <nav id="mobile-nav-panel" aria-label="Mobile Navigation" aria-hidden="true" inert class="mobile-nav-drawer md:hidden max-w-5xl mx-auto px-6 border-b border-navy/60">
+      <div class="mobile-nav-inner flex flex-col gap-1 py-3 text-sm text-mist">
+        <a href="#experience" class="mobile-nav-link hover:text-white transition-colors">Experience</a>
+        <a href="#cadence" class="mobile-nav-link hover:text-white transition-colors">How I Work</a>
+        <a href="#tools" class="mobile-nav-link hover:text-white transition-colors">Tools Built</a>
+        <div class="mt-2 pt-2 border-t border-navy/60 flex flex-col gap-1">
+          <a href="#audit" class="mobile-nav-link text-sand hover:text-white transition-colors">Free 5-Day Sprint Audit →</a>
+          <a href="./docs/resume/Balaji_Palani_Executive_Summary_1Page.pdf" download="Balaji_Palani_Executive_Summary_1Page.pdf" target="_blank" rel="noopener noreferrer" class="mobile-nav-link text-mist hover:text-white transition-colors">Download 1-page CV (PDF) ↗</a>
+        </div>
+      </div>
     </nav>
 
     <section id="top" class="max-w-5xl mx-auto px-6 py-16 lg:py-24">
@@ -373,68 +382,6 @@
       </div>
     </section>
 
-    <!-- Section 2b: Before / After Delivery Difference -->
-    <section id="difference" class="flex flex-col gap-8">
-      <div class="max-w-xl">
-        <h2 class="font-display text-3xl font-bold text-ink">The difference in sprint execution</h2>
-        <p class="text-sm text-slateText mt-2">
-          Same engineering team, same backlog. Here is what changes when delivery friction is removed.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="bg-white border border-mist rounded-2xl p-6 lg:p-8 flex flex-col gap-5">
-          <div class="flex items-center justify-between pb-3 border-b border-mist">
-            <h3 class="font-display text-lg font-bold text-slateText">Without structured delivery</h3>
-            <span class="font-mono text-xs text-slateText">Common friction</span>
-          </div>
-          <ul class="flex flex-col gap-3.5 text-sm text-slateText">
-            <li class="flex items-start gap-3">
-              <span class="material-symbols-outlined text-base text-slateText mt-0.5 shrink-0" aria-hidden="true">close</span>
-              <span>Vague tickets entering sprint planning, causing Day-4 rework</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="material-symbols-outlined text-base text-slateText mt-0.5 shrink-0" aria-hidden="true">close</span>
-              <span>40-minute status standups pulling developers out of deep work</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="material-symbols-outlined text-base text-slateText mt-0.5 shrink-0" aria-hidden="true">close</span>
-              <span>Silent cross-team API blockers discovered right before demo</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="material-symbols-outlined text-base text-slateText mt-0.5 shrink-0" aria-hidden="true">close</span>
-              <span>Manual, inconsistent sprint reporting across Jira and spreadsheets</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="bg-midnight text-mist border border-navy rounded-2xl p-6 lg:p-8 flex flex-col gap-5">
-          <div class="flex items-center justify-between pb-3 border-b border-navy/60">
-            <h3 class="font-display text-lg font-bold text-white">With my delivery system</h3>
-            <span class="font-mono text-xs text-sand">Verified outcomes</span>
-          </div>
-          <ul class="flex flex-col gap-3.5 text-sm text-mist">
-            <li class="flex items-start gap-3">
-              <span class="material-symbols-outlined text-base text-sand mt-0.5 shrink-0" aria-hidden="true">check</span>
-              <span>Automated DoR/DoD gates cutting planning overhead by 30%</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="material-symbols-outlined text-base text-sand mt-0.5 shrink-0" aria-hidden="true">check</span>
-              <span>Focused 12-minute flow-walk standups protecting 3.5h coding blocks</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="material-symbols-outlined text-base text-sand mt-0.5 shrink-0" aria-hidden="true">check</span>
-              <span>48-hour RAID blocker SLA reducing mid-sprint impediments by 40%</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="material-symbols-outlined text-base text-sand mt-0.5 shrink-0" aria-hidden="true">check</span>
-              <span>Sprint goal predictability lifted from 68% to 88%+ with DORA telemetry</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
     <!-- Section 3: Tools Built -->
     <section id="tools" class="flex flex-col gap-10">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -494,7 +441,7 @@
 
         <!-- Compact 2-Column Index for the Remaining 4 Tools -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <a href="projects/flow-pulse.html" class="bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
+          <a href="projects/flow-pulse.html" class="tool-card bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
             <img src="assets/img/flow-pulse-preview.png" width="1280" height="720" loading="lazy" alt="FlowPulse DORA Scorecard and Flow Bottleneck Telemetry Hub" class="rounded-lg border border-mist object-cover object-top shrink-0" style="width: 6rem; aspect-ratio: 16 / 9;">
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
@@ -505,7 +452,7 @@
             </div>
           </a>
 
-          <a href="https://balaboard-2skm.onrender.com" target="_blank" rel="noopener noreferrer" class="bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
+          <a href="https://balaboard-2skm.onrender.com" target="_blank" rel="noopener noreferrer" class="tool-card bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
             <img src="assets/img/balaboard-preview.png?v=2" width="1280" height="720" loading="lazy" alt="Cadence real-time agile retrospective and workshop board" class="rounded-lg border border-mist object-cover object-top shrink-0" style="width: 6rem; aspect-ratio: 16 / 9;">
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
@@ -516,7 +463,7 @@
             </div>
           </a>
 
-          <a href="https://layyzee.github.io/sprint-flight/" target="_blank" rel="noopener noreferrer" class="bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
+          <a href="https://layyzee.github.io/sprint-flight/" target="_blank" rel="noopener noreferrer" class="tool-card bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
             <img src="assets/img/sprintflight-preview.png" width="1280" height="720" loading="lazy" alt="SprintFlight Monte Carlo Forecast and Pre-Sprint Readiness Simulator" class="rounded-lg border border-mist object-cover object-top shrink-0" style="width: 6rem; aspect-ratio: 16 / 9;">
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
@@ -527,7 +474,7 @@
             </div>
           </a>
 
-          <a href="https://layyzee.github.io/dependency-radar/" target="_blank" rel="noopener noreferrer" class="bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
+          <a href="https://layyzee.github.io/dependency-radar/" target="_blank" rel="noopener noreferrer" class="tool-card bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
             <img src="assets/img/dependencyradar-preview.png" width="1280" height="720" loading="lazy" alt="Dependency Radar cross-team ROAM and critical-path graph" class="rounded-lg border border-mist object-cover object-top shrink-0" style="width: 6rem; aspect-ratio: 16 / 9;">
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
@@ -538,7 +485,7 @@
             </div>
           </a>
 
-          <a href="https://layyzee.github.io/incident-ops/" target="_blank" rel="noopener noreferrer" class="bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
+          <a href="https://layyzee.github.io/incident-ops/" target="_blank" rel="noopener noreferrer" class="tool-card bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
             <img src="assets/img/incidentops-preview.png" width="1280" height="720" loading="lazy" alt="IncidentOps blameless post-mortem and MTTR studio" class="rounded-lg border border-mist object-cover object-top shrink-0" style="width: 6rem; aspect-ratio: 16 / 9;">
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
@@ -549,7 +496,7 @@
             </div>
           </a>
 
-          <a href="https://layyzee.github.io/standup-copilot/" target="_blank" rel="noopener noreferrer" class="bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
+          <a href="https://layyzee.github.io/standup-copilot/" target="_blank" rel="noopener noreferrer" class="tool-card bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
             <img src="assets/img/standupcopilot-preview.png" width="1280" height="720" loading="lazy" alt="StandupCopilot 60-second async and voice standup board" class="rounded-lg border border-mist object-cover object-top shrink-0" style="width: 6rem; aspect-ratio: 16 / 9;">
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
@@ -560,7 +507,7 @@
             </div>
           </a>
 
-          <a href="https://balagpt.onrender.com" target="_blank" rel="noopener noreferrer" class="bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
+          <a href="https://balagpt.onrender.com" target="_blank" rel="noopener noreferrer" class="tool-card bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
             <img src="assets/img/balagpt-preview.png" width="1280" height="720" loading="lazy" alt="BalaGPT Mint Split AI workspace home launchpad" class="rounded-lg border border-mist object-cover object-top shrink-0" style="width: 6rem; aspect-ratio: 16 / 9;">
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
@@ -571,7 +518,7 @@
             </div>
           </a>
 
-          <a href="https://github.com/layyzee/slotcraft" target="_blank" rel="noopener noreferrer" class="bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
+          <a href="https://github.com/layyzee/slotcraft" target="_blank" rel="noopener noreferrer" class="tool-card bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
             <img src="assets/img/slotcraft-preview.png" width="1280" height="720" loading="lazy" alt="SlotCraft clinic queue waiting room display and 80mm thermal slip" class="rounded-lg border border-mist object-cover object-top shrink-0" style="width: 6rem; aspect-ratio: 16 / 9;">
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
@@ -815,6 +762,6 @@
     </div>
   </div>
 
-  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/app.js?v=20261226d" defer></script>
 </body>
 </html>

@@ -1,19 +1,26 @@
 (function () {
-  // 1. Mobile Navigation Drawer
+  // 1. Mobile Navigation Drawer (Animated)
   const mobileBtn = document.getElementById('mobile-nav-btn');
   const mobilePanel = document.getElementById('mobile-nav-panel');
   if (mobileBtn && mobilePanel) {
     const closeMobile = () => {
-      mobilePanel.setAttribute('hidden', '');
+      mobilePanel.classList.remove('is-open');
+      mobilePanel.setAttribute('aria-hidden', 'true');
+      mobilePanel.setAttribute('inert', '');
       mobileBtn.setAttribute('aria-expanded', 'false');
     };
+    const openMobile = () => {
+      mobilePanel.classList.add('is-open');
+      mobilePanel.setAttribute('aria-hidden', 'false');
+      mobilePanel.removeAttribute('inert');
+      mobileBtn.setAttribute('aria-expanded', 'true');
+    };
     mobileBtn.addEventListener('click', () => {
-      const isHidden = mobilePanel.hasAttribute('hidden');
-      if (isHidden) {
-        mobilePanel.removeAttribute('hidden');
-        mobileBtn.setAttribute('aria-expanded', 'true');
-      } else {
+      const isOpen = mobilePanel.classList.contains('is-open');
+      if (isOpen) {
         closeMobile();
+      } else {
+        openMobile();
       }
     });
     document.querySelectorAll('.mobile-nav-link').forEach((link) => {
