@@ -492,66 +492,6 @@
           </article>
         </div>
 
-        <!-- 16:9 Studio Product Showcase Carousel (ui-ux-pro-max accessible) -->
-        <div id="studio-carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Product Suite Showcase" class="bg-white border border-mist rounded-2xl overflow-hidden focus:outline-none">
-          <div class="px-5 py-3.5 border-b border-mist flex items-center justify-between gap-3">
-            <div>
-              <span class="font-mono text-[11px] text-teal font-semibold">Studio Showcase</span>
-              <h3 class="font-display text-sm font-bold text-ink">Interactive Agile Suite</h3>
-            </div>
-            <div class="flex items-center gap-2">
-              <button id="sc-prev" type="button" aria-label="Previous project" class="h-11 w-11 rounded-lg bg-mistLight border border-mist hover:border-teal text-ink font-semibold cursor-pointer transition-colors flex items-center justify-center">←</button>
-              <span id="sc-count" aria-live="polite" class="text-xs font-mono text-navy px-1.5 tabular-nums">1 / 6</span>
-              <button id="sc-next" type="button" aria-label="Next project" class="h-11 w-11 rounded-lg bg-mistLight border border-mist hover:border-teal text-ink font-semibold cursor-pointer transition-colors flex items-center justify-center">→</button>
-            </div>
-          </div>
-          <div class="aspect-video w-full bg-midnight overflow-hidden">
-            <img id="sc-img" src="assets/img/flowpulse-showcase.jpg" width="1280" height="720" alt="FlowPulse DORA Hub showcase" class="w-full h-full object-cover" />
-          </div>
-          <div class="px-5 py-4 border-t border-mist flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="min-w-0">
-              <div id="sc-tag" class="font-mono text-[11px] text-teal font-semibold">Telemetry · Next.js 16</div>
-              <div id="sc-title" class="font-display text-base font-bold text-ink truncate">FlowPulse DORA Hub</div>
-              <p id="sc-desc" class="text-xs text-slateText truncate mt-0.5">DORA 4-Keys, PR bottleneck radar &amp; interactive delivery simulator.</p>
-            </div>
-            <a id="sc-link" href="projects/flow-pulse.html" class="px-4 py-2.5 rounded-lg bg-teal hover:bg-steel text-white text-xs font-semibold cursor-pointer transition-colors shrink-0">Open Case Study →</a>
-          </div>
-        </div>
-        <script>
-          (() => {
-            const slides = [
-              { img: 'assets/img/flowpulse-showcase.jpg', tag: 'Telemetry · Next.js 16', title: 'FlowPulse DORA Hub', desc: 'DORA 4-Keys, PR bottleneck radar & interactive delivery simulator.', cta: 'Open Case Study →', href: 'projects/flow-pulse.html' },
-              { img: 'assets/img/cadence-showcase.jpg', tag: 'Facilitation · Live Multiplayer', title: 'Cadence', desc: '21 retro, illustrated & RCA boards with live sync and Apex Agile bridge.', cta: 'Open Live App ↗', href: 'https://balaboard-2skm.onrender.com', ext: true },
-              { img: 'assets/img/sprintflight-preview.png', tag: 'Forecasting · TDD Verified', title: 'SprintFlight', desc: '10,000-trial Monte Carlo forecaster & INVEST/DoR pre-sprint auditor.', cta: 'Open Live App ↗', href: 'https://layyzee.github.io/sprint-flight/', ext: true },
-              { img: 'assets/img/dependencyradar-preview.png', tag: 'Scale & SAFe · TDD Verified', title: 'Dependency Radar', desc: 'Cross-team ROAM graph with automatic circular-blocker detection.', cta: 'Open Live App ↗', href: 'https://layyzee.github.io/dependency-radar/', ext: true },
-              { img: 'assets/img/incidentops-preview.png', tag: 'SRE & Recovery · TDD Verified', title: 'IncidentOps', desc: 'Blameless post-mortem & MTTR studio synced directly to Apex Agile.', cta: 'Open Live App ↗', href: 'https://layyzee.github.io/incident-ops/', ext: true },
-              { img: 'assets/img/standupcopilot-preview.png', tag: 'Daily Flow · Web Speech API', title: 'StandupCopilot', desc: '60-second async & voice standup board with Apex blocker sync.', cta: 'Open Live App ↗', href: 'https://layyzee.github.io/standup-copilot/', ext: true }
-            ];
-            let i = 0;
-            const el = (id) => document.getElementById(id);
-            const show = (next) => {
-              i = (next + slides.length) % slides.length;
-              const s = slides[i];
-              el('sc-img').src = s.img;
-              el('sc-img').alt = `${s.title} showcase`;
-              el('sc-tag').textContent = s.tag;
-              el('sc-title').textContent = s.title;
-              el('sc-desc').textContent = s.desc;
-              el('sc-count').textContent = `${i + 1} / ${slides.length}`;
-              const a = el('sc-link');
-              a.textContent = s.cta;
-              a.href = s.href;
-              if (s.ext) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } else { a.removeAttribute('target'); a.removeAttribute('rel'); }
-            };
-            el('sc-prev').addEventListener('click', () => show(i - 1));
-            el('sc-next').addEventListener('click', () => show(i + 1));
-            el('studio-carousel').addEventListener('keydown', (e) => {
-              if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
-              if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1); }
-            });
-          })();
-        </script>
-
         <!-- Compact 2-Column Index for the Remaining 4 Tools -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <a href="projects/flow-pulse.html" class="bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
