@@ -495,42 +495,49 @@
           </article>
         </div>
 
-        <!-- Compact 2-Column Index for the Remaining 4 Tools -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <a href="projects/flow-pulse.html" class="bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
+        <!-- Filterable Compact Index for the 8 Tools -->
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter tools by category" id="tools-filter-bar">
+            <button type="button" data-filter="all" aria-pressed="true" class="tool-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-midnight text-white border border-midnight transition-colors">All (8)</button>
+            <button type="button" data-filter="agile" aria-pressed="false" class="tool-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-white text-navy border border-mist hover:border-teal transition-colors">Agile &amp; Ceremonies (3)</button>
+            <button type="button" data-filter="risk" aria-pressed="false" class="tool-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-white text-navy border border-mist hover:border-teal transition-colors">Forecasting &amp; Risk (3)</button>
+            <button type="button" data-filter="other" aria-pressed="false" class="tool-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-white text-navy border border-mist hover:border-teal transition-colors">Other Builds (2)</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="tools-index-grid">
+          <a href="projects/flow-pulse.html" data-category="agile" class="bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
             <img src="assets/img/flow-pulse-preview.png" width="1280" height="720" loading="lazy" alt="FlowPulse DORA Scorecard and Flow Bottleneck Telemetry Hub" class="rounded-lg border border-mist object-cover object-top shrink-0" style="width: 6rem; aspect-ratio: 16 / 9;">
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
                 <h3 class="font-display text-base font-semibold text-ink group-hover:text-teal transition-colors truncate">FlowPulse DORA Hub</h3>
                 <span class="text-xs font-mono text-teal shrink-0">Case study →</span>
               </div>
-              <p class="text-xs text-slateText mt-1 leading-relaxed">DORA 4-Keys, PR bottleneck radar &amp; simulator <span class="whitespace-nowrap">· Next.js 16</span></p>
+              <p class="text-xs text-slateText mt-1 leading-relaxed truncate">DORA 4-Keys, PR bottleneck radar &amp; simulator · Next.js 16</p>
             </div>
           </a>
 
-          <a href="https://balaboard-2skm.onrender.com" target="_blank" rel="noopener noreferrer" class="bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
+          <a href="https://balaboard-2skm.onrender.com" target="_blank" rel="noopener noreferrer" data-category="agile" class="bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
             <img src="assets/img/balaboard-preview.png?v=2" width="1280" height="720" loading="lazy" alt="Cadence real-time agile retrospective and workshop board" class="rounded-lg border border-mist object-cover object-top shrink-0" style="width: 6rem; aspect-ratio: 16 / 9;">
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
                 <h3 class="font-display text-base font-semibold text-ink group-hover:text-teal transition-colors truncate">Cadence</h3>
                 <span class="text-xs font-mono text-teal shrink-0">Open ↗</span>
               </div>
-              <p class="text-xs text-slateText mt-1 leading-relaxed">21 retro, illustrated &amp; RCA boards, live sync, Apex bridge</p>
+              <p class="text-xs text-slateText mt-1 leading-relaxed truncate">21 retro, illustrated &amp; RCA boards, live sync, Apex bridge</p>
             </div>
           </a>
 
-          <a href="https://layyzee.github.io/sprint-flight/" target="_blank" rel="noopener noreferrer" class="bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
+          <a href="https://layyzee.github.io/sprint-flight/" target="_blank" rel="noopener noreferrer" data-category="risk" class="bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
             <img src="assets/img/sprintflight-preview.png" width="1280" height="720" loading="lazy" alt="SprintFlight Monte Carlo Forecast and Pre-Sprint Readiness Simulator" class="rounded-lg border border-mist object-cover object-top shrink-0" style="width: 6rem; aspect-ratio: 16 / 9;">
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
                 <h3 class="font-display text-base font-semibold text-ink group-hover:text-teal transition-colors truncate">SprintFlight</h3>
                 <span class="text-xs font-mono text-teal shrink-0">Open ↗</span>
               </div>
-              <p class="text-xs text-slateText mt-1 leading-relaxed">10,000-trial Monte Carlo forecaster &amp; INVEST/DoR auditor</p>
+              <p class="text-xs text-slateText mt-1 leading-relaxed truncate">10,000-trial Monte Carlo forecaster &amp; INVEST/DoR auditor</p>
             </div>
           </a>
 
-          <a href="https://layyzee.github.io/dependency-radar/" target="_blank" rel="noopener noreferrer" class="bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
+          <a href="https://layyzee.github.io/dependency-radar/" target="_blank" rel="noopener noreferrer" data-category="risk" class="bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
             <img src="assets/img/dependencyradar-preview.png" width="1280" height="720" loading="lazy" alt="Dependency Radar cross-team ROAM and critical-path graph" class="rounded-lg border border-mist object-cover object-top shrink-0" style="width: 6rem; aspect-ratio: 16 / 9;">
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
@@ -541,7 +548,7 @@
             </div>
           </a>
 
-          <a href="https://layyzee.github.io/incident-ops/" target="_blank" rel="noopener noreferrer" class="bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
+          <a href="https://layyzee.github.io/incident-ops/" target="_blank" rel="noopener noreferrer" data-category="risk" class="bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
             <img src="assets/img/incidentops-preview.png" width="1280" height="720" loading="lazy" alt="IncidentOps blameless post-mortem and MTTR studio" class="rounded-lg border border-mist object-cover object-top shrink-0" style="width: 6rem; aspect-ratio: 16 / 9;">
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
@@ -552,7 +559,7 @@
             </div>
           </a>
 
-          <a href="https://layyzee.github.io/standup-copilot/" target="_blank" rel="noopener noreferrer" class="bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
+          <a href="https://layyzee.github.io/standup-copilot/" target="_blank" rel="noopener noreferrer" data-category="agile" class="bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
             <img src="assets/img/standupcopilot-preview.png" width="1280" height="720" loading="lazy" alt="StandupCopilot 60-second async and voice standup board" class="rounded-lg border border-mist object-cover object-top shrink-0" style="width: 6rem; aspect-ratio: 16 / 9;">
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
@@ -563,26 +570,54 @@
             </div>
           </a>
 
-          <a href="https://balagpt.onrender.com" target="_blank" rel="noopener noreferrer" class="bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
+          <a href="https://balagpt.onrender.com" target="_blank" rel="noopener noreferrer" data-category="other" class="bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
             <img src="assets/img/balagpt-preview.png" width="1280" height="720" loading="lazy" alt="BalaGPT Mint Split AI workspace home launchpad" class="rounded-lg border border-mist object-cover object-top shrink-0" style="width: 6rem; aspect-ratio: 16 / 9;">
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
                 <h3 class="font-display text-base font-semibold text-ink group-hover:text-teal transition-colors truncate">LocalMind AI</h3>
                 <span class="text-xs font-mono text-teal shrink-0">Open ↗</span>
               </div>
-              <p class="text-xs text-slateText mt-1 leading-relaxed">Mint Split AI workspace, 5 themes, SQLite auth <span class="whitespace-nowrap">· Node 22</span></p>
+              <p class="text-xs text-slateText mt-1 leading-relaxed truncate">Mint Split AI workspace, 5 themes, SQLite auth · Node 22</p>
             </div>
           </a>
 
-          <a href="https://github.com/layyzee/slotcraft" target="_blank" rel="noopener noreferrer" class="bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
+          <a href="https://github.com/layyzee/slotcraft" target="_blank" rel="noopener noreferrer" data-category="other" class="bg-white border border-mist rounded-xl p-4 flex items-center gap-4 group hover:border-teal transition-colors">
             <img src="assets/img/slotcraft-preview.png" width="1280" height="720" loading="lazy" alt="SlotCraft clinic queue waiting room display and 80mm thermal slip" class="rounded-lg border border-mist object-cover object-top shrink-0" style="width: 6rem; aspect-ratio: 16 / 9;">
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
                 <h3 class="font-display text-base font-semibold text-ink group-hover:text-teal transition-colors truncate">SlotCraft Queue SaaS</h3>
                 <span class="text-xs font-mono text-teal shrink-0">Open ↗</span>
               </div>
-              <p class="text-xs text-slateText mt-1 leading-relaxed">Local clinic queue &amp; 80mm thermal slips <span class="whitespace-nowrap">· Next.js 16</span></p>
+              <p class="text-xs text-slateText mt-1 leading-relaxed truncate">Local clinic queue &amp; 80mm thermal slips · Next.js 16</p>
             </div>
+          </a>
+          </div>
+          <script>
+            (() => {
+              const bar = document.getElementById('tools-filter-bar');
+              const grid = document.getElementById('tools-index-grid');
+              if (!bar || !grid) return;
+              bar.addEventListener('click', (e) => {
+                const btn = e.target.closest('.tool-filter-btn');
+                if (!btn) return;
+                const filter = btn.dataset.filter;
+                bar.querySelectorAll('.tool-filter-btn').forEach((b) => {
+                  const active = b === btn;
+                  b.setAttribute('aria-pressed', String(active));
+                  b.classList.toggle('bg-midnight', active);
+                  b.classList.toggle('text-white', active);
+                  b.classList.toggle('border-midnight', active);
+                  b.classList.toggle('bg-white', !active);
+                  b.classList.toggle('text-navy', !active);
+                  b.classList.toggle('border-mist', !active);
+                });
+                grid.querySelectorAll('[data-category]').forEach((card) => {
+                  card.hidden = filter !== 'all' && card.dataset.category !== filter;
+                });
+              });
+            })();
+          </script>
+        </div>
           </a>
         </div>
       </div>
