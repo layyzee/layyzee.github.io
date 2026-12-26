@@ -28,6 +28,85 @@ input:focus-visible {
   outline-offset: 2px;
 }
 
+.bg-midnight a:focus-visible,
+.bg-midnight button:focus-visible,
+.bg-teal:focus-visible {
+  outline-color: #E5DCBD;
+}
+
+/* Ensure minimum 44x44px ergonomic touch targets on mobile & compact controls */
+#mobile-nav-btn,
+#cmdk-close {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.mobile-nav-link,
+.role-toggle,
+#hero-copy-brief {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.j-tab,
+.j-day,
+.wip-btn,
+.roi-scale-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.audit-check-label {
+  min-height: 44px;
+}
+
+#contact a,
+#contact button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+[role="group"] {
+  gap: 0.5rem;
+}
+
+/* Mobile-first ergonomic refinements (< 640px) */
+@media (max-width: 639px) {
+  #top {
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+  }
+
+  main {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+    gap: 4rem;
+  }
+
+  .j-day {
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+    white-space: nowrap;
+  }
+
+  #roi-hours,
+  #roi-sp,
+  #roi-value {
+    font-size: 1rem;
+    line-height: 1.5rem;
+    white-space: nowrap;
+  }
+
+  .audit-check-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
