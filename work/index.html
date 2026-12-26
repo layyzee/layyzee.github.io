@@ -99,7 +99,7 @@
     </section>
 
     <!-- Track 1: Delivery & Forecasting Systems -->
-    <section id="systems" class="space-y-6">
+    <section id="systems" class="space-y-6 scroll-mt-24">
       <div class="border-b border-mist pb-3">
         <h2 class="font-display text-xl font-bold text-ink">Delivery &amp; Forecasting Systems</h2>
         <p class="text-xs text-navy mt-0.5">Predictability, flow telemetry, and fast execution</p>
@@ -108,7 +108,7 @@
     </section>
 
     <!-- Track 2: Facilitation, Scale & Reliability -->
-    <section id="ceremonies" class="space-y-6">
+    <section id="ceremonies" class="space-y-6 scroll-mt-24">
       <div class="border-b border-mist pb-3">
         <h2 class="font-display text-xl font-bold text-ink">Ceremonies, Scale &amp; Reliability</h2>
         <p class="text-xs text-navy mt-0.5">Workshops, cross-team dependencies, and blameless incident recovery</p>
@@ -126,6 +126,10 @@
       </div>
       <div class="flex flex-wrap items-center gap-4">
         <a href="mailto:balajinia@gmail.com" class="px-4 py-2 rounded-lg bg-teal hover:bg-steel text-white font-semibold transition-colors">balajinia@gmail.com</a>
+        <a href="../" class="text-mist hover:text-white transition-colors">Home</a>
+        <a href="https://linkedin.com/in/balajipalani92" target="_blank" rel="noopener noreferrer" class="text-sand hover:text-white transition-colors">LinkedIn ↗</a>
+        <a href="https://github.com/layyzee" target="_blank" rel="noopener noreferrer" class="text-sand hover:text-white transition-colors">GitHub ↗</a>
+        <a href="#" class="text-mist hover:text-white transition-colors">Top ↑</a>
         <span id="mumbai-clock" class="font-mono text-sand">Mumbai · IST</span>
       </div>
     </div>
@@ -294,7 +298,16 @@
       document.getElementById('m-kpis').innerHTML = p.kpis.map(([v, l]) =>
         `<div><div class="font-display text-lg font-bold text-ink">${v}</div><div class="text-navy">${l}</div></div>`
       ).join('');
-      document.getElementById('m-link').href = p.href;
+      const mLink = document.getElementById('m-link');
+      mLink.href = p.href;
+      mLink.textContent = p.ctaLabel;
+      if (p.href.startsWith('http')) {
+        mLink.setAttribute('target', '_blank');
+        mLink.setAttribute('rel', 'noopener noreferrer');
+      } else {
+        mLink.removeAttribute('target');
+        mLink.removeAttribute('rel');
+      }
       document.getElementById('m-context').textContent = p.context;
       document.getElementById('m-problem').textContent = p.problem;
       document.getElementById('m-built').textContent = p.built;
