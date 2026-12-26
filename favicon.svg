@@ -1,9 +1,8 @@
 <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="32" height="32" rx="7" fill="#0A0F17"/>
-  <path d="M9.5 8.5L3.8 16L9.5 23.5" stroke="#EAE0CC" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M22.5 8.5L28.2 16L22.5 23.5" stroke="#EAE0CC" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="11.5" y="9.2" width="2.8" height="11" rx="1.4" fill="#F8FAFC"/>
-  <circle cx="15" cy="17.5" r="2.6" fill="#F8FAFC"/>
-  <rect x="17.7" y="11.8" width="2.8" height="11" rx="1.4" fill="#10B981"/>
-  <circle cx="17" cy="14.5" r="2.6" fill="#10B981"/>
+  <rect width="32" height="32" rx="7" fill="#0F0F18"/>
+  <!-- Outer B + Inner P Swiss geometric monogram -->
+  <path d="M9 6H17.2C20.9 6 23.4 8.3 23.4 11.4C23.4 13.4 22.3 15 20.5 15.8C22.6 16.6 24 18.4 24 20.8C24 24.1 21.3 26.4 17.4 26.4H9V6Z" stroke="#F8FAFC" stroke-width="2.4" stroke-linejoin="miter"/>
+  <path d="M13.2 26.4V10.2H17C18.8 10.2 19.9 11.2 19.9 12.8C19.9 14.4 18.8 15.4 17 15.4H9" stroke="#F8FAFC" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Forest teal center-right accent notch -->
+  <path d="M17.2 14.3H20.4L21.9 15.8L20.4 17.3H17.2V14.3Z" fill="#177354"/>
 </svg>
