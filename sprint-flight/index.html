@@ -126,8 +126,9 @@
           <label for="throughput-input" class="block text-xs font-medium text-navy mb-1.5">
             Past sprint throughput (items completed, comma-separated)
           </label>
-          <input id="throughput-input" type="text" value="8, 11, 9, 13, 10, 12, 7, 11" class="w-full px-3 py-2 text-xs font-mono rounded-lg border border-mist bg-mistLight focus:bg-white transition-colors" />
-          <p class="text-[11px] text-navy/80 mt-1">Minimum 3 past sprints recommended for realistic variance.</p>
+          <input id="throughput-input" type="text" value="5, 11, 7, 14, 9, 12, 6, 13" class="w-full px-3 py-2 text-xs font-mono rounded-lg border border-mist bg-mistLight focus:bg-white transition-colors" />
+          <p class="text-[11px] text-navy mt-1">Minimum 3 past sprints recommended for realistic variance.</p>
+          <p id="throughput-error" class="hidden text-[11px] text-rose-700 font-medium mt-1" role="alert"></p>
         </div>
 
         <div>
@@ -170,7 +171,7 @@
           <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-mistLight border border-mist text-navy">Cumulative &amp; per-sprint</span>
         </div>
 
-        <div id="chart-bars" class="flex-1 min-h-[240px] flex items-end gap-2 pt-6 pb-2 border-b border-mist"></div>
+        <div id="chart-bars" role="img" aria-label="Monte Carlo completion probability distribution chart" class="flex-1 min-h-[240px] flex items-end gap-2 pt-6 pb-2 border-b border-mist"></div>
         <div class="flex items-center justify-between text-[11px] font-mono text-navy pt-3">
           <span>Earlier finish (higher risk)</span>
           <span class="text-teal font-semibold">Teal = 85% confidence threshold</span>
@@ -201,7 +202,9 @@ Improve loading state on checkout | 2 | yes</textarea>
     </section>
   </main>
 
-  <script>
+  <script type="module">
+    import { parseThroughput, runMonteCarlo, auditBacklogLine } from './core.mjs';
+
     const startDateInput = document.getElementById('start-date');
     startDateInput.value = new Date().toISOString().slice(0, 10);
 
@@ -214,34 +217,21 @@ Improve loading state on checkout | 2 | yes</textarea>
     let lastForecast = null;
 
     function runSimulation() {
-      const raw = document.getElementById('throughput-input').value;
-      const samples = raw.split(/[\s,;]+/).map(Number).filter(n => Number.isFinite(n) && n > 0);
-      if (samples.length === 0) return;
+      const errEl = document.getElementById('throughput-error');
+      const samples = parseThroughput(document.getElementById('throughput-input').value);
+      if (samples.length === 0) {
+        errEl.textContent = 'Enter at least one positive number (e.g. 5, 11, 7, 14).';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
 
       const scope = Number(document.getElementById('scope-range').value);
       const sprintDays = Number(document.getElementById('sprint-length').value);
       const startDate = startDateInput.value || new Date().toISOString().slice(0, 10);
       document.getElementById('scope-value').textContent = `${scope} items`;
 
-      const TRIALS = 10000;
-      const results = new Array(TRIALS);
-      const counts = new Map();
-
-      for (let t = 0; t < TRIALS; t++) {
-        let done = 0;
-        let sprints = 0;
-        while (done < scope && sprints < 100) {
-          done += samples[Math.floor(Math.random() * samples.length)];
-          sprints++;
-        }
-        results[t] = sprints;
-        counts.set(sprints, (counts.get(sprints) || 0) + 1);
-      }
-
-      results.sort((a, b) => a - b);
-      const p50 = results[Math.floor(TRIALS * 0.50)];
-      const p85 = results[Math.floor(TRIALS * 0.85)];
-      const p95 = results[Math.floor(TRIALS * 0.95)];
+      const { p50, p85, p95, mean, min, max, counts, trials } = runMonteCarlo({ samples, scope, trials: 10000 });
 
       document.getElementById('kpi-p50').textContent = fmtDate(startDate, p50 * sprintDays);
       document.getElementById('kpi-p50-sprints').textContent = `${p50} sprint${p50 === 1 ? '' : 's'}`;
@@ -250,24 +240,24 @@ Improve loading state on checkout | 2 | yes</textarea>
       document.getElementById('kpi-p95').textContent = fmtDate(startDate, p95 * sprintDays);
       document.getElementById('kpi-p95-sprints').textContent = `${p95} sprint${p95 === 1 ? '' : 's'}`;
 
-      const mean = samples.reduce((a, b) => a + b, 0) / samples.length;
       document.getElementById('stat-mean').textContent = `${mean.toFixed(1)} items/sprint`;
-      document.getElementById('stat-range').textContent = `${Math.min(...samples)} – ${Math.max(...samples)}`;
+      document.getElementById('stat-range').textContent = `${min} – ${max}`;
 
       // Render histogram
       const keys = [...counts.keys()].sort((a, b) => a - b);
       const maxCount = Math.max(...counts.values());
       const chart = document.getElementById('chart-bars');
+      chart.setAttribute('aria-label', `Completion probability chart: 50% in ${p50} sprints, 85% in ${p85} sprints, 95% in ${p95} sprints`);
       chart.innerHTML = keys.map(k => {
         const c = counts.get(k);
-        const pct = ((c / TRIALS) * 100).toFixed(1);
+        const pct = ((c / trials) * 100).toFixed(1);
         const h = Math.max(8, Math.round((c / maxCount) * 200));
         const isP85 = k === p85;
         const barColor = isP85 ? 'bg-teal' : k < p85 ? 'bg-steel/70' : 'bg-mist';
         return `
           <div class="flex-1 flex flex-col items-center gap-1 min-w-[24px]">
             <span class="text-[10px] font-mono text-navy tabular-nums">${pct}%</span>
-            <div class="w-full rounded-t-md ${barColor} transition-all" style="height:${h}px" title="S${k}: ${pct}% of trials"></div>
+            <div class="w-full rounded-t-md ${barColor} transition-colors" style="height:${h}px" title="S${k}: ${pct}% of trials"></div>
             <span class="text-[11px] font-mono ${isP85 ? 'text-teal font-semibold' : 'text-navy'} tabular-nums">S${k}</span>
           </div>
         `;
@@ -289,22 +279,14 @@ Improve loading state on checkout | 2 | yes</textarea>
 
       let readyCount = 0;
       const rows = lines.map(line => {
-        const [titleRaw = '', ptsRaw = '0', acRaw = 'no'] = line.split('|').map(s => s.trim());
-        const pts = Number(ptsRaw) || 0;
-        const hasAc = /^y(es)?|true|1$/i.test(acRaw);
-        const flags = [];
-        if (!hasAc) flags.push('Missing AC');
-        if (pts >= 8) flags.push(`Oversized (${pts} pts — split)`);
-        if (titleRaw.split(/\s+/).length < 3) flags.push('Title too vague');
-
-        const isReady = flags.length === 0;
+        const { title, points, hasAc, flags, isReady } = auditBacklogLine(line);
         if (isReady) readyCount++;
 
         return `
           <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white">
             <div class="min-w-0">
-              <div class="font-medium text-ink truncate">${titleRaw}</div>
-              <div class="text-[11px] font-mono text-navy">${pts} pts · AC: ${hasAc ? 'yes' : 'no'}</div>
+              <div class="font-medium text-ink truncate">${title}</div>
+              <div class="text-[11px] font-mono text-navy">${points} pts · AC: ${hasAc ? 'yes' : 'no'}</div>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 shrink-0">
               ${isReady
