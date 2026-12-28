@@ -699,26 +699,33 @@ body.dark{--glass:rgba(44,44,46,.92)}
 .side-row .count{flex:none}
 .content{scrollbar-gutter:stable}
 .statusbar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.filegrid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px 10px;padding:18px 18px 22px;align-content:start}
-.fileitem{padding:10px 4px 8px;gap:6px;align-self:start}
-.filemain{gap:6px}
-.fileitem .fname-label{min-height:31px;display:flex;align-items:flex-start;justify-content:center}
-.fileitem .kind{min-height:29px;display:flex;align-items:flex-start;justify-content:center}
-.live-slot{display:block;min-height:26px}
-.fileitem .live-link{min-height:26px}
+.filegrid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:20px 8px;padding:18px 16px 20px;align-content:start;grid-auto-rows:min-content}
+.fileitem{padding:8px 4px 6px;gap:5px;align-self:start}
+.filemain{gap:4px}
+.fileitem .fname-label{min-height:30px;line-height:1.25;display:flex;align-items:flex-start;justify-content:center}
+.fileitem .kind{min-height:28px;line-height:1.27;display:flex;align-items:flex-start;justify-content:center}
+.live-slot{display:none}
+.fileitem .live-link{min-height:24px;padding:2px 10px}
 .listview{table-layout:fixed}
 .listview th,.listview td{overflow:hidden;text-overflow:ellipsis}
 .listview td{height:34px;vertical-align:middle}
 .listview .fname{min-width:0}
 .listview .fname .ic{flex:none}
 .fname-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.tools-list th:nth-child(1){width:31%}.tools-list th:nth-child(2){width:21%}.tools-list th:nth-child(3){width:9%}.tools-list th:nth-child(4){width:25%}.tools-list th:nth-child(5){width:14%}
+.tools-list th:nth-child(1){width:26%}.tools-list th:nth-child(2){width:17%}.tools-list th:nth-child(3){width:9%}.tools-list th:nth-child(4){width:25%}.tools-list th:nth-child(5){width:23%}
+.tools-list th,.tools-list td{padding-left:10px;padding-right:10px}
+.tools-list td:last-child{padding-left:4px;padding-right:6px}
+.listview .live-link{font-size:11.5px;padding:2px 8px}
 .files-list th:nth-child(1){width:42%}.files-list th:nth-child(2){width:22%}.files-list th:nth-child(3){width:10%}.files-list th:nth-child(4){width:26%}
 .trash-list th:nth-child(1){width:56%}.trash-list th:nth-child(2){width:26%}.trash-list th:nth-child(3){width:18%}
-.preview{width:242px;padding:18px 18px 22px}
-.preview img.shot{aspect-ratio:16/10;object-fit:cover}
+.preview{width:242px;padding:18px 18px 20px}
+.preview img.shot{aspect-ratio:16/10;object-fit:cover;margin-bottom:12px}
+.preview .pic{margin:0 auto 12px}
 .preview h3{text-wrap:balance}
-.preview .btnrow{gap:8px;margin-bottom:14px}
+.preview .pkind{margin:3px 0 11px}
+.preview p{margin-bottom:12px}
+.preview .btnrow{gap:8px;margin-bottom:13px}
+.preview dl{padding-top:11px;gap:6px 14px}
 .about-wrap{padding:22px 32px 18px;gap:24px}
 .about-wrap img.avatar{width:104px;height:104px}
 .about-wrap p{margin-bottom:9px}
@@ -764,7 +771,7 @@ body.dark{--glass:rgba(44,44,46,.92)}
   .toolbar>span:nth-child(2){max-width:52%}
   #win-finder .searchfield{width:128px;flex:none}
   .sidebar{max-height:138px;padding:8px 10px 10px}
-  .filegrid{grid-template-columns:repeat(3,1fr);gap:12px 6px;padding:14px 10px 20px}
+  .filegrid{grid-template-columns:repeat(3,1fr);gap:16px 6px;padding:16px 12px 20px}
   .fileitem .fname-label{font-size:12px}
   .photo-grid{grid-template-columns:repeat(3,1fr)}
   .photo-detail .hero{height:200px}
@@ -793,7 +800,7 @@ body.dark{--glass:rgba(44,44,46,.92)}
 .about-wrap p{font-size:13.2px;line-height:1.58;margin-bottom:8px;max-width:none}
 @media (max-width:760px){.about-wrap img.avatar{width:88px;height:88px}}
 .widget li span{min-width:0;overflow-wrap:break-word}
-.filegrid{grid-template-columns:repeat(auto-fill,minmax(108px,1fr));padding:16px 14px 20px}
+.filegrid{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}
 @media (max-width:760px){.filegrid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -1153,7 +1160,7 @@ function sideRow(icon,label,attrs,extra){
   return '<button class="side-row" '+attrs+'><span class="sic">'+glyph(icon,17)+'</span><span class="side-label">'+esc(label)+'</span>'+(extra||"")+'</button>';
 }
 var WINDOWS=[
- {id:"finder",app:"Finder",title:"Applications",icon:"finder",dock:true,label:"Finder",w:980,h:716,x:190,y:18,sidebar:true,
+ {id:"finder",app:"Finder",title:"Applications",icon:"finder",dock:true,label:"Finder",w:980,h:626,x:190,y:34,sidebar:true,
   toolbarExtra:'<span class="tb-spacer"></span><span class="seg" role="group" aria-label="View"><button data-fview="grid" class="on" aria-label="Icon view">'+glyph("grid",16)+'</button><button data-fview="list" aria-label="List view">'+glyph("list",16)+'</button></span><label class="searchfield">'+glyph("search",14)+'<input id="finder-search" type="text" placeholder="Search" aria-label="Search tools"></label>',
   body:'<aside class="sidebar" id="finder-sidebar">'+
     '<div class="side-head">Favourites</div>'+
