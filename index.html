@@ -1209,6 +1209,7 @@ var WINDOWS=[
     '<dt>Email</dt><dd><a href="mailto:balajinia@gmail.com">balajinia@gmail.com</a> <button class="copy-chip" data-copy-email type="button">Copy</button></dd>'+
     '<dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/balajipalani92" target="_blank" rel="noopener">linkedin.com/in/balajipalani92</a></dd>'+
     '<dt>GitHub</dt><dd><a href="https://github.com/layyzee" target="_blank" rel="noopener">github.com/layyzee</a></dd>'+
+    '<dt>Résumé</dt><dd><a href="https://layyzee.github.io/resume.html" target="_blank" rel="noopener">Download PDF</a> <span style="color:var(--text2)">(phone &amp; email blurred in the public copy — reach me via LinkedIn or Mail)</span></dd>'+
     '</dl>'+
     '<p>Hi, I\'m Balaji. I started out writing React and wrestling AWS pipelines, then noticed the tickets slowed us down more than the code did. Now I fix the tickets, the meetings and the blockers nobody owns.</p>'+
     '<p>Last role: three UK banking squads at once, 25+ people. We took sprint predictability from <b>68% to 88%+</b> and cut mid-sprint impediments by <b>40%</b> — mostly boring stuff done consistently: ready stories, WIP limits, blockers cleared inside 48 hours.</p>'+
@@ -1717,7 +1718,7 @@ function renderFinder(){
     var files={
       home:[["About Balaji.txt","doc","about","Text document"],["Story.pages","doc","notes","Pages document"],["Tools","folder","finder","Folder · 11 items"],["Off Duty","folder","photos","Folder · 11 items"],["beats + old school","doc","music","Playlist"],["Following","doc","twitch","Twitch list"],["Kind Words","folder","messages","Folder · 2 items"],[".board-was-here.txt","doc","stickies","Hidden file"]],
       documents:[["Story.pages","doc","notes","Pages document"],["Sprint checkpoints.md","doc","notes","Markdown"],["WIP limits — notes.txt","doc","notes","Text document"]],
-      downloads:[["ACP-120 study plan.txt","doc","notes","Text document"],["Jira admin cheatsheet.txt","doc","settings","Text document"]]
+      downloads:[["Balaji_Palani_Resume.pdf","doc","https://layyzee.github.io/resume.html","PDF document · contact blurred"],["ACP-120 study plan.txt","doc","notes","Text document"],["Jira admin cheatsheet.txt","doc","settings","Text document"]]
     }[finderSide]||[];
     content.innerHTML='<table class="listview files-list"><tr><th>Name</th><th>Date Modified</th><th>Kind</th></tr>'+
       files.map(function(f){
@@ -1736,7 +1737,7 @@ function renderFinder(){
     el.addEventListener("dblclick",function(e){e.stopPropagation()});
   });
   $$("#finder-content [data-open]").forEach(function(el){
-    el.addEventListener("click",function(){openWin(el.dataset.open)});
+    el.addEventListener("click",function(){if(el.dataset.open.indexOf("http")===0)window.open(el.dataset.open,"_blank","noopener");else openWin(el.dataset.open)});
   });
   var openBtn=$("#finder-preview [data-tool-open]");
   if(openBtn)openBtn.addEventListener("click",function(){openTool(openBtn.dataset.toolOpen)});
