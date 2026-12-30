@@ -10,7 +10,8 @@ var IMG_LOCALMIND_SHOT="assets/shot-localmind.webp";
 var $=function(s,r){return(r||document).querySelector(s)};
 var thumbOf=function(src,suffix){return src?src.replace(/\.webp$/,suffix+".webp"):src};
 var shotSrcset=function(src){return thumbOf(src,"-512")+" 512w,"+src+" 1024w"};
-var photoSrcset=function(src){return thumbOf(src,"-480")+" 480w,"+src+" 960w"};
+var photoThumb=function(src){return thumbOf(src,src.indexOf("assets/shot-")===0?"-512":"-480")};
+var photoSrcset=function(src){var shot=src.indexOf("assets/shot-")===0;return photoThumb(src)+(shot?" 512w,":" 480w,")+src+(shot?" 1024w":" 960w")};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var isMobile=function(){return window.matchMedia("(max-width:760px)").matches};var esc=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")};
 var PREFS_KEY="balaji-os-prefs-v1";
@@ -313,7 +314,7 @@ sideRow("home","balaji",'data-fside="home"')+
 sideRow("doc","Documents",'data-fside="documents"')+
 sideRow("download","Downloads",'data-fside="downloads"')+
 '<div class="side-head">Locations</div>'+
-sideRow("home","Balaji HD",'data-fside="home"')+
+sideRow("home","Balaji HD",'data-fside="hd"')+
 sideRow("trash","Trash",'data-open="trash"')+
 '</aside><div class="content" id="finder-content"></div><aside class="preview" id="finder-preview"></aside>',
 status:'<span id="finder-status">11 items</span>'},
@@ -805,7 +806,7 @@ var content=$("#finder-content"),preview=$("#finder-preview"),status=$("#finder-
 $$("#finder-sidebar .side-row").forEach(function(r){
 r.classList.toggle("on",r.dataset.fside===finderSide);
 });
-var titles={tools:"Applications",home:"balaji",recents:"Recents",documents:"Documents",downloads:"Downloads"};
+var titles={tools:"Applications",home:"balaji",hd:"Balaji HD",recents:"Recents",documents:"Documents",downloads:"Downloads"};
 setTitle("finder",titles[finderSide]||"Finder");
 var q=finderQuery.trim().toLowerCase();
 if(finderSide==="tools"||finderSide==="recents"){
@@ -823,16 +824,18 @@ return '<tr class="row'+(t.id===finderSel?" sel":"")+'" data-tool="'+t.id+'"><td
 '</span></td><td class="dim">'+esc(t.shipped)+'</td><td class="dim">'+esc(t.kind)+'</td><td>'+(liveLinkHTML(t)||'<span class="dim">—</span>')+"</td></tr>";
 }).join("")+"</table>";
 }
-var sel=TOOLS_BY_ID[finderSel];
+if(!list.some(function(t){return t.id===finderSel}))finderSel=list.length?list[0].id:null;
+$$("#finder-content [data-tool]").forEach(function(el){el.closest(".fileitem,tr").classList.toggle("sel",el.dataset.tool===finderSel)});
+var sel=finderSel?TOOLS_BY_ID[finderSel]:null;
 preview.style.display="";
-preview.innerHTML=sel?toolPreviewHTML(sel):"";
+preview.innerHTML=sel?toolPreviewHTML(sel):'<div class="spot-empty">No tool selected</div>';
 status.textContent=list.length+" item"+(list.length===1?"":"s")+",11 of 11 tools live";
 }else{
 var files={
 home:[["About Balaji.txt","doc","about","Text document"],["Story.pages","doc","notes","Pages document"],["Tools","folder","finder","Folder · 11 items"],["Off Duty","folder","photos","Folder · 11 items"],["beats + old school","doc","music","Playlist"],["Following","doc","twitch","Twitch list"],["Kind Words","folder","messages","Folder · 2 items"],[".board-was-here.txt","doc","stickies","Hidden file"]],
 documents:[["Story.pages","doc","notes","Pages document"],["Sprint checkpoints.md","doc","notes","Markdown"],["WIP limits — notes.txt","doc","notes","Text document"]],
 downloads:[["Balaji_Palani_Resume.pdf","doc","https://layyzee.github.io/resume.html","PDF document · contact blurred"],["ACP-120 study plan.txt","doc","notes","Text document"],["Jira admin cheatsheet.txt","doc","settings","Text document"]]
-}[finderSide]||[];
+}[finderSide==="hd"?"home":finderSide]||[];
 content.innerHTML='<table class="listview files-list"><tr><th>Name</th><th>Date Modified</th><th>Kind</th></tr>'+
 files.map(function(f){
 return '<tr class="row" data-open="'+f[2]+'"><td><span class="fname">'+appIcon(f[1],20)+'<span class="fname-text">'+esc(f[0])+"</span>"+
@@ -945,7 +948,7 @@ $("#photos-back").disabled=!photoSel;
 if(!photoSel){
 setTitle("photos","Library");
 content.innerHTML='<div class="photo-grid">'+PHOTOS.map(function(p){
-var inner=p.img?'<img loading="lazy" decoding="async" src="'+thumbOf(p.img,"-480")+'" srcset="'+photoSrcset(p.img)+'" sizes="(max-width:760px)33vw,220px" alt="'+esc(p.alt||p.title)+(p.credit?" — "+esc(p.credit):"")+'">'
+var inner=p.img?'<img loading="lazy" decoding="async" src="'+photoThumb(p.img)+'" srcset="'+photoSrcset(p.img)+'" sizes="(max-width:760px)33vw,220px" alt="'+esc(p.alt||p.title)+(p.credit?" — "+esc(p.credit):"")+'">'
 :'<span class="scene" style="background:'+p.bg+'">'+glyph(p.glyph,54,1.35)+"</span>";
 return '<button class="photo-tile" data-photo-open="'+p.id+'" aria-label="'+esc(p.title)+'">'+inner+'<span class="cap">'+esc(p.title)+(p.credit?'<small>'+esc(p.credit)+"</small>":"")+"</span></button>";
 }).join("")+"</div>";
@@ -1738,12 +1741,12 @@ var hash=(location.hash||"").replace(/^#/,"").toLowerCase();
 if(hash==="resume"||hash==="mail")return;
 try{
 if(sessionStorage.getItem("balaji-os-recruiter-note"))return;
-sessionStorage.setItem("balaji-os-recruiter-note","1");
 }catch(e){}
 setTimeout(function(){
 var h=(location.hash||"").replace(/^#/,"").toLowerCase();
 if(h==="resume"||h==="mail")return;
 var el=$("#recruiter-note");if(!el)return;
+try{sessionStorage.setItem("balaji-os-recruiter-note","1")}catch(e){}
 rnShown=true;el.classList.add("show");rnArm(12000);
 },750);
 }
