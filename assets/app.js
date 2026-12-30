@@ -19,7 +19,7 @@ var prefs=(window.__prefs&&typeof window.__prefs==="object")?window.__prefs:{};
 function savePrefs(){
 try{
 prefs.dark=document.body.classList.contains("dark");
-prefs.wp=(typeof wpIndex==="number")?wpIndex:(prefs.wp||0);
+prefs.wp=(typeof wpIndex==="number")?wpIndex:(prefs.wp||0); if(typeof WALLPAPERS!=="undefined"&&WALLPAPERS[wpIndex])prefs.wpName=WALLPAPERS[wpIndex].id;
 if(!isMobile()&&typeof WINDOWS!=="undefined"){
 prefs.windows={};
 WINDOWS.forEach(function(w){
@@ -1305,11 +1305,17 @@ termPrint("zsh:command not found:"+esc(cmd)+' — try "help"');
 }
 var body=$("#term-body");body.scrollTop=body.scrollHeight;
 });
+var WALLPAPERS=[{id:"silk",name:"Silk"},{id:"aurora",name:"Aurora"},{id:"original",name:"Original"}];
 var wpIndex=0;
+function applyWallpaper(){
+document.body.classList.remove("wp-aurora","wp-original");
+if(wpIndex>0)document.body.classList.add("wp-"+WALLPAPERS[wpIndex].id);
+}
 function changeWallpaper(){
-wpIndex=(wpIndex+1)%3;
-$("#wallpaper").className=wpIndex?"wp"+(wpIndex+1):"";
+wpIndex=(wpIndex+1)%WALLPAPERS.length;
+applyWallpaper();
 savePrefs();
+toast("Wallpaper: "+WALLPAPERS[wpIndex].name);
 }
 function toggleDark(force){
 var on=typeof force==="boolean"?force:!document.body.classList.contains("dark");
@@ -1445,7 +1451,7 @@ else label.textContent=tile.classList.contains("on")?"On":"Off";
 $("#cc-bright").addEventListener("input",function(e){
 var v=+e.target.value;
 $("#cc-bright-val").textContent=v+"%";
-$("#wallpaper").style.filter="brightness("+(v/100)+")"+(wpIndex===1?" hue-rotate(52deg)":wpIndex===2?" hue-rotate(-64deg)":"");
+$("#wallpaper").style.filter="brightness("+(v/100)+")";
 });
 function lockScreen(){
 hideMenus();hideCC();toggleMission(false);toggleLaunchpad(false);toggleSpotlight(false);
@@ -1823,7 +1829,7 @@ document.addEventListener("visibilitychange",function(){document.body.classList.
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
 window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
 }
-if(typeof prefs.wp==="number"&&prefs.wp>0){wpIndex=prefs.wp%3;$("#wallpaper").className=wpIndex?"wp"+(wpIndex+1):""}
+if(typeof prefs.wpName==="string"){var _wpi=WALLPAPERS.findIndex(function(w){return w.id===prefs.wpName});wpIndex=_wpi>=0?_wpi:0}else if(typeof prefs.wp==="number"&&prefs.wp>0){wpIndex=2} applyWallpaper();
 if(prefs.dark)toggleDark(true);
 updateDock();
 bootDone=false;setTimeout(finishBoot,window.matchMedia("(prefers-reduced-motion:reduce)").matches?60:(window.__bootDur||920));
