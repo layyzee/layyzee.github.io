@@ -462,10 +462,12 @@ body.dark .flag{color:#ffb340}
 .spot-empty{padding:26px;text-align:center;color:var(--text2);font-size:14px}
 #launchpad{
   position:fixed;inset:0;height:var(--app-h);z-index:335;display:none;flex-direction:column;align-items:center;
-  padding:9vh 5vw calc(60px + var(--safe-b));padding-top:9dvh;overflow-y:auto;overscroll-behavior:contain;
+  padding:9vh 5vw calc(60px + var(--safe-b));padding-top:9dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-y;
 }
+#launchpad::-webkit-scrollbar{display:none}
 #launchpad.show{display:flex}
-#launchpad::before{content:"";position:absolute;inset:0;background:var(--wallpaper-img) center/cover;filter:blur(34px) saturate(1.5) brightness(.82);transform:scale(1.15)}
+#launchpad::before{content:"";position:fixed;inset:0;background:var(--wallpaper-img) center/cover;filter:blur(34px) saturate(1.5) brightness(.82);transform:scale(1.15)}
 .lp-search{
   position:relative;display:flex;align-items:center;gap:8px;width:min(320px,80vw);
   background:rgba(255,255,255,.2);border:.5px solid rgba(255,255,255,.4);border-radius:11px;
@@ -822,7 +824,11 @@ body.dark{--glass:rgba(44,44,46,.92)}
   .photo-grid{grid-template-columns:repeat(3,1fr)}
   .photo-detail .hero{height:200px}
   .stickies-board{grid-template-columns:1fr 1fr}
-  .lp-grid{grid-template-columns:repeat(4,80px);gap:24px 8px}
+  #launchpad{padding-left:20px;padding-right:20px}
+  .lp-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 8px;width:min(100%,360px)}
+  .lp-item{min-width:0}
+  .lp-item span{max-width:100%;overflow-wrap:break-word}
+  .lp-search{width:min(320px,calc(100vw - 40px))}
   .lp-item span{min-height:30px}
   #hint{top:auto;bottom:calc(122px + var(--safe-b));transform:translate(-50%,12px)}
   #hint.show{transform:translate(-50%,0)}
