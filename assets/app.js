@@ -251,7 +251,7 @@ body:"<p>Eight engineers and QA across timezones — e-commerce,EdTech and FinTe
 {id:"azure",title:"First,I shipped the code myself",when:"Dec 2018 – May 2022 · Azure Soft Tech",preview:"15+ React apps,10+ AWS pipelines.",
 body:"<p><b>15+ React and React Native apps</b>shipped,<b>10+ AWS CI/CD pipelines</b>automated. B.E. Computer Science,Anna University — the degree is real,the sleep schedule during it was not.</p><p>Somewhere in there I noticed the tickets were the bottleneck,not the typing. That observation quietly became a career. It's also why I still read the ticket before facilitating the meeting about the ticket.</p>"},
 {id:"now",title:"The gap year that isn't",when:"Mar 2026 – now · Mumbai",preview:"11 tools,ACP-120,Agile Coach ropes.",
-body:"<p>Since March 2026 I've been building tools for squad problems — eleven in the Applications folder,ten of them live — deepening Jira administration toward<b>ACP-120</b>,and developing Agile Coach skills.</p><p>Available immediately,0 days' notice. Mumbai-based;happy with Pune,Bengaluru,Chennai or remote. The board has an empty column with your name on it.</p>"}
+body:"<p>Since March 2026 I've been building tools for squad problems — eleven in the Applications folder,all of them live — deepening Jira administration toward<b>ACP-120</b>,and developing Agile Coach skills.</p><p>Available immediately,0 days' notice. Mumbai-based;happy with Pune,Bengaluru,Chennai or remote. The board has an empty column with your name on it.</p>"}
 ];
 var SETTINGS=[
 {id:"general",name:"General",icon:"settings",color:"#8e8e93",sub:"This device remembers your setup — nothing leaves the browser.",
@@ -695,258 +695,28 @@ b.addEventListener("dblclick",function(){openWin(d.id)});
 deskEl.appendChild(b);
 });
 function istNow(){return new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Kolkata"}))}
-/* ---- Widgets: unified system (desktop / phone) ---- */
-var WIDGET_DEFS={
-profile:{name:"Profile",desc:"Balaji, role and tools"},
-calendar:{name:"Clock & Sprint",desc:"Analog clock, month, sprint day"},
-weather:{name:"Mumbai Weather",desc:"Live conditions"},
-now:{name:"Now",desc:"Current focus checklist"},
-metrics:{name:"Metrics",desc:"Last squad, in numbers"},
-music:{name:"Now Playing",desc:"Music app playback"},
-availability:{name:"Availability",desc:"Open to work + links"},
-photos:{name:"Photos",desc:"Rotating off-duty photos"},
-github:{name:"GitHub",desc:"Recent public repos"}
-};
-var WIDGET_DEFAULTS={
-desktop:[{id:"calendar",size:"m"},{id:"weather",size:"m"},{id:"now",size:"m"},{id:"metrics",size:"m"}],
-phone:[{id:"profile",size:"l"},{id:"metrics",size:"m"},{id:"weather",size:"m"}]
-};
-var widgetEditing=false,photoWidgetIdx=0,photoWidgetTimer=0;
-function widgetLayout(mode){
-  var saved=prefs.widgets&&prefs.widgets[mode];
-  if(Array.isArray(saved)){
-    var clean=saved.filter(function(w){return w&&WIDGET_DEFS[w.id]}).map(function(w){return{id:w.id,size:["s","m","l"].indexOf(w.size)>=0?w.size:"m"}});
-    var seen={};clean=clean.filter(function(w){if(seen[w.id])return false;seen[w.id]=1;return true});
-    return clean;
-  }
-  return WIDGET_DEFAULTS[mode].map(function(w){return{id:w.id,size:w.size}});
+function renderWidgets(){
+var now=istNow();
+var wday=new Intl.DateTimeFormat("en-IN",{weekday:"long"}).format(now);
+var day=new Intl.DateTimeFormat("en-IN",{day:"numeric"}).format(now);
+var mon=new Intl.DateTimeFormat("en-IN",{month:"long"}).format(now);
+$("#widgets").innerHTML=
+'<button class="widget" data-open="notes" style="text-align:left">'+
+'<div class="wday">'+wday+'</div><div class="wdate">'+day+'</div>'+
+'<div class="wsub">'+mon+' · Mumbai</div></button>'+
+'<div class="widget"><h4>Now</h4><ul>'+
+'<li class="done"><i></i><span>Ship 11 tools live</span></li>'+
+'<li><i></i><span>Jira Admin → ACP-120</span></li>'+
+'<li><i></i><span>Agile Coach ropes</span></li>'+
+'<li><i></i><span>Next squad:unblock it</span></li></ul>'+
+'<div class="whint">Currently researching:AI agents + vibe-coding workflows · streaming / creator culture. Drag the yellow sticky.</div></div>'+
+'<button class="widget metrics" data-open="notes" style="text-align:left"><h4>Last squad,in numbers</h4>'+
+'<div class="wmetric">68% → 88%+<small>sprint predictability,3 UK BFSI squads</small></div>'+
+'<div class="wmetric" style="margin-top:8px">Impediments −40%<small>95%+ of blockers cleared inside 48 hours</small></div></button>';
+$$("#widgets [data-open]").forEach(function(b){b.addEventListener("click",function(){openWin(b.dataset.open)})});
 }
-function saveWidgetLayout(mode,layout){
-  if(!prefs.widgets||typeof prefs.widgets!=="object")prefs.widgets={};
-  prefs.widgets[mode]=layout;savePrefs();
-}
-function sprintInfo(now){
-  /* Epoch: Monday 29 Dec 2025. 10 working days per 14-day sprint. */
-  var epoch=new Date(2025,11,29);epoch.setHours(0,0,0,0);
-  var d=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  var diff=Math.floor((d-epoch)/86400000);
-  var cyc=((diff%14)+14)%14;
-  var work=[0,1,2,3,4,7,8,9,10,11];
-  var day=work.indexOf(cyc);
-  var label=day>=0?("Sprint Day "+(day+1)+" of 10"):(cyc===5||cyc===6?"Sprint weekend · review Monday":"Sprint weekend · planning Monday");
-  return{label:label,progress:day>=0?(day+1)/10:1};
-}
-function miniMonth(now){
-  var y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,1);
-  var start=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),cells="";
-  ["M","T","W","T","F","S","S"].forEach(function(d){cells+="<span class=\"mm-h\">"+d+"</span>"});
-  for(var i=0;i<start;i++)cells+="<span></span>";
-  for(var d=1;d<=days;d++)cells+="<span"+(d===now.getDate()?" class=\"mm-today\"":"")+">"+d+"</span>";
-  return "<div class=\"mini-month\" aria-hidden=\"true\">"+cells+"</div>";
-}
-function analogClock(now){
-  var s=now.getSeconds(),mi=now.getMinutes()+s/60,h=(now.getHours()%12)+mi/60;
-  var ticks="";for(var i=0;i<12;i++){var a=i*30*Math.PI/180,x1=50+40*Math.sin(a),y1=50-40*Math.cos(a),x2=50+45*Math.sin(a),y2=50-45*Math.cos(a);ticks+="<line x1=\""+x1.toFixed(1)+"\" y1=\""+y1.toFixed(1)+"\" x2=\""+x2.toFixed(1)+"\" y2=\""+y2.toFixed(1)+"\"/>"}
-  return "<svg class=\"analog\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"50\" cy=\"50\" r=\"47\" class=\"ac-face\"/><g class=\"ac-ticks\">"+ticks+"</g>"+
-  "<line class=\"ac-h\" x1=\"50\" y1=\"50\" x2=\"50\" y2=\"27\" transform=\"rotate("+(h*30).toFixed(1)+" 50 50)\"/>"+
-  "<line class=\"ac-m\" x1=\"50\" y1=\"50\" x2=\"50\" y2=\"17\" transform=\"rotate("+(mi*6).toFixed(1)+" 50 50)\"/>"+
-  "<line class=\"ac-s\" x1=\"50\" y1=\"56\" x2=\"50\" y2=\"15\" transform=\"rotate("+(s*6)+" 50 50)\"/><circle cx=\"50\" cy=\"50\" r=\"3\" class=\"ac-dot\"/></svg>";
-}
-function weatherLabel(code,isDay){
-  var map={0:isDay?"Clear":"Clear night",1:"Mostly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Fog",51:"Light drizzle",53:"Drizzle",55:"Drizzle",61:"Light rain",63:"Rain",65:"Heavy rain",80:"Showers",81:"Showers",82:"Heavy showers",95:"Thunderstorm",96:"Thunderstorm",99:"Thunderstorm"};
-  return map[code]||"Mumbai weather";
-}
-function weatherGlyph(code,isDay){
-  if(code===0||code===1)return isDay?"☀️":"🌙";
-  if(code===2)return "⛅";if(code===3||code===45||code===48)return "☁️";
-  if(code>=95)return "⛈️";if(code>=51)return "🌧️";return "🌤️";
-}
-function relTime(iso){
-  var t=new Date(iso).getTime();if(!t)return"";
-  var mins=Math.max(1,Math.round((Date.now()-t)/60000));
-  if(mins<60)return mins+"m ago";var hrs=Math.round(mins/60);
-  if(hrs<24)return hrs+"h ago";var days=Math.round(hrs/24);
-  if(days<30)return days+"d ago";return Math.round(days/30)+"mo ago";
-}
-function widgetInner(id,size){
-  var now=istNow();
-  var wday=new Intl.DateTimeFormat("en-IN",{weekday:"long"}).format(now);
-  var dstr=new Intl.DateTimeFormat("en-IN",{day:"numeric",month:"long"}).format(now);
-  if(id==="profile")return "<button class=\"w-inner w-profile\" data-wopen=\"about\"><img width=\"480\" height=\"480\" loading=\"lazy\" decoding=\"async\" src=\""+IMG_PROFILE+"\" alt=\"\"><span><span class=\"wday\">"+wday+" "+dstr+"</span><span class=\"w-title\">Balaji Palani</span><span class=\"w-sub\">Senior Scrum Master &amp; Agile Delivery Lead · Mumbai · 11 tools live</span></span></button>";
-  if(id==="calendar"){var sp=sprintInfo(now);
-    return "<button class=\"w-inner w-cal\" data-wopen=\"notes\" aria-label=\"Clock and sprint calendar\">"+analogClock(now)+
-    "<span class=\"w-cal-main\"><span class=\"wday\">"+wday+"</span><span class=\"w-date\">"+now.getDate()+"</span><span class=\"w-sub\">"+dstr+" · Mumbai</span>"+
-    "<span class=\"w-sprint\">"+sp.label+"</span><span class=\"w-bar\"><i style=\"width:"+Math.round(sp.progress*100)+"%\"></i></span></span>"+
-    (size==="s"?"":miniMonth(now))+"</button>";}
-  if(id==="weather")return "<div class=\"w-inner w-weather\" data-weather><h4>Mumbai</h4><div class=\"w-temp w-skel\">--°</div><div class=\"w-sub\">Loading live weather…</div></div>";
-  if(id==="now")return "<div class=\"w-inner\"><h4>Now</h4><ul>"+
-    "<li class=\"done\"><i></i><span>Ship 11 tools live</span></li>"+
-    "<li><i></i><span>Jira Admin → ACP-120</span></li>"+
-    "<li><i></i><span>Agile Coach ropes</span></li>"+
-    "<li><i></i><span>Next squad: unblock it</span></li></ul>"+
-    (size==="s"?"":"<div class=\"whint\">Currently researching: AI agents + vibe-coding workflows · streaming / creator culture.</div>")+"</div>";
-  if(id==="metrics")return "<button class=\"w-inner w-metrics\" data-wopen=\"about\"><h4>Last squad, in numbers</h4>"+
-    "<span class=\"wmetric\">68% → 88%+<small>sprint predictability, 3 UK BFSI squads</small></span>"+
-    "<span class=\"wmetric\">Impediments −40%<small>95%+ of blockers cleared inside 48 hours</small></span></button>";
-  if(id==="music"){var has=typeof PLAYLISTS!=="undefined";
-    var tr=has?curTrack():["Loop until it knocks","Making beats"],pl=has?PLAYLISTS[curPlaylist].title:"beats + old school";
-    return "<div class=\"w-inner w-music\"><h4>Now Playing</h4><div class=\"w-track\" data-wtrack>"+esc(tr[0])+"</div>"+
-    "<div class=\"w-sub\" data-wplaylist>"+esc(pl)+"</div>"+
-    "<div class=\"w-music-row\"><button class=\"w-play\" data-wplay aria-label=\"Play or pause\">"+(typeof playing!=="undefined"&&playing?"❚❚":"▶")+"</button>"+
-    "<button class=\"w-openlink\" data-wopen=\"music\">Open Music</button></div></div>";}
-  if(id==="availability")return "<div class=\"w-inner w-avail\"><span class=\"w-open-dot\"></span><h4>Open to work</h4>"+
-    "<div class=\"w-track\">Senior Scrum Master</div><div class=\"w-sub\">Mumbai · immediate joiner · CSM, SAFe 6.0 SSM</div>"+
-    "<div class=\"w-links\"><a href=\"https://layyzee.github.io/resume.html\" target=\"_blank\" rel=\"noopener\">Résumé ↗</a>"+
-    "<a href=\"https://www.linkedin.com/in/balajipalani92\" target=\"_blank\" rel=\"noopener\">LinkedIn ↗</a></div></div>";
-  if(id==="photos"){var p=PHOTOS[photoWidgetIdx%PHOTOS.length];
-    var thumb=p.img.replace(".webp","-480.webp");
-    return "<button class=\"w-inner w-photos\" data-wopen=\"photos\" aria-label=\"Open Photos\"><img data-wphoto loading=\"lazy\" decoding=\"async\" src=\""+thumb+"\" alt=\""+esc(p.alt||p.title)+"\">"+
-    "<span class=\"w-photo-cap\" data-wphotocap>"+esc(p.title)+"</span></button>";}
-  if(id==="github")return "<div class=\"w-inner w-github\" data-github><h4>GitHub · layyzee</h4><div class=\"w-sub\">Loading recent repos…</div></div>";
-  return "";
-}
-function renderWidgetStack(el,mode){
-  if(!el)return;
-  var layout=widgetLayout(mode);
-  el.innerHTML=layout.map(function(w){
-    return "<div class=\"wwrap\" data-wid=\""+w.id+"\" data-size=\""+w.size+"\">"+
-    "<div class=\"widget w-"+w.id+"\">"+widgetInner(w.id,w.size)+"</div>"+
-    "<button class=\"w-remove\" data-wremove=\""+w.id+"\" aria-label=\"Remove "+WIDGET_DEFS[w.id].name+" widget\">×</button>"+
-    "<button class=\"w-size\" data-wsize=\""+w.id+"\" aria-label=\"Resize "+WIDGET_DEFS[w.id].name+" widget\">"+w.size.toUpperCase()+"</button></div>";
-  }).join("")+
-  "<div class=\"w-editbar\"><button class=\"w-editbtn\" data-wedit>"+(widgetEditing?"Done":"Edit widgets")+"</button>"+
-  (widgetEditing?"<button class=\"w-editbtn\" data-wadd>+ Add</button><button class=\"w-editbtn\" data-wreset>Reset</button>":"")+"</div>";
-  bindWidgetStack(el,mode);
-  hydrateWeather();hydrateGithub();updateMusicWidgets();
-}
-function renderWidgets(){var el=$("#widgets");renderWidgetStack(el,"desktop");if(el&&!widgetEditing)el.scrollTop=0}
-function renderTouchWidgets(){
-  var el=$("#touch-widgets");if(!el)return;
-  renderWidgetStack(el,"phone");
-}
-function renderAllWidgets(){renderWidgets();renderTouchWidgets()}
-function setWidgetEditing(on){
-  widgetEditing=!!on;document.body.classList.toggle("widget-editing",widgetEditing);
-  if(!widgetEditing)closeWidgetGallery();
-  renderAllWidgets();
-}
-function bindWidgetStack(el,mode){
-  $$("[data-wopen]",el).forEach(function(b){b.addEventListener("click",function(){if(widgetEditing)return;openWin(b.dataset.wopen)})});
-  $$("[data-wplay]",el).forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();if(widgetEditing)return;if(typeof setPlaying==="function")setPlaying(!playing)})});
-  $$("[data-wedit]",el).forEach(function(b){b.addEventListener("click",function(){setWidgetEditing(!widgetEditing)})});
-  $$("[data-wadd]",el).forEach(function(b){b.addEventListener("click",function(){openWidgetGallery(mode)})});
-  $$("[data-wreset]",el).forEach(function(b){b.addEventListener("click",function(){saveWidgetLayout(mode,WIDGET_DEFAULTS[mode].map(function(w){return{id:w.id,size:w.size}}));renderAllWidgets();toast("Widget layout reset.")})});
-  $$("[data-wremove]",el).forEach(function(b){b.addEventListener("click",function(){
-    saveWidgetLayout(mode,widgetLayout(mode).filter(function(w){return w.id!==b.dataset.wremove}));renderAllWidgets();})});
-  $$("[data-wsize]",el).forEach(function(b){b.addEventListener("click",function(){
-    var order=["s","m","l"],layout=widgetLayout(mode);
-    layout.forEach(function(w){if(w.id===b.dataset.wsize)w.size=order[(order.indexOf(w.size)+1)%3]});
-    saveWidgetLayout(mode,layout);renderAllWidgets();})});
-  $$(".wwrap",el).forEach(function(wrap){
-    wrap.addEventListener("contextmenu",function(e){e.preventDefault();if(!widgetEditing)setWidgetEditing(true)});
-    var timer=0;
-    wrap.addEventListener("pointerdown",function(e){
-      if(widgetEditing||e.target.closest("a,button.w-play"))return;
-      timer=setTimeout(function(){setWidgetEditing(true)},550);
-    });
-    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){wrap.addEventListener(ev,function(){clearTimeout(timer)})});
-  });
-}
-function openWidgetGallery(mode){
-  closeWidgetGallery();
-  var have={};widgetLayout(mode).forEach(function(w){have[w.id]=1});
-  var g=document.createElement("div");g.id="widget-gallery";g.setAttribute("role","dialog");g.setAttribute("aria-label","Add widget");
-  g.innerHTML="<div class=\"wg-panel\"><div class=\"wg-head\"><b>Add widget</b><button data-wgclose aria-label=\"Close\">×</button></div>"+
-  Object.keys(WIDGET_DEFS).map(function(id){
-    return "<button class=\"wg-item\" data-wgadd=\""+id+"\""+(have[id]?" disabled":"")+"><span><b>"+WIDGET_DEFS[id].name+"</b><small>"+WIDGET_DEFS[id].desc+"</small></span><span>"+(have[id]?"Added":"+")+"</span></button>";
-  }).join("")+"</div>";
-  document.body.appendChild(g);
-  g.addEventListener("click",function(e){if(e.target===g)closeWidgetGallery()});
-  $("[data-wgclose]",g).addEventListener("click",closeWidgetGallery);
-  $$("[data-wgadd]",g).forEach(function(b){b.addEventListener("click",function(){
-    var layout=widgetLayout(mode);layout.push({id:b.dataset.wgadd,size:"m"});
-    saveWidgetLayout(mode,layout);closeWidgetGallery();renderAllWidgets();})});
-}
-function closeWidgetGallery(){var g=$("#widget-gallery");if(g)g.remove()}
-document.addEventListener("keydown",function(e){
-  if(e.key==="Escape"&&widgetEditing){e.stopPropagation();setWidgetEditing(false)}
-},true);
-var lastWidgetMinute=-1;
-function updateWidgetClocks(){
-  var m=istNow().getMinutes();
-  if(m===lastWidgetMinute||widgetEditing)return;
-  lastWidgetMinute=m;
-  if(document.querySelector(".w-cal"))renderAllWidgets();
-}
-function updateMusicWidgets(){
-  if(typeof PLAYLISTS==="undefined")return;
-  var tr=curTrack();
-  $$("[data-wtrack]").forEach(function(el){el.textContent=tr[0]});
-  $$("[data-wplaylist]").forEach(function(el){el.textContent=PLAYLISTS[curPlaylist].title});
-  $$("[data-wplay]").forEach(function(el){el.textContent=playing?"❚❚":"▶"});
-}
-function cachedJSON(key,maxAge){
-  try{var raw=localStorage.getItem(key);if(!raw)return null;var o=JSON.parse(raw);
-  if(Date.now()-o.t<maxAge)return o.v;return{stale:o.v}}catch(e){return null}
-}
-function storeJSON(key,v){try{localStorage.setItem(key,JSON.stringify({t:Date.now(),v:v}))}catch(e){}}
-function paintWeather(data,stale){
-  $$("[data-weather]").forEach(function(el){
-    el.innerHTML="<h4>Mumbai "+weatherGlyph(data.code,data.isDay)+"</h4>"+
-    "<div class=\"w-temp\">"+Math.round(data.temp)+"°</div>"+
-    "<div class=\"w-sub\">"+esc(weatherLabel(data.code,data.isDay))+" · H "+Math.round(data.hi)+"° L "+Math.round(data.lo)+"°"+(stale?" · last updated":"")+"</div>";
-  });
-}
-function hydrateWeather(){
-  if(!document.querySelector("[data-weather]"))return;
-  var c=cachedJSON("balaji-os-weather",30*60000);
-  if(c&&!c.stale){paintWeather(c,false);return}
-  if(c&&c.stale)paintWeather(c.stale,true);
-  fetch("https://api.open-meteo.com/v1/forecast?latitude=19.076&longitude=72.8777&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FKolkata&forecast_days=1")
-  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
-  .then(function(j){
-    var data={temp:j.current.temperature_2m,code:j.current.weather_code,isDay:j.current.is_day,hi:j.daily.temperature_2m_max[0],lo:j.daily.temperature_2m_min[0]};
-    storeJSON("balaji-os-weather",data);paintWeather(data,false);
-  }).catch(function(){
-    if(c&&c.stale)return;
-    $$("[data-weather]").forEach(function(el){el.innerHTML="<h4>Mumbai</h4><div class=\"w-temp\">--°</div><div class=\"w-sub\">Weather unavailable offline</div>"});
-  });
-}
-function paintGithub(repos,stale){
-  $$("[data-github]").forEach(function(el){
-    el.innerHTML="<h4>GitHub · layyzee</h4>"+repos.map(function(r){
-      return "<a class=\"w-repo\" href=\""+esc(r.url)+"\" target=\"_blank\" rel=\"noopener\"><span>"+esc(r.name)+"</span><small>"+esc(r.when)+"</small></a>";
-    }).join("")+"<div class=\"w-sub\">"+(stale?"Showing saved activity":"Recently pushed")+"</div>";
-  });
-}
-function hydrateGithub(){
-  if(!document.querySelector("[data-github]"))return;
-  var fallback=[{name:"apex-agile",url:"https://github.com/layyzee/apex-agile",when:"pinned"},{name:"localmind-ai",url:"https://github.com/layyzee/localmind-ai",when:"pinned"},{name:"cadence",url:"https://github.com/layyzee/cadence",when:"pinned"}];
-  var c=cachedJSON("balaji-os-github",3600000);
-  if(c&&!c.stale){paintGithub(c,false);return}
-  if(c&&c.stale)paintGithub(c.stale,true);
-  fetch("https://api.github.com/users/layyzee/repos?sort=pushed&per_page=3")
-  .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
-  .then(function(j){
-    var repos=j.slice(0,3).map(function(r){return{name:String(r.name||"repo"),url:String(r.html_url||"https://github.com/layyzee"),when:relTime(r.pushed_at)}});
-    storeJSON("balaji-os-github",repos);paintGithub(repos,false);
-  }).catch(function(){if(!(c&&c.stale))paintGithub(fallback,true)});
-}
-function rotatePhotoWidgets(){
-  if(document.hidden||widgetEditing)return;
-  if(window.matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  if(!document.querySelector("[data-wphoto]"))return;
-  photoWidgetIdx=(photoWidgetIdx+1)%PHOTOS.length;
-  var p=PHOTOS[photoWidgetIdx];
-  $$("[data-wphoto]").forEach(function(img){
-    img.classList.add("w-fade");
-    setTimeout(function(){img.src=p.img.replace(".webp","-480.webp");img.alt=p.alt||p.title;img.classList.remove("w-fade")},350);
-  });
-  $$("[data-wphotocap]").forEach(function(el){el.textContent=p.title});
-}
-clearInterval(photoWidgetTimer);photoWidgetTimer=setInterval(rotatePhotoWidgets,8000);
+if(prefs.widgets){delete prefs.widgets;savePrefs()}
 renderWidgets();
-
 var IOS_APPS=[
 {id:"about",icon:"about",label:"About"},
 {id:"finder",icon:"finder",label:"Files"},
@@ -970,10 +740,14 @@ var now=istNow();
 var wday=new Intl.DateTimeFormat("en-IN",{weekday:"long"}).format(now);
 var dstr=new Intl.DateTimeFormat("en-IN",{day:"numeric",month:"long"}).format(now);
 $("#ios-home").innerHTML=
-'<div id="touch-widgets"></div>'+
+'<button class="ios-widget" data-ios-open="about"><img width="480" height="480" loading="lazy" decoding="async" src="'+IMG_PROFILE+'" alt="">'+
+'<span><span class="wday">'+wday+' '+dstr+'</span><h1>Balaji Palani</h1>'+
+'<p>Senior Scrum Master &amp;Agile Delivery Lead · Mumbai · 11 tools live</p></span></button>'+
+'<button class="ios-metrics" data-ios-open="notes"><h4>Last squad,in numbers</h4>'+
+'<span class="mrow"><span class="wmetric">68% → 88%+<small>sprint predictability,3 UK BFSI squads</small></span>'+
+'<span class="wmetric">Impediments −40%<small>95%+ of blockers cleared inside 48 hours</small></span></span></button>'+
 '<div class="ios-grid">'+IOS_APPS.map(function(a){return iosAppBtn(a,60)}).join("")+'</div>'+
 '<div class="ios-spacer"></div>'+
-'<div class="ios-dots" aria-hidden="true"><i class="on"></i><i></i></div>'+
 '<div class="ios-bottom"><button class="ios-search" id="ios-search">'+glyph("search",13,2.2)+' Search</button>'+
 '<div class="ios-dock">'+
 iosAppBtn({id:"finder",icon:"finder",label:"Files"},60)+
@@ -988,7 +762,6 @@ openWin(b.dataset.iosOpen);
 });
 });
 $("#ios-search").addEventListener("click",function(){toggleSpotlight(true)});
-renderTouchWidgets();
 }
 renderIOS();
 $("#homebar").addEventListener("click",function(){
@@ -1014,7 +787,7 @@ var time=new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"numeric"
 $("#menu-clock").textContent=date.replace(/,/g,"")+" "+time;
 $("#ios-clock").textContent=new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"numeric",minute:"2-digit",hour12:true}).format(now).replace(/\s?[AaPp][Mm]\s*$/,"");
 }
-tickClock();setInterval(function(){tickClock();updateWidgetClocks();if($("#sleep").classList.contains("on"))updateLockClock()},10000);
+tickClock();setInterval(function(){tickClock();if($("#sleep").classList.contains("on"))updateLockClock()},10000);
 var finderView="grid",finderSide="tools",finderSel="specforge",finderQuery="";
 function repoLinkHTML(t,cls){return t.repo?'<a class="'+(cls||"btn secondary")+'" data-live href="'+t.repo+'" target="_blank" rel="noopener" aria-label="View '+esc(t.name)+' code on GitHub(opens in a new tab)">Code \u2197</a>':"";}
 function liveLinkHTML(t,cls){
@@ -1278,7 +1051,7 @@ playing=false;clearInterval(seqTimer);
 renderMusic();
 }
 function stopMusic(){if(playing){playing=false;clearInterval(seqTimer);renderMusic()}}
-function renderMusic(){updateMusicWidgets();
+function renderMusic(){
 var pl=PLAYLISTS[curPlaylist],tr=curTrack();
 setTitle("music",pl.title);
 $$("#win-music [data-playlist]").forEach(function(r){r.classList.toggle("on",r.dataset.playlist===curPlaylist)});
@@ -2058,7 +1831,7 @@ window.addEventListener("load",function(){navigator.serviceWorker.register("sw.j
 var lastMobile=isMobile();
 function applyMode(){
   var m=isMobile();
-  if(m!==lastMobile){hideMenus();hideCC();hideCtx();if(m){$("#hint").classList.remove("show");WINDOWS.forEach(function(w){w.el.classList.remove("maxed");if(winState[w.id])winState[w.id].maxed=false})}lastMobile=m;renderAllWidgets()}
+  if(m!==lastMobile){hideMenus();hideCC();hideCtx();if(m){$("#hint").classList.remove("show");WINDOWS.forEach(function(w){w.el.classList.remove("maxed");if(winState[w.id])winState[w.id].maxed=false})}lastMobile=m;renderWidgets();renderIOS()}
   refit();
 }
 (function(){var mq=window.matchMedia("(max-width:760px)");if(mq.addEventListener)mq.addEventListener("change",applyMode);else if(mq.addListener)mq.addListener(applyMode)})();
