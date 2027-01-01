@@ -239,9 +239,9 @@ meta:[["Reads","A chapter a day"],["Darshan","Archival photographs"],["Sync","Pa
 {id:"jirasetuplab",status:"In production",shipped:"1 Jan 2027",seq:11,repo:"https://github.com/layyzee/scrum-master-career-portal/tree/main/jira-setup-lab",name:"Jira Setup Lab",icon:"tool-jirasetuplab",glyph:"sliders",grad:["#0b5cad","#0747a6"],kind:"Jira setup, validated",live:"https://layyzee.github.io/scrum-master-career-portal/jira-setup-lab/",
 desc:"Design a Jira project setup before you configure it: workflow, board, fields, permissions, notifications, JQL and automation on one canvas, with a validator that pins the classic admin mistakes on the exact node that's wrong. Export the blueprint, build it in real Jira in that order. My ACP-120 study, turned into a tool.",
 meta:[["Designs","Workflow · board · fields"],["Validator","14 checks, fault pins"],["Live","layyzee.github.io"],["Status","In production"]]},
-{id:"slotcraft",status:"In production",shipped:"Dec 2026",seq:0,repo:"https://github.com/layyzee/slotcraft",name:"SlotCraft Queue SaaS",icon:"tool-slotcraft",glyph:"ticket",grad:["#ffd60a","#ff9f0a"],kind:"Clinic queues, thermal slips",live:"https://slotcraft-eight.vercel.app",
-desc:"Queue management for clinics, thermal-printer slips and all — live on Vercel. Proof my tools escape the sprint board and go touch the real world.",
-meta:[["For","Clinics"],["Prints","Thermal slips"],["Live","slotcraft-eight.vercel.app"],["Status","In production"]]}
+{id:"slotcraft",status:"Live · parked",shipped:"Dec 2026",seq:0,repo:"https://github.com/layyzee/slotcraft",name:"SlotCraft Queue SaaS",icon:"tool-slotcraft",glyph:"ticket",grad:["#ffd60a","#ff9f0a"],kind:"Clinic queues, thermal slips",live:"https://slotcraft-eight.vercel.app",
+desc:"Queue management for clinics, thermal-printer slips and all — live on Vercel, revamp parked for now. Proof my tools escape the sprint board and go touch the real world.",
+meta:[["For","Clinics"],["Prints","Thermal slips"],["Live","slotcraft-eight.vercel.app"],["Status","Live · revamp parked"]]}
 ];
 var TOOLS_BY_ICON={};TOOLS.forEach(function(t){TOOLS_BY_ICON[t.icon]=t});
 var TOOLS_BY_ID={};TOOLS.forEach(function(t){TOOLS_BY_ID[t.id]=t});
@@ -1283,7 +1283,7 @@ var parts=raw.split(/\s+/),cmd=parts[0].toLowerCase(),arg=parts.slice(1).join(" 
 var openMap={finder:"finder",files:"finder",tools:"finder",applications:"finder",about:"about",notes:"notes",story:"notes",settings:"settings",skills:"settings",photos:"photos",music:"music",twitch:"twitch",messages:"messages",mail:"mail",trash:"trash",terminal:"terminal",stickies:"stickies"};
 if(cmd==="help"){
 termPrint("Commands: about · tools · skills · story · contact · email · offduty · whoami · date · open &lt; app&gt; · clear");
-termPrint('<span class="dim">Apps: finder, about, notes, stickies, settings, photos, music, twitch, messages, mail, trash</span>');
+termPrint('<span class="dim">Apps: finder, about, notes, stickies, settings, photos, music, twitch, messages, mail, terminal, trash</span>');
 }else if(cmd==="about"||cmd==="whoami"){
 termPrint("Balaji Palani — Senior Scrum Master & Agile Delivery Lead, Mumbai.");
 termPrint("7.5+ years in IT, 4.5+ as Scrum Master. CSM® · SAFe® 6 SSM. Ex-React/AWS.");

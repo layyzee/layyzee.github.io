@@ -79,3 +79,16 @@ body.app-open #recruiter-note{opacity:0!important;pointer-events:none!important}
 .ios-app span{font-size:11.5px}
 #ios-home{padding-bottom:2px}
 }
+
+/* LOW interface fixes: invisible hit-area enlargement, visuals unchanged.
+   Traffic lights 12px dot -> 40x44 hit; menubar items/status -> 44 tall;
+   notification dismiss 22px -> 44x44; hint button 44 tall. */
+.light{position:relative}
+.light::after{content:"";position:absolute;inset:-16px -14px;border-radius:22px}
+.light.close{z-index:2}.light.min{z-index:1}
+#menubar .mitem::after{content:"";position:absolute;inset:-8px 0}
+#menubar .status button{position:relative}
+#menubar .status button::after{content:"";position:absolute;inset:-11px -7px}
+.rn-close{position:relative}
+.rn-close::after{content:"";position:absolute;inset:-11px;border-radius:50%}
+#hint button{min-height:44px}
