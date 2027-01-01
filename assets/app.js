@@ -100,7 +100,7 @@ var g=grad?'<defs><linearGradient id="g'+gid+'" x1="0" y1="0" x2="0" y2="1"><sto
 var fill=grad?'url(#g'+gid+')':"#fff";
 return '<svg class="ic" width="'+size+'" height="'+size+'" viewBox="0 0 100 100" aria-hidden="true">'+g+
 '<rect x="2" y="2" width="96" height="96" rx="22.5" fill="'+fill+'"/>'+
-'<rect x="2" y="2" width="96" height="96" rx="22.5" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1"/>'+inner+'</svg>';
+'<rect x="2" y="2" width="96" height="96" rx="22.5" fill="none" stroke="rgba (0, 0, 0,.14)" stroke-width="1"/>'+inner+'</svg>';
 }
 function whiteGlyph(name,scale,sw){
 var s=scale||2.35,off=(100-24*s)/2;
@@ -113,7 +113,7 @@ case "finder":
 return squircle(size,
 '<path d="M2 24.5A22.5 22.5 0 0 1 24.5 2H50v96H24.5A22.5 22.5 0 0 1 2 75.5z" fill="#5ac8fa"/>'+
 '<path d="M50 2h25.5A22.5 22.5 0 0 1 98 24.5v51A22.5 22.5 0 0 1 75.5 98H50z" fill="#0a84ff"/>'+
-'<path d="M50 2v96" stroke="rgba(0,0,0,.22)" stroke-width="1.6"/>'+
+'<path d="M50 2v96" stroke="rgba (0, 0, 0,.22)" stroke-width="1.6"/>'+
 '<path d="M35 32v13M65 32v13" stroke="#1c2b3a" stroke-width="4.6" stroke-linecap="round"/>'+
 '<path d="M50 38v13a6 6 0 0 1-6 6" fill="none" stroke="#1c2b3a" stroke-width="4.2" stroke-linecap="round"/>'+
 '<path d="M27 66c7 8 15 12 23 12s16-4 23-12" fill="none" stroke="#1c2b3a" stroke-width="4.6" stroke-linecap="round"/>');
@@ -165,8 +165,8 @@ return squircle(size,'<circle cx="50" cy="50" r="35" fill="#fff" stroke="#d1d1d6
 case "calendar":{
 var day=new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",day:"numeric"}).format(new Date());
 var dow=new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",weekday:"short"}).format(new Date()).toUpperCase();
-return squircle(size,'<text x="50" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#ff3b30" font-family="-apple-system,sans-serif" letter-spacing="2">'+dow+'</text>'+
-'<text x="50" y="80" text-anchor="middle" font-size="46" font-weight="300" fill="#1d1d1f" font-family="-apple-system,sans-serif">'+day+'</text>',["#ffffff","#f2f2f7"]);
+return squircle(size,'<text x="50" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#ff3b30" font-family="-apple-system, sans-serif" letter-spacing="2">'+dow+'</text>'+
+'<text x="50" y="80" text-anchor="middle" font-size="46" font-weight="300" fill="#1d1d1f" font-family="-apple-system, sans-serif">'+day+'</text>',["#ffffff","#f2f2f7"]);
 }
 case "reminders":
 return squircle(size,
@@ -177,27 +177,27 @@ case "about":
 gid++;
 return '<svg class="ic" width="'+size+'" height="'+size+'" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="clip'+gid+'"><rect x="2" y="2" width="96" height="96" rx="22.5"/></clipPath></defs>'+
 '<image href="'+IMG_PROFILE+'" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip'+gid+')"/>'+
-'<rect x="2" y="2" width="96" height="96" rx="22.5" fill="none" stroke="rgba(0,0,0,.16)"/></svg>';
+'<rect x="2" y="2" width="96" height="96" rx="22.5" fill="none" stroke="rgba (0, 0, 0,.16)"/></svg>';
 case "folder":
 return '<svg class="ic" width="'+size+'" height="'+(size*0.82)+'" viewBox="0 0 100 82" aria-hidden="true"><defs><linearGradient id="fld'+(++gid)+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>'+
 '<path d="M4 16a6 6 0 0 1 6-6h26l9 10h45a6 6 0 0 1 6 6v6H4z" fill="#5ac8fa"/>'+
-'<path d="M4 30h92l-5 40a7 7 0 0 1-7 6H11a7 7 0 0 1-7-6z" fill="url(#fld'+gid+')" stroke="rgba(0,0,0,.1)"/></svg>';
+'<path d="M4 30h92l-5 40a7 7 0 0 1-7 6H11a7 7 0 0 1-7-6z" fill="url(#fld'+gid+')" stroke="rgba (0, 0, 0,.1)"/></svg>';
 case "doc":
 return '<svg class="ic" width="'+(size*0.78)+'" height="'+size+'" viewBox="0 0 78 100" aria-hidden="true">'+
-'<path d="M8 3h42l20 20v70a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4z" fill="#fff" stroke="rgba(0,0,0,.16)"/>'+
+'<path d="M8 3h42l20 20v70a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4z" fill="#fff" stroke="rgba (0, 0, 0,.16)"/>'+
 '<path d="M50 3l20 20H54a4 4 0 0 1-4-4z" fill="#e5e5ea"/>'+
 '<path d="M15 42h48M15 55h48M15 68h32" stroke="#c7c7cc" stroke-width="4.5" stroke-linecap="round"/></svg>';
 case "hd":
 return '<svg class="ic" width="'+size+'" height="'+(size*0.78)+'" viewBox="0 0 100 78" aria-hidden="true"><defs><linearGradient id="hd'+(++gid)+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f2f7"/><stop offset=".5" stop-color="#c7c7cc"/><stop offset="1" stop-color="#8e8e93"/></linearGradient></defs>'+
-'<rect x="4" y="8" width="92" height="58" rx="10" fill="url(#hd'+gid+')" stroke="rgba(0,0,0,.2)"/>'+
-'<rect x="4" y="8" width="92" height="16" rx="8" fill="rgba(255,255,255,.55)"/>'+
+'<rect x="4" y="8" width="92" height="58" rx="10" fill="url(#hd'+gid+')" stroke="rgba (0, 0, 0,.2)"/>'+
+'<rect x="4" y="8" width="92" height="16" rx="8" fill="rgba (255, 255, 255,.55)"/>'+
 '<circle cx="84" cy="52" r="4" fill="#30d158"/></svg>';
 case "trash":
 return '<svg class="ic" width="'+(size*0.8)+'" height="'+size+'" viewBox="0 0 80 100" aria-hidden="true">'+
-'<path d="M14 22h52l-4.5 68a6 6 0 0 1-6 5.5h-31A6 6 0 0 1 18.5 90z" fill="rgba(235,235,240,.92)" stroke="rgba(0,0,0,.22)"/>'+
-'<path d="M26 34l2.4 50M40 34v50M54 34l-2.4 50" stroke="rgba(0,0,0,.2)" stroke-width="3.4" stroke-linecap="round"/>'+
-'<rect x="8" y="14" width="64" height="8" rx="4" fill="#d1d1d6" stroke="rgba(0,0,0,.2)"/>'+
-'<rect x="30" y="6" width="20" height="8" rx="4" fill="#d1d1d6" stroke="rgba(0,0,0,.2)"/></svg>';
+'<path d="M14 22h52l-4.5 68a6 6 0 0 1-6 5.5h-31A6 6 0 0 1 18.5 90z" fill="rgba (235, 235, 240,.92)" stroke="rgba (0, 0, 0,.22)"/>'+
+'<path d="M26 34l2.4 50M40 34v50M54 34l-2.4 50" stroke="rgba (0, 0, 0,.2)" stroke-width="3.4" stroke-linecap="round"/>'+
+'<rect x="8" y="14" width="64" height="8" rx="4" fill="#d1d1d6" stroke="rgba (0, 0, 0,.2)"/>'+
+'<rect x="30" y="6" width="20" height="8" rx="4" fill="#d1d1d6" stroke="rgba (0, 0, 0,.2)"/></svg>';
 default:{
 var tool=TOOLS_BY_ICON[kind];
 if(tool)return squircle(size,whiteGlyph(tool.glyph),tool.grad);
@@ -207,92 +207,92 @@ return squircle(size,whiteGlyph("appgrid"),["#8e8e93","#48484a"]);
 }
 var TOOLS=[
 {id:"apex",status:"In production",shipped:"28 Dec 2026",seq:1,repo:"https://github.com/layyzee/apex-agile",name:"Apex Agile",icon:"tool-apex",glyph:"board",grad:["#5e5ce6","#3634a3"],kind:"Sprint board · live workspace",featured:true,shot:IMG_APEX_SHOT,live:"https://apex-agile.vercel.app",
-desc:"My flagship,revamped. A production-style sprint workspace:sign in and your board syncs to your own workspace — create,move and block issues and they persist. Boards,backlog and flow analytics in one calm place,because tab-hopping was eating my squads' mornings.",
-meta:[["Stack","Next.js · Neon Postgres"],["Live","apex-agile.vercel.app"],["Status","In production"]]},
-{id:"specforge",status:"In production",shipped:"28 Dec 2026",seq:2,repo:"https://github.com/layyzee/scrum-master-career-portal/tree/main/specforge",name:"SpecForge",icon:"tool-specforge",glyph:"spark",grad:["#ff9f0a","#ff5e3a"],kind:"Story quality,scored",featured:true,shot:IMG_SPEC_SHOT,live:"https://layyzee.github.io/scrum-master-career-portal/specforge/",
-desc:"Catches ambiguous user stories before sprint planning by scoring INVEST readiness,surfacing missing negative edge cases,and generating clean Gherkin BDD test suites. Boring acceptance criteria are my love language.",
-meta:[["Stack","Vanilla JS"],["Scores","INVEST readiness"],["Live","layyzee.github.io"],["Status","In production"]]},
+desc:"My flagship suite — Work, Pages, Service and Incidents in one workspace. Sign in and your board syncs to your own workspace: create, move, block and link issues and they persist. Scoped API tokens connect the rest of my tools: SpecForge and IncidentOps push work in, Dependency Radar and Flow Pulse read blockers and status history back out.",
+meta:[["Stack","Next.js · Neon Postgres"],["Connects","SpecForge · IncidentOps · Radar · Flow Pulse"],["Live","apex-agile.vercel.app"],["Status","In production"]]},
+{id:"specforge",status:"In production",shipped:"28 Dec 2026",seq:2,repo:"https://github.com/layyzee/scrum-master-career-portal/tree/main/specforge",name:"SpecForge",icon:"tool-specforge",glyph:"spark",grad:["#ff9f0a","#ff5e3a"],kind:"Story quality, scored",featured:true,shot:IMG_SPEC_SHOT,live:"https://layyzee.github.io/scrum-master-career-portal/specforge/",
+desc:"Catches ambiguous user stories before sprint planning by scoring INVEST readiness, surfacing missing negative edge cases, and generating clean Gherkin BDD test suites. Approved stories push straight into Apex Agile as issues — re-push updates the same issue, warnings travel with the story. Boring acceptance criteria are my love language.",
+meta:[["Stack","Vanilla JS"],["Scores","INVEST readiness"],["Pushes to","Apex Agile (live when connected)"],["Live","layyzee.github.io"],["Status","In production"]]},
 {id:"flowpulse",status:"In production",shipped:"29 Dec 2026",seq:5,repo:"https://github.com/layyzee/flow-pulse",name:"Flow Pulse",icon:"tool-flowpulse",glyph:"pulse",grad:["#30d158","#0a7d4f"],kind:"DORA & flow metrics",live:"https://flow-pulse-one.vercel.app",
-desc:"DORA and flow metrics that reconcile:deployment frequency,lead time,change failure rate and MTTR from one dataset,every number badged with where it came from — demo seed,GitHub,Apex,or your own CSV import.",
-meta:[["Shows","DORA + flow"],["Import","Your CSV"],["Live","flow-pulse-one.vercel.app"],["Status","In production"]]},
+desc:"Flow metrics that reconcile. Connect a read-only Apex token and throughput, lead/cycle time, WIP and aging come from real Apex status history, sample size shown, history building honestly from day one. Sample data and your own CSV stay separate and labelled; DORA deploy metrics are never invented from Apex.",
+meta:[["Shows","Flow + DORA (sample)"],["Reads","Apex status history"],["Import","Your CSV"],["Live","flow-pulse-one.vercel.app"],["Status","In production"]]},
 {id:"cadence",status:"In production",shipped:"29 Dec 2026",seq:3,repo:"https://github.com/layyzee/cadence",name:"Cadence",icon:"tool-cadence",glyph:"loop",grad:["#64d2ff","#0a84ff"],kind:"Retro whiteboard · live rooms",live:"https://balaboard.onrender.com",
-desc:"A retrospective whiteboard with live rooms:create a room,share the invite link,and the squad joins in real time. Reflect privately,then Reveal,Vote and agree Actions — facilitator-led,12 templates,presence included. Because \u201Cwhat went well / what didn't\u201D for the ninth sprint in a row helps nobody.",
-meta:[["Templates","12 boards"],["Rooms","Live multi-user sync"],["Live","balaboard.onrender.com"],["Status","In production"]]},
+desc:"A facilitated retrospective whiteboard: icebreaker, timed silent brainstorm on a free canvas, then reveal, group themes and agree actions. Guests join by name only. Because \u201Cwhat went well / what didn't\u201D for the ninth sprint in a row helps nobody.",
+meta:[["Flow","Icebreaker → brainstorm → reveal → actions"],["Guests","Name only"],["Live","balaboard.onrender.com"],["Status","In production"]]},
 {id:"sprintflight",status:"In production",shipped:"29 Dec 2026",seq:7,repo:"https://github.com/layyzee/scrum-master-career-portal/tree/main/sprintflight",name:"SprintFlight",icon:"tool-sprintflight",glyph:"chart",grad:["#bf5af2","#7d2ae8"],kind:"Monte Carlo forecaster",shot:IMG_SPRINT_SHOT,live:"https://layyzee.github.io/scrum-master-career-portal/sprintflight/",
-desc:"Monte Carlo sprint forecasting from your throughput history(opens on a labelled example squad — replace it with yours),so \u201Cwhen will it be done?\u201D gets a probability instead of a shrug dressed as a date.",
+desc:"Monte Carlo sprint forecasting from your throughput history (opens on a labelled example squad — replace it with yours), so \u201Cwhen will it be done?\u201D gets a probability instead of a shrug dressed as a date.",
 meta:[["Method","Monte Carlo"],["Input","Your throughput history"],["Live","layyzee.github.io"],["Status","In production"]]},
 {id:"depradar",status:"In production",shipped:"29 Dec 2026",seq:8,repo:"https://github.com/layyzee/scrum-master-career-portal/tree/main/dependency-radar",name:"Dependency Radar",icon:"tool-depradar",glyph:"radar",grad:["#ff375f","#c81e4e"],kind:"Cross-team ROAM graph",shot:IMG_DEP_SHOT,live:"https://layyzee.github.io/scrum-master-career-portal/dependency-radar/",
-desc:"A ROAM-style graph of cross-team dependencies,so the blocker you discover in week three was visible in week one.",
-meta:[["View","ROAM graph"],["For","Multi-squad delivery"],["Live","layyzee.github.io"],["Status","In production"]]},
+desc:"A ROAM-style graph of cross-team dependencies, so the blocker you discover in week three was visible in week one. Connect a read-only Apex token and blocked Apex issues with their Blocked-by links become the board — project as team, link as wire, Done blocker resolves it. Manual data stays untouched.",
+meta:[["View","ROAM graph"],["Reads","Apex Blocked-by links"],["For","Multi-squad delivery"],["Live","layyzee.github.io"],["Status","In production"]]},
 {id:"incidentops",status:"In production",shipped:"29 Dec 2026",seq:9,repo:"https://github.com/layyzee/scrum-master-career-portal/tree/main/incidentops",name:"IncidentOps",icon:"tool-incidentops",glyph:"siren",grad:["#ff6961","#d92d20"],kind:"Post-mortems & MTTR",shot:IMG_INC_SHOT,live:"https://layyzee.github.io/scrum-master-career-portal/incidentops/",
-desc:"Incident timelines,blameless post-mortems and MTTR tracking — for when production has opinions at 2am.",
-meta:[["Tracks","MTTR"],["Culture","Blameless"],["Live","layyzee.github.io"],["Status","In production"]]},
+desc:"Incident timelines, blameless post-mortems and MTTR tracking — for when production has opinions at 2am. Open follow-up actions push into Apex Agile as tracked issues with owner, due date and severity priority, so postmortem actions stop dying in the doc.",
+meta:[["Tracks","MTTR"],["Pushes to","Apex Agile follow-ups"],["Culture","Blameless"],["Live","layyzee.github.io"],["Status","In production"]]},
 {id:"standup",status:"In production",shipped:"29 Dec 2026",seq:10,repo:"https://github.com/layyzee/scrum-master-career-portal/tree/main/standupcopilot",name:"StandupCopilot",icon:"tool-standup",glyph:"mic",grad:["#66d4cf","#0e9594"],kind:"Async check-in board",shot:IMG_STAND_SHOT,live:"https://layyzee.github.io/scrum-master-career-portal/standupcopilot/",
-desc:"Async standups on one board:yesterday,today,blockers per person,blockers routed to owners with their age,and a digest generated for the team channel. Sixty-second guide timer,voice dictation where your browser supports it. The meeting can be a message;this makes it a good one.",
+desc:"Async standups on one board: yesterday, today, blockers per person, blockers routed to owners with their age, and a digest generated for the team channel. Sixty-second guide timer, voice dictation where your browser supports it. The meeting can be a message; this makes it a good one.",
 meta:[["Board","Check-ins + blockers"],["Digest","Markdown / plain text"],["Live","layyzee.github.io"],["Status","In production"]]},
 {id:"localmind",status:"In production",shipped:"29 Dec 2026",seq:4,repo:"https://github.com/layyzee/localmind-ai",name:"LocalMind AI",icon:"tool-localmind",glyph:"chip",grad:["#2f5cff","#1b3fae"],kind:"AI workspace · cloud + local",shot:IMG_LOCALMIND_SHOT,live:"https://balagpt.onrender.com",
-desc:"A quiet,premium AI assistant that labels its models honestly:Groq models run in the cloud on my Render backend,Ollama runs local when it is available — the app always says which one you are talking to. Conversations,folders,prompt library and memory notes,persisted.",
-meta:[["Models","Groq cloud · Ollama local"],["Labels","Honest cloud / local"],["Live","balagpt.onrender.com"],["Status","In production"]]},
+desc:"A quiet, premium AI assistant that labels its models honestly: Groq models run in the cloud on my Render backend, Ollama runs local when it is available — the app always says which one you are talking to. Conversations, folders, prompt library and memory notes, persisted. Free-tier hosting means the first load can take a few seconds to wake up.",
+meta:[["Models","Groq cloud · Ollama local"],["Labels","Honest cloud / local"],["First load","Free host — wakes slowly"],["Live","balagpt.onrender.com"],["Status","In production"]]},
 {id:"saireader",status:"In production",shipped:"29 Dec 2026",seq:6,repo:"https://github.com/layyzee/sai-satcharitra-reader",name:"Sai Satcharitra Reader",icon:"tool-saireader",glyph:"book",grad:["#ff9f0a","#c75000"],kind:"Daily reader",live:"https://layyzee.github.io/sai-satcharitra-reader/",
-desc:"My daily Sai Satcharitra reader:today\u2019s chapter with streak and bookmarks,daily darshan with real archival photographs of Baba,his quotes and aarti times. Pairing-code sync is built for my Mac and tablet;re-pairing the tablet is still on my list,so treat exact continue-where-I-left-off as in progress,not proven.",
+desc:"My daily Sai Satcharitra reader: today\u2019s chapter with streak and bookmarks, daily darshan with real archival photographs of Baba, his quotes and aarti times. Pairing-code sync is built for my Mac and tablet; re-pairing the tablet is still on my list, so treat exact continue-where-I-left-off as in progress, not proven.",
 meta:[["Reads","A chapter a day"],["Darshan","Archival photographs"],["Sync","Pairing code · re-pair pending"],["Live","layyzee.github.io"],["Status","In production"]]},
-{id:"jirasetuplab",status:"In production",shipped:"1 Jan 2027",seq:11,repo:"https://github.com/layyzee/scrum-master-career-portal/tree/main/jira-setup-lab",name:"Jira Setup Lab",icon:"tool-jirasetuplab",glyph:"sliders",grad:["#0b5cad","#0747a6"],kind:"Jira setup,validated",live:"https://layyzee.github.io/scrum-master-career-portal/jira-setup-lab/",
-desc:"Design a Jira project setup before you configure it:workflow,board,fields,permissions,notifications,JQL and automation on one canvas,with a validator that pins the classic admin mistakes on the exact node that's wrong. Export the blueprint,build it in real Jira in that order. My ACP-120 study,turned into a tool.",
+{id:"jirasetuplab",status:"In production",shipped:"1 Jan 2027",seq:11,repo:"https://github.com/layyzee/scrum-master-career-portal/tree/main/jira-setup-lab",name:"Jira Setup Lab",icon:"tool-jirasetuplab",glyph:"sliders",grad:["#0b5cad","#0747a6"],kind:"Jira setup, validated",live:"https://layyzee.github.io/scrum-master-career-portal/jira-setup-lab/",
+desc:"Design a Jira project setup before you configure it: workflow, board, fields, permissions, notifications, JQL and automation on one canvas, with a validator that pins the classic admin mistakes on the exact node that's wrong. Export the blueprint, build it in real Jira in that order. My ACP-120 study, turned into a tool.",
 meta:[["Designs","Workflow · board · fields"],["Validator","14 checks, fault pins"],["Live","layyzee.github.io"],["Status","In production"]]},
-{id:"slotcraft",status:"In production",shipped:"Dec 2026",seq:0,repo:"https://github.com/layyzee/slotcraft",name:"SlotCraft Queue SaaS",icon:"tool-slotcraft",glyph:"ticket",grad:["#ffd60a","#ff9f0a"],kind:"Clinic queues,thermal slips",live:"https://slotcraft-eight.vercel.app",
-desc:"Queue management for clinics,thermal-printer slips and all — live on Vercel. Proof my tools escape the sprint board and go touch the real world.",
+{id:"slotcraft",status:"In production",shipped:"Dec 2026",seq:0,repo:"https://github.com/layyzee/slotcraft",name:"SlotCraft Queue SaaS",icon:"tool-slotcraft",glyph:"ticket",grad:["#ffd60a","#ff9f0a"],kind:"Clinic queues, thermal slips",live:"https://slotcraft-eight.vercel.app",
+desc:"Queue management for clinics, thermal-printer slips and all — live on Vercel. Proof my tools escape the sprint board and go touch the real world.",
 meta:[["For","Clinics"],["Prints","Thermal slips"],["Live","slotcraft-eight.vercel.app"],["Status","In production"]]}
 ];
 var TOOLS_BY_ICON={};TOOLS.forEach(function(t){TOOLS_BY_ICON[t.icon]=t});
 var TOOLS_BY_ID={};TOOLS.forEach(function(t){TOOLS_BY_ID[t.id]=t});
 var CHAPTERS=[
-{id:"mits",title:"Three squads,UK banking,no drama",when:"Jul 2024 – Mar 2026 · MITS Global · UK BFSI & FinTech",preview:"Predictability 68% → 88%+,impediments down 40%.",
-body:"<p>Senior Scrum Master for<b>3 concurrent squads — 25+ engineers,QA,DevOps and UI/UX</b>— shipping regulated UK digital banking and payments releases.</p><p>Sprint predictability climbed from<b>68% to 88%+</b>. Mid-sprint impediments fell<b>40%</b>,with<b>95%+ of blockers cleared inside a 48-hour SLA</b>— as a rule,not a hope.</p><p>Automated Jira Definition of Ready / Definition of Done rules cut planning overhead by 30%. I also mentored two junior Scrum Masters,who now run tighter standups than me. Allegedly.</p>"},
-{id:"verizon",title:"A train,ten teams,one me",when:"Sep 2023 – Mar 2024 · Incedo · Verizon",preview:"One team within a 10-team Agile Release Train.",
-body:"<p>I had the opportunity to work in a SAFe setup for a PI cycle,managing one team within Verizon's 10-team Agile Release Train. SAFe® 6 Scrum Master certified along the way.</p><p>Dependencies mapped early in Scrum of Scrums,a rolling two-sprint backlog of<b>20+ INVEST-ready stories</b>,and metrics reported to 10+ stakeholders. The lesson that stuck:in a train,the dependency you surface early is the delay you never explain later.</p>"},
-{id:"cdp",title:"First board,first spillover problem",when:"Jun 2022 – Jul 2023 · CDP360",preview:"Spillover from 10 stories a sprint to under 3.",
-body:"<p>Eight engineers and QA across timezones — e-commerce,EdTech and FinTech clients,<b>six international releases on schedule</b>.</p><p>Spillover went from 10 stories a sprint to under 3,mostly by making acceptance criteria boring in the best possible way. Standardised Jira/Trello workflows and acceptance-criteria templates cut mid-sprint scope creep by 30%.</p>"},
-{id:"azure",title:"First,I shipped the code myself",when:"Dec 2018 – May 2022 · Azure Soft Tech",preview:"15+ React apps,10+ AWS pipelines.",
-body:"<p><b>15+ React and React Native apps</b>shipped,<b>10+ AWS CI/CD pipelines</b>automated. B.E. Computer Science,Anna University — the degree is real,the sleep schedule during it was not.</p><p>Somewhere in there I noticed the tickets were the bottleneck,not the typing. That observation quietly became a career. It's also why I still read the ticket before facilitating the meeting about the ticket.</p>"},
-{id:"now",title:"The gap year that isn't",when:"Mar 2026 – now · Mumbai",preview:"12 tools,ACP-120,Agile Coach ropes.",
-body:"<p>Since March 2026 I've been building tools for squad problems — twelve in the Applications folder,all of them live — deepening Jira administration toward<b>ACP-120</b>,and developing Agile Coach skills.</p><p>Available immediately,0 days' notice. Mumbai-based;happy with Pune,Bengaluru,Chennai or remote. The board has an empty column with your name on it.</p>"}
+{id:"mits",title:"Three squads, UK banking, no drama",when:"Jul 2024 – Mar 2026 · MITS Global · UK BFSI & FinTech",preview:"Predictability 68% → 88%+, impediments down 40%.",
+body:"<p>Senior Scrum Master for <b>3 concurrent squads — 25+ engineers, QA, DevOps and UI/UX</b>— shipping regulated UK digital banking and payments releases.</p><p>Sprint predictability climbed from <b>68% to 88%+</b>. Mid-sprint impediments fell <b>40%</b>, with <b>95%+ of blockers cleared inside a 48-hour SLA</b>— as a rule, not a hope.</p><p>Automated Jira Definition of Ready / Definition of Done rules cut planning overhead by 30%. I also mentored two junior Scrum Masters, who now run tighter standups than me. Allegedly.</p>"},
+{id:"verizon",title:"A train, ten teams, one me",when:"Sep 2023 – Mar 2024 · Incedo · Verizon",preview:"One team within a 10-team Agile Release Train.",
+body:"<p>I had the opportunity to work in a SAFe setup for a PI cycle, managing one team within Verizon's 10-team Agile Release Train. SAFe® 6 Scrum Master certified along the way.</p><p>Dependencies mapped early in Scrum of Scrums, a rolling two-sprint backlog of <b>20+ INVEST-ready stories</b>, and metrics reported to 10+ stakeholders. The lesson that stuck: in a train, the dependency you surface early is the delay you never explain later.</p>"},
+{id:"cdp",title:"First board, first spillover problem",when:"Jun 2022 – Jul 2023 · CDP360",preview:"Spillover from 10 stories a sprint to under 3.",
+body:"<p>Eight engineers and QA across timezones — e-commerce, EdTech and FinTech clients,<b>six international releases on schedule</b>.</p><p>Spillover went from 10 stories a sprint to under 3, mostly by making acceptance criteria boring in the best possible way. Standardised Jira/Trello workflows and acceptance-criteria templates cut mid-sprint scope creep by 30%.</p>"},
+{id:"azure",title:"First, I shipped the code myself",when:"Dec 2018 – May 2022 · Azure Soft Tech",preview:"15+ React apps, 10+ AWS pipelines.",
+body:"<p><b>15+ React and React Native apps</b> shipped,<b>10+ AWS CI/CD pipelines</b> automated. B.E. Computer Science, Anna University — the degree is real, the sleep schedule during it was not.</p><p>Somewhere in there I noticed the tickets were the bottleneck, not the typing. That observation quietly became a career. It's also why I still read the ticket before facilitating the meeting about the ticket.</p>"},
+{id:"now",title:"The gap year that isn't",when:"Mar 2026 – now · Mumbai",preview:"12 tools, ACP-120, Agile Coach ropes.",
+body:"<p>Since March 2026 I've been building tools for squad problems — twelve in the Applications folder, all of them live — deepening Jira administration toward <b>ACP-120</b>, and developing Agile Coach skills.</p><p>Available immediately, 0 days' notice. Mumbai-based; happy with Pune, Bengaluru, Chennai or remote. The board has an empty column with your name on it.</p>"}
 ];
 var SETTINGS=[
 {id:"general",name:"General",icon:"settings",color:"#8e8e93",sub:"This device remembers your setup — nothing leaves the browser.",
-rows:[["Remembered settings","Dark mode,wallpaper and window layout,saved on this device only.","button","Reset"],
-["Lock Screen","Blurred wallpaper,clock and your photo. Click or any key to unlock.","button","Lock"]]},
+rows:[["Remembered settings","Dark mode, wallpaper and window layout, saved on this device only.","button","Reset"],
+["Lock Screen","Blurred wallpaper, clock and your photo. Click or any key to unlock.","button","Lock"]]},
 {id:"certs",name:"Certifications",icon:"shield",color:"#0a84ff",sub:"The licences to ask \u201Cwhat's blocking you?\u201D professionally.",
 rows:[["Certified ScrumMaster®","Scrum Alliance · CSM","toggle",true],["SAFe® 6 Scrum Master","Scaled Agile · SSM","toggle",true],["Jira Administration","ACP-120 track — in progress","pill","In progress"]]},
 {id:"delivery",name:"Delivery",icon:"layers",color:"#30d158",sub:"How the 68% became 88%+.",
-rows:[["Flow metrics & WIP limits","Start less,finish more. In daily use.","toggle",true],["Retros that fix one thing","One real fix per retro beats twelve sticky notes of feelings.","toggle",true],["48-hour blocker SLA","95%+ of impediments cleared inside it at MITS Global.","pill","95%+"],["Sprint predictability","Across 3 UK BFSI squads.","pill","68% → 88%+"]]},
-{id:"jira",name:"Jira Admin",icon:"sliders",color:"#5e5ce6",sub:"Four years deep,going expert.",
+rows:[["Flow metrics & WIP limits","Start less, finish more. In daily use.","toggle",true],["Retros that fix one thing","One real fix per retro beats twelve sticky notes of feelings.","toggle",true],["48-hour blocker SLA","95%+ of impediments cleared inside it at MITS Global.","pill","95%+"],["Sprint predictability","Across 3 UK BFSI squads.","pill","68% → 88%+"]]},
+{id:"jira",name:"Jira Admin",icon:"sliders",color:"#5e5ce6",sub:"Four years deep, going expert.",
 rows:[["Workflows & automation rules","DoR/DoD gates that cut planning overhead 30%.","toggle",true],["JQL & dashboards","Boards people actually open twice.","toggle",true],["Confluence","Spaces linked two-way to issues.","toggle",true]]},
 {id:"tooling",name:"Tooling",icon:"appgrid",color:"#ff9f0a",sub:"Installed and in regular use. No progress bars — a skill is either running or it isn't.",
-rows:[["Miro · FigJam","Facilitation boards for planning and retros.","toggle",true],["Azure DevOps","Backlogs,pipelines,stakeholder reporting.","toggle",true],["Power BI","Metrics without the 40-slide deck.","toggle",true],["Microsoft Whiteboard","Quick sketches,shared live.","toggle",true]]},
-{id:"engineering",name:"Engineering",icon:"code",color:"#48484a",sub:"Legacy,loved. Still speaks engineer.",
-rows:[["React · React Native","15+ apps shipped,2018–2022.","toggle",true],["AWS CI/CD","10+ pipelines automated.","toggle",true],["REST APIs","Payload contracts checked before Day 1 of the sprint.","toggle",true]]}
+rows:[["Miro · FigJam","Facilitation boards for planning and retros.","toggle",true],["Azure DevOps","Backlogs, pipelines, stakeholder reporting.","toggle",true],["Power BI","Metrics without the 40-slide deck.","toggle",true],["Microsoft Whiteboard","Quick sketches, shared live.","toggle",true]]},
+{id:"engineering",name:"Engineering",icon:"code",color:"#48484a",sub:"Legacy, loved. Still speaks engineer.",
+rows:[["React · React Native","15+ apps shipped, 2018–2022.","toggle",true],["AWS CI/CD","10+ pipelines automated.","toggle",true],["REST APIs","Payload contracts checked before Day 1 of the sprint.","toggle",true]]}
 ];
 var PHOTOS=[
-{id:"vibe",title:"Vibe coding",when:"Off duty · ship it,then fix it",glyph:"code",bg:"linear-gradient(145deg,#12081f,#3b1470 55%,#9146ff)",img:"assets/photo-vibe.webp",credit:"Photo:Caspar Camille Rubin / Unsplash",alt:"Developer desk with code on a monitor",
-body:"<p>Half my tools started as \u201Cthis should exist\u201D at a stupid hour. Prompt,build,break it,fix it,ship it. Eleven live tools later(and one parked clinic queue),the habit has a folder in Applications.</p><p>The Scrum Master in me writes the acceptance criteria. The other guy ignores them until QA-me shows up in the morning. Both of us are right,which is the annoying part.</p><p><button class=\"btn\" data-open=\"finder\">See what shipped</button></p>"},
-{id:"gaming",title:"PS5 + BGMI",when:"Off duty · controller / four-finger claw",glyph:"gamepad",bg:"linear-gradient(145deg,#0b1026,#1c3a5e 55%,#0a84ff)",img:"assets/photo-gaming.webp",credit:"Photo:Kamil S / Unsplash",alt:"PlayStation 5 DualSense controllers",
-body:"<p>PS5 when I want the big screen to do the work. BGMI when I want to be the problem — four-finger claw on the OnePlus Pad 2,full gyro,AUG and M416 for long range.</p><p>Hip-fire and car-chase connection are still the final boss. The goal was never literal zero recoil;it\u2019s a gun that doesn\u2019t shake,with bullets connecting scoped,hip-fired,and mid-chase. Sensitivity settings have been harmed in this research.</p>"},
-{id:"docs",title:"Documentaries",when:"Off duty · real people,real mess",glyph:"film",bg:"linear-gradient(145deg,#1a1207,#7c4a12 55%,#ff9f0a)",img:"assets/photo-docs.webp",credit:"Photo:Kyle Loftus / Unsplash",alt:"Film crew operating a cinema camera",
-body:"<p>Documentaries over everything. Real people,real mess,no script rescuing anyone in act three.</p><p>It\u2019s the same reason I like retros:the interesting part is never the plan,it\u2019s what actually happened and who\u2019s honest about it.</p>"},
-{id:"beats",title:"Making beats",when:"Off duty · loop until it knocks",glyph:"music",bg:"linear-gradient(145deg,#2b0714,#a4133c 55%,#fa2d48)",img:"assets/photo-beats.webp",credit:"Photo:Troy T / Unsplash",alt:"Music producer at a studio desk with monitors and speakers",
-body:"<p>I make beats. Drums first,ego second,melody when it behaves. A loop is finished when it knocks — not when it\u2019s long,not when it\u2019s clever.</p><p>The Music app has the rotation. Press play in there;the loop actually loops.</p><p><button class=\"btn\" data-open=\"music\">Open Music</button></p>"},
-{id:"hiphop",title:"Old school + underground",when:"Off duty · SoundCloud digging",glyph:"headphones",bg:"linear-gradient(145deg,#101010,#3a3a3c 55%,#8e8e93)",img:"assets/photo-hiphop.webp",credit:"Photo:Ryan Arnst / Unsplash",alt:"Vinyl record spinning on a turntable",
-body:"<p>Old-school hip hop for the blueprint. SoundCloud underground rappers for the hunger — 400 plays,no label,rapping like rent is due. That energy doesn\u2019t come from the charts.</p><p>Digging for a rapper nobody\u2019s heard of is just backlog refinement with better drums.</p><p><button class=\"btn secondary\" data-open=\"music\">The playlist</button></p>"},
-{id:"streams",title:"Twitch rotation",when:"Off duty · following,not streaming",glyph:"tv",bg:"linear-gradient(145deg,#17082e,#6441a5 55%,#9146ff)",img:"assets/photo-streams.webp",credit:"Photo:Amr Taha / Unsplash",alt:"Streaming desk with microphone and monitors",
-body:"<p>I watch Twitch the way other people watch sport.<b>PlaqueBoyMax</b>for the chaos,<b>FaZe</b>,<b>AMP</b>and<b>CORE</b>for the crew energy.</p><p>Chat moves faster than any standup I\u2019ve ever run and the content still ships daily. There\u2019s a delivery lesson in there. I choose to ignore it at 1am.</p><p><button class=\"btn\" data-open=\"twitch\">Open the following list</button></p>"},
-{id:"clash",title:"Clash of Clans",when:"Smaller print · TH19 \u201CLayy Zee 2.0\u201D",glyph:"castle",bg:"linear-gradient(145deg,#14532d,#30d158 60%,#a3e635)",
-body:"<p>Town Hall 19 as \u201CLayy Zee 2.0\u201D. The clan is quiet these days;the base is not. Ranked weeks start Mondays,10:30am IST sharp,and no farming base of mine is allowed to be an easy three-star.</p>"},
-{id:"cinema",title:"Movies,all kinds",when:"Smaller print · film buff,no genre gatekeeping",glyph:"film",bg:"linear-gradient(145deg,#3b0764,#bf5af2 60%,#ff375f)",img:"assets/photo-cinema.webp",credit:"Photo:Felix Mooneeram / Unsplash",alt:"Empty cinema with rows of red seats",
-body:"<p>Pretty much every movie,all kinds — thrillers,dramas,comedies,the weird ones nobody else will sit through. If it is on a screen,I am probably watching it.</p><p>A good film is just a sprint with better pacing:setup,escalation,and a reveal nobody had in the backlog.</p>"},
-{id:"mumbai",title:"Mumbai",when:"Off duty · Marine Drive,sea link,local trains",glyph:"photo",bg:"linear-gradient(145deg,#082f3a,#0e7490 55%,#38bdf8)",img:"assets/photo-mumbai.webp",credit:"Photo:Satyajeet Mazumdar / Unsplash",alt:"Marine Drive promenade and Mumbai skyline by the sea",
-body:"<p>Mumbai is home base — Dombivli side,Marine Drive when the city needs to slow down. Sea on one side,skyline on the other,and everyone walking like they have somewhere better to be. They do not.</p><p>Same energy as a good squad,honestly:crowded,loud,and somehow it ships every single day.</p>"},
+{id:"vibe",title:"Vibe coding",when:"Off duty · ship it, then fix it",glyph:"code",bg:"linear-gradient (145deg,#12081f,#3b1470 55%,#9146ff)",img:"assets/photo-vibe.webp",credit:"Photo: Caspar Camille Rubin / Unsplash",alt:"Developer desk with code on a monitor",
+body:"<p>Half my tools started as \u201Cthis should exist\u201D at a stupid hour. Prompt, build, break it, fix it, ship it. Eleven live tools later (and one parked clinic queue), the habit has a folder in Applications.</p><p>The Scrum Master in me writes the acceptance criteria. The other guy ignores them until QA-me shows up in the morning. Both of us are right, which is the annoying part.</p><p><button class=\"btn\" data-open=\"finder\">See what shipped</button></p>"},
+{id:"gaming",title:"PS5 + BGMI",when:"Off duty · controller / four-finger claw",glyph:"gamepad",bg:"linear-gradient (145deg,#0b1026,#1c3a5e 55%,#0a84ff)",img:"assets/photo-gaming.webp",credit:"Photo: Kamil S / Unsplash",alt:"PlayStation 5 DualSense controllers",
+body:"<p>PS5 when I want the big screen to do the work. BGMI when I want to be the problem — four-finger claw on the OnePlus Pad 2, full gyro, AUG and M416 for long range.</p><p>Hip-fire and car-chase connection are still the final boss. The goal was never literal zero recoil; it\u2019s a gun that doesn\u2019t shake, with bullets connecting scoped, hip-fired, and mid-chase. Sensitivity settings have been harmed in this research.</p>"},
+{id:"docs",title:"Documentaries",when:"Off duty · real people, real mess",glyph:"film",bg:"linear-gradient (145deg,#1a1207,#7c4a12 55%,#ff9f0a)",img:"assets/photo-docs.webp",credit:"Photo: Kyle Loftus / Unsplash",alt:"Film crew operating a cinema camera",
+body:"<p>Documentaries over everything. Real people, real mess, no script rescuing anyone in act three.</p><p>It\u2019s the same reason I like retros: the interesting part is never the plan, it\u2019s what actually happened and who\u2019s honest about it.</p>"},
+{id:"beats",title:"Making beats",when:"Off duty · loop until it knocks",glyph:"music",bg:"linear-gradient (145deg,#2b0714,#a4133c 55%,#fa2d48)",img:"assets/photo-beats.webp",credit:"Photo: Troy T / Unsplash",alt:"Music producer at a studio desk with monitors and speakers",
+body:"<p>I make beats. Drums first, ego second, melody when it behaves. A loop is finished when it knocks — not when it\u2019s long, not when it\u2019s clever.</p><p>The Music app has the rotation. Press play in there; the loop actually loops.</p><p><button class=\"btn\" data-open=\"music\">Open Music</button></p>"},
+{id:"hiphop",title:"Old school + underground",when:"Off duty · SoundCloud digging",glyph:"headphones",bg:"linear-gradient (145deg,#101010,#3a3a3c 55%,#8e8e93)",img:"assets/photo-hiphop.webp",credit:"Photo: Ryan Arnst / Unsplash",alt:"Vinyl record spinning on a turntable",
+body:"<p>Old-school hip hop for the blueprint. SoundCloud underground rappers for the hunger — 400 plays, no label, rapping like rent is due. That energy doesn\u2019t come from the charts.</p><p>Digging for a rapper nobody\u2019s heard of is just backlog refinement with better drums.</p><p><button class=\"btn secondary\" data-open=\"music\">The playlist</button></p>"},
+{id:"streams",title:"Twitch rotation",when:"Off duty · following, not streaming",glyph:"tv",bg:"linear-gradient (145deg,#17082e,#6441a5 55%,#9146ff)",img:"assets/photo-streams.webp",credit:"Photo: Amr Taha / Unsplash",alt:"Streaming desk with microphone and monitors",
+body:"<p>I watch Twitch the way other people watch sport.<b>PlaqueBoyMax</b> for the chaos,<b>FaZe</b>,<b>AMP</b> and <b>CORE</b> for the crew energy.</p><p>Chat moves faster than any standup I\u2019ve ever run and the content still ships daily. There\u2019s a delivery lesson in there. I choose to ignore it at 1am.</p><p><button class=\"btn\" data-open=\"twitch\">Open the following list</button></p>"},
+{id:"clash",title:"Clash of Clans",when:"Smaller print · TH19 \u201CLayy Zee 2.0\u201D",glyph:"castle",bg:"linear-gradient (145deg,#14532d,#30d158 60%,#a3e635)",
+body:"<p>Town Hall 19 as \u201CLayy Zee 2.0\u201D. The clan is quiet these days; the base is not. Ranked weeks start Mondays, 10:30am IST sharp, and no farming base of mine is allowed to be an easy three-star.</p>"},
+{id:"cinema",title:"Movies, all kinds",when:"Smaller print · film buff, no genre gatekeeping",glyph:"film",bg:"linear-gradient (145deg,#3b0764,#bf5af2 60%,#ff375f)",img:"assets/photo-cinema.webp",credit:"Photo: Felix Mooneeram / Unsplash",alt:"Empty cinema with rows of red seats",
+body:"<p>Pretty much every movie, all kinds — thrillers, dramas, comedies, the weird ones nobody else will sit through. If it is on a screen, I am probably watching it.</p><p>A good film is just a sprint with better pacing: setup, escalation, and a reveal nobody had in the backlog.</p>"},
+{id:"mumbai",title:"Mumbai",when:"Off duty · Marine Drive, sea link, local trains",glyph:"photo",bg:"linear-gradient (145deg,#082f3a,#0e7490 55%,#38bdf8)",img:"assets/photo-mumbai.webp",credit:"Photo: Satyajeet Mazumdar / Unsplash",alt:"Marine Drive promenade and Mumbai skyline by the sea",
+body:"<p>Mumbai is home base — Dombivli side, Marine Drive when the city needs to slow down. Sea on one side, skyline on the other, and everyone walking like they have somewhere better to be. They do not.</p><p>Same energy as a good squad, honestly: crowded, loud, and somehow it ships every single day.</p>"},
 {id:"apexshot",title:"Apex Agile — sprint board",when:"Screenshot · from layyzee.github.io",img:IMG_APEX_SHOT,
-body:"<p>The Apex Agile active sprint board:JQL filter bar,Kanban columns,live flow analytics. One of the 12 live tools in the Applications folder.</p>"},
+body:"<p>The Apex Agile active sprint board: JQL filter bar, Kanban columns, live flow analytics. One of the 12 live tools in the Applications folder.</p>"},
 {id:"specshot",title:"SpecForge — INVEST scoring",when:"Screenshot · from layyzee.github.io",img:IMG_SPEC_SHOT,
 body:"<p>SpecForge evaluating a user story against INVEST criteria before it reaches sprint planning.</p>"}
 ];
@@ -308,11 +308,11 @@ return '<button class="side-row" '+attrs+'><span class="sic">'+glyph(icon,17)+'<
 }
 var WINDOWS=[
 {id:"finder",app:"Finder",title:"Applications",icon:"finder",dock:true,label:"Finder",w:980,h:626,x:190,y:34,sidebar:true,
-toolbarExtra:'<span class="tb-spacer"></span><span class="seg" role="group" aria-label="View"><button data-fview="grid" class="on" aria-label="Icon view">'+glyph("grid",16)+'</button><button data-fview="list" aria-label="List view">'+glyph("list",16)+'</button></span><label class="searchfield">'+glyph("search",14)+'<input id="finder-search" type="text" placeholder="Search" aria-label="Search tools"></label>',
+toolbarExtra:'<span class="tb-spacer"></span><span class="seg" role="group" aria-label="View"><button data-fview="grid" class="on" aria-pressed="true" aria-label="Icon view">'+glyph("grid",16)+'</button><button data-fview="list" aria-pressed="false" aria-label="List view">'+glyph("list",16)+'</button></span><label class="searchfield">'+glyph("search",14)+'<input id="finder-search" type="text" placeholder="Search" aria-label="Search tools"></label>',
 body:'<aside class="sidebar" id="finder-sidebar">'+
 '<div class="side-head">Favourites</div>'+
 sideRow("clock","Recents",'data-fside="recents"')+
-sideRow("appgrid","Applications",'data-fside="tools"','<span class="count">11</span>')+
+sideRow("appgrid","Applications",'data-fside="tools"','<span class="count">'+TOOLS.length+'</span>')+
 sideRow("home","balaji",'data-fside="home"')+
 sideRow("doc","Documents",'data-fside="documents"')+
 sideRow("download","Downloads",'data-fside="downloads"')+
@@ -320,26 +320,26 @@ sideRow("download","Downloads",'data-fside="downloads"')+
 sideRow("home","Balaji HD",'data-fside="hd"')+
 sideRow("trash","Trash",'data-open="trash"')+
 '</aside><div class="content" id="finder-content"></div><aside class="preview" id="finder-preview"></aside>',
-status:'<span id="finder-status">11 items</span>'},
+status:'<span id="finder-status">'+TOOLS.length+' items</span>'},
 {id:"about",app:"About This Balaji",title:"About This Balaji",icon:"about",dock:true,label:"About",w:824,h:742,x:438,y:8,
 body:'<div class="content"><div class="about-wrap">'+
 '<img class="avatar" width="480" height="480" decoding="async" src="'+IMG_PROFILE+'" alt="Balaji Palani">'+
-'<div><h1>Balaji Palani</h1><div class="role">Senior Scrum Master &amp;Agile Delivery Lead · Mumbai</div>'+
+'<div><h1>Balaji Palani</h1><div class="role">Senior Scrum Master &amp; Agile Delivery Lead · Mumbai</div>'+
 '<div class="pillrow"><span class="pill blue">CSM®</span><span class="pill blue">SAFe® 6 SSM</span><span class="pill">0 days\' notice</span><span class="pill">Ex-React / AWS</span></div>'+
 '<dl class="spec">'+
 '<dt>Experience</dt><dd>7.5+ years in IT · 4.5+ years as Scrum Master</dd>'+
-'<dt>Memory</dt><dd>3 squads · 25+ engineers,concurrently</dd>'+
-'<dt>Graphics</dt><dd>Flow metrics,CFD &amp;WIP limits</dd>'+
+'<dt>Memory</dt><dd>3 squads · 25+ engineers, concurrently</dd>'+
+'<dt>Graphics</dt><dd>Flow metrics, CFD &amp; WIP limits</dd>'+
 '<dt>Startup disk</dt><dd><a href="https://layyzee.github.io/" target="_blank" rel="noopener">layyzee.github.io</a></dd>'+
-'<dt>Email</dt><dd><a href="mailto:balajinia@gmail.com">balajinia@gmail.com</a><button class="copy-chip" data-copy-email type="button">Copy</button></dd>'+
+'<dt>Email</dt><dd><a href="mailto: balajinia@gmail.com">balajinia@gmail.com</a><button class="copy-chip" data-copy-email type="button">Copy</button></dd>'+
 '<dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/balajipalani92" target="_blank" rel="noopener">linkedin.com/in/balajipalani92</a></dd>'+
 '<dt>GitHub</dt><dd><a href="https://github.com/layyzee" target="_blank" rel="noopener">github.com/layyzee</a></dd>'+
-'<dt>Résumé</dt><dd><a href="https://layyzee.github.io/resume.html" target="_blank" rel="noopener">Download PDF</a><span style="color:var(--text2)">(phone &amp;email blurred in the public copy — reach me via LinkedIn or Mail)</span></dd>'+
+'<dt>Résumé</dt><dd><a href="https://layyzee.github.io/resume.html" target="_blank" rel="noopener">View résumé</a><span style="color: var(--text2)">(phone &amp; email blurred in the public copy — reach me via LinkedIn or Mail)</span></dd>'+
 '</dl>'+
-'<p>Hi,I\'m Balaji. I started out writing React and wrestling AWS pipelines,then noticed the tickets slowed us down more than the code did. Now I fix the tickets,the meetings and the blockers nobody owns.</p>'+
-'<p>Last role:three UK banking squads at once,25+ people. We took sprint predictability from<b>68% to 88%+</b>and cut mid-sprint impediments by<b>40%</b>— mostly boring stuff done consistently:ready stories,WIP limits,blockers cleared inside 48 hours.</p>'+
-'<p>When my tools weren\'t good enough,I built my own —<b>11 of them,all live</b>,in Applications. Poke around:this desktop works,and things are hidden in it.</p>'+
-'<p>Off duty is less corporate:vibe coding,PS5 and BGMI,movies of every kind,documentaries,making beats,old-school hip hop and SoundCloud underground,and a Twitch rotation I defend like a roadmap.</p>'+
+'<p>Hi, I\'m Balaji. I started out writing React and wrestling AWS pipelines, then noticed the tickets slowed us down more than the code did. Now I fix the tickets, the meetings and the blockers nobody owns.</p>'+
+'<p>Last role: three UK banking squads at once, 25+ people. We took sprint predictability from <b>68% to 88%+</b> and cut mid-sprint impediments by <b>40%</b>— mostly boring stuff done consistently: ready stories, WIP limits, blockers cleared inside 48 hours.</p>'+
+'<p>When my tools weren\'t good enough, I built my own — <b>'+TOOLS.length+' of them, all live</b>, in Applications. Poke around: this desktop works, and things are hidden in it.</p>'+
+'<p>Off duty is less corporate: vibe coding, PS5 and BGMI, movies of every kind, documentaries, making beats, old-school hip hop and SoundCloud underground, and a Twitch rotation I defend like a roadmap.</p>'+
 '<p><button class="btn" data-open="notes">More Info…</button><button class="btn secondary" data-open="finder">See the 12 tools</button><button class="btn secondary" data-open="photos">Off duty</button></p>'+
 '</div></div></div>',
 status:"BalajiOS 26.1 · Mumbai build"},
@@ -350,7 +350,7 @@ body:'<aside class="sidebar" style="width:238px"><div class="side-head">iCloud</
 status:'<span id="notes-status">5 notes</span>'},
 {id:"terminal",app:"Terminal",title:"balaji — -zsh — 80×24",icon:"terminal",dock:true,label:"Terminal",w:680,h:472,x:400,y:150,
 body:'<div class="term-body" id="term-body"><div id="term-out"></div>'+
-'<div class="term-line"><span class="prompt"><span class="host">balaji@Balajis-MacBook-Pro</span><span class="path">~</span>%</span>'+
+'<div class="term-line"><span class="prompt"><span class="host">balaji@Balajis-MacBook-Pro</span><span class="path">~</span>% </span>'+
 '<input id="term-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command"></div></div>',
 status:"zsh · type \u201Chelp\u201D"},
 {id:"settings",app:"System Settings",title:"System Settings",icon:"settings",dock:true,label:"Settings",w:900,h:616,x:230,y:34,sidebar:true,
@@ -359,7 +359,7 @@ body:'<aside class="sidebar" style="width:232px">'+
 '<label class="searchfield" style="margin:0 2px 8px">'+glyph("search",14)+'<input id="settings-search" type="text" placeholder="Search" aria-label="Search settings"></label>'+
 '<div id="settings-list"></div></aside>'+
 '<div class="content"><div class="settings-pane" id="settings-pane"></div></div>',
-status:"Skills · all installed,none decorative"},
+status:"Skills · all installed, none decorative"},
 {id:"photos",app:"Photos",title:"Library",icon:"photos",dock:true,label:"Photos",w:920,h:648,x:185,y:28,sidebar:true,
 toolbarExtra:'<span class="tb-spacer"></span><button class="tb-btn" id="photos-back" aria-label="Back to library" disabled>'+glyph("chevL",18)+'</button>',
 body:'<aside class="sidebar">'+
@@ -368,13 +368,13 @@ sideRow("photo","Library",'data-photo-home="1"')+
 '<div class="side-head">Albums</div>'+
 PHOTOS.map(function(p){return sideRow(p.glyph||"photo",p.title,'data-photo="'+p.id+'"')}).join("")+
 '</aside><div class="content" id="photos-content"></div>',
-status:'<span id="photos-status">11 items</span>'},
+status:'<span id="photos-status">'+PHOTOS.length+' items</span>'},
 {id:"music",app:"Music",title:"beats + old school",icon:"music",dock:true,label:"Music",w:900,h:616,x:225,y:36,sidebar:true,
 body:'<aside class="sidebar">'+
 '<div class="side-head">Playlists</div>'+
 sideRow("music","beats + old school",'data-playlist="beats"')+
 sideRow("headphones","SoundCloud underground",'data-playlist="underground"')+
-sideRow("disc","loop folder(mine)",'data-playlist="loops"')+
+sideRow("disc","loop folder (mine)",'data-playlist="loops"')+
 '<div class="side-head">Rotation</div>'+
 sideRow("bolt","Old-school hip hop",'data-playlist="beats"')+
 sideRow("mic","Underground rappers",'data-playlist="underground"')+
@@ -385,35 +385,35 @@ body:'<aside class="sidebar tw-side">'+
 '<div class="side-head">Followed channels</div>'+
 '<div id="tw-side-list"></div>'+
 '<div class="side-head">Honesty box</div>'+
-'<div style="padding:2px 8px;font-size:12px;color:#adadb8;line-height:1.55">I watch. I follow. I do not stream — the standup is my live show,and chat is muted.</div>'+
+'<div style="padding:2px 8px; font-size:12px; color:#adadb8; line-height:1.55">I watch. I follow. I do not stream — the standup is my live show, and chat is muted.</div>'+
 '</aside><div class="content tw-body"><div class="tw-main" id="tw-main"></div></div>',
 status:"Following · PlaqueBoyMax · FaZe · AMP · CORE"},
 {id:"messages",app:"Messages",title:"Messages",icon:"messages",dock:true,label:"Messages",w:800,h:586,x:270,y:48,sidebar:true,
 body:'<aside class="sidebar" style="width:248px"><div class="side-head">Kind words</div>'+
-'<button class="note-item on" data-msg="john"><b>John Waterhouse</b><span>He brought a deep,practical understanding of agile…</span></button>'+
+'<button class="note-item on" data-msg="john"><b>John Waterhouse</b><span>He brought a deep, practical understanding of agile…</span></button>'+
 '<button class="note-item" data-msg="jamie"><b>Jamie Kirk</b><span>…the best Scrum Master I\'ve worked with.</span></button>'+
 '</aside><div class="content"><div class="msg-thread" id="msg-thread"></div></div>',
 status:"2 conversations · quoted exactly"},
 {id:"mail",app:"Mail",title:"New Message",icon:"mail",dock:true,label:"Mail",w:670,h:586,x:370,y:64,
 toolbarExtra:'<span class="tb-spacer"></span><button class="btn secondary" data-copy-email style="padding:4px 14px">Copy email</button><button class="btn" id="mail-send" style="padding:4px 18px">Send</button>',
 body:'<div class="content"><div class="mail-head">'+
-'<div class="mail-field"><label>To:</label><span class="val"><a href="mailto:balajinia@gmail.com"><b>Balaji Palani</b>&lt;balajinia@gmail.com&gt;</a><button class="copy-chip" data-copy-email type="button">Copy</button></span></div>'+
+'<div class="mail-field"><label>To:</label><span class="val"><a href="mailto: balajinia@gmail.com"><b>Balaji Palani</b> &lt; balajinia@gmail.com&gt;</a><button class="copy-chip" data-copy-email type="button">Copy</button></span></div>'+
 '<div class="mail-field"><label>Cc:</label><span class="val"><a href="https://www.linkedin.com/in/balajipalani92" target="_blank" rel="noopener">linkedin.com/in/balajipalani92</a></span></div>'+
-'<div class="mail-field"><label>Subject:</label><span class="val"><input type="text" id="mail-subject" value="Say hi — Balaji Palani,Senior Scrum Master" aria-label="Subject"></span></div>'+
+'<div class="mail-field"><label>Subject:</label><span class="val"><input type="text" id="mail-subject" value="Say hi — Balaji Palani, Senior Scrum Master" aria-label="Subject"></span></div>'+
 '</div><div class="mail-body">'+
-'<p>Hi — I\'m Balaji. Senior Scrum Master,Mumbai-based,available immediately(0 days\' notice,genuinely).</p>'+
-'<p>Hit<b>Send</b>and your mail app opens with<a href="mailto:balajinia@gmail.com"><b>balajinia@gmail.com</b></a>filled in. Or copy the address and do it your way — I respect a custom workflow.</p>'+
-'<p>Roles,tools,beats,BGMI sensitivity debates — all fair game. The first three get faster replies.</p>'+
-'<p>Mumbai,Pune,Bengaluru,Chennai or remote all work for me. GMT/EST overlap is old habit from the UK squads.</p>'+
+'<p>Hi — I\'m Balaji. Senior Scrum Master, Mumbai-based, available immediately (0 days\' notice, genuinely).</p>'+
+'<p>Hit <b>Send</b> and your mail app opens with <a href="mailto: balajinia@gmail.com"><b>balajinia@gmail.com</b></a>filled in. Or copy the address and do it your way — I respect a custom workflow.</p>'+
+'<p>Roles, tools, beats, BGMI sensitivity debates — all fair game. The first three get faster replies.</p>'+
+'<p>Mumbai, Pune, Bengaluru, Chennai or remote all work for me. GMT/EST overlap is old habit from the UK squads.</p>'+
 '<p>— Balaji</p></div></div>',
 status:'<span id="mail-status">Draft · balajinia@gmail.com · LinkedIn linked</span>'},
 {id:"stickies",app:"Stickies",title:"Stickies",icon:"stickies",dock:true,label:"Stickies",w:740,h:552,x:320,y:72,
 body:'<div class="content"><div class="stickies-board">'+
-'<button class="mini-sticky" data-open="notes"><b>Now</b>Building tools. Jira admin → ACP-120. Agile Coach ropes. Next squad:unblock it.</button>'+
-'<button class="mini-sticky" data-open="finder"><b>Rule I run on</b>Start less,finish more. A board with 14 things in progress is just a guilt display.</button>'+
-'<button class="mini-sticky" data-open="terminal"><b>Psst</b>The Terminal answers to more than \u201Chelp\u201D. Try typing \u201Csticky\u201D in there.</button>'+
-'<button class="mini-sticky" data-open="photos"><b>Off duty</b>Vibe coding. PS5 + BGMI. Movies,all kinds. Documentaries. Beats,old school,SoundCloud underground. Twitch rotation:Max,FaZe,AMP,CORE.</button>'+
-'<button class="mini-sticky" data-open="music"><b>Currently researching</b>AI agents + vibe-coding workflows. Jira admin → ACP-120. Streaming / creator culture — how chat ships daily.</button>'+
+'<button class="mini-sticky" data-open="notes"><b>Now</b> Building tools. Jira admin → ACP-120. Agile Coach ropes. Next squad: unblock it.</button>'+
+'<button class="mini-sticky" data-open="finder"><b>Rule I run on</b> Start less, finish more. A board with 14 things in progress is just a guilt display.</button>'+
+'<button class="mini-sticky" data-open="terminal"><b>Psst</b> The Terminal answers to more than \u201Chelp\u201D. Try typing \u201Csticky\u201D in there.</button>'+
+'<button class="mini-sticky" data-open="photos"><b>Off duty</b> Vibe coding. PS5 + BGMI. Movies, all kinds. Documentaries. Beats, old school, SoundCloud underground. Twitch rotation: Max, FaZe, AMP, CORE.</button>'+
+'<button class="mini-sticky" data-open="music"><b>Currently researching</b> AI agents + vibe-coding workflows. Jira admin → ACP-120. Streaming / creator culture — how chat ships daily.</button>'+
 '</div></div>',
 status:"5 stickies · the board lives on"},
 {id:"trash",app:"Finder",title:"Trash",icon:"trash",dock:false,label:"Trash",w:720,h:506,x:330,y:88,sidebar:true,
@@ -424,10 +424,10 @@ sideRow("home","balaji",'data-open="finder"')+
 sideRow("trash","Trash",'data-open="trash"')+
 '</aside><div class="content" id="trash-content"></div>',
 status:'<span id="trash-status">5 items</span>'},
-{id:"resume",app:"Preview",title:"Balaji_Palani_Resume.pdf",icon:"doc",dock:false,label:"Résumé",w:760,h:680,x:340,y:26,
+{id:"resume",app:"Preview",title:"Balaji_Palani_Resume.html",icon:"doc",dock:false,label:"Résumé",w:760,h:680,x:340,y:26,
 toolbarExtra:'<span class="tb-spacer"></span><a class="btn secondary" href="https://layyzee.github.io/resume.html" target="_blank" rel="noopener" style="padding:4px 14px">Open in new tab</a>',
 body:'<iframe class="resume-frame" id="resume-frame" data-src="resume.html" title="Balaji Palani résumé"></iframe>',
-status:"Preview · phone &amp;email blurred in the public copy"},
+status:"Preview · phone &amp; email blurred in the public copy"},
 {id:"tool",app:"Applications",title:"Tool",icon:"appgrid",dock:false,label:"Tool",w:600,h:648,x:450,y:40,
 body:'<div class="content"><div class="photo-detail" id="tool-detail-page"></div></div>',
 status:"Applications"}
@@ -446,7 +446,7 @@ return '<span class="lights">'+
 WINDOWS.forEach(function(w){
 var el=document.createElement("section");
 el.className="win"+(w.sidebar?" has-sidebar":"");el.id="win-"+w.id;el.dataset.id=w.id;
-el.setAttribute("aria-label",w.title);
+el.setAttribute("aria-label",w.title);el.tabIndex=-1;el.setAttribute("role","region");
 el.style.width=w.w+"px";el.style.height=w.h+"px";el.style.left=w.x+"px";el.style.top=w.y+"px";
 el.innerHTML='<button class="sheet-grab" data-act="close" aria-label="Close '+esc(w.title)+'"><i></i></button>'+
 '<div class="toolbar">'+lightsHTML(w)+
@@ -468,8 +468,23 @@ if(typeof g.y==="number")w.el.style.top=g.y+"px";
 if(g.z){w.el.style.zIndex=g.z;if(g.z>=zTop)zTop=g.z+1}
 });
 }
+
+var lastOpener=null;
+function refreshWindowTabbables(){
+WINDOWS.forEach(function(w){
+var active=w.id===activeId&&winState[w.id].open&&!winState[w.id].min;
+w.el.querySelectorAll("a[href],button,input,select,textarea,[tabindex]").forEach(function(n){
+if(n===w.el)return;
+if(n.dataset.origTab===undefined)n.dataset.origTab=n.getAttribute("tabindex")||"";
+if(active){if(n.dataset.origTab==="")n.removeAttribute("tabindex");else n.setAttribute("tabindex",n.dataset.origTab)}
+else n.setAttribute("tabindex","-1");
+});
+});
+}
+if(window.MutationObserver){var tabObs=new MutationObserver(function(){refreshWindowTabbables()});
+tabObs.observe(winLayer,{childList:true,subtree:true});}
 function setTitle(id,title){var t=$("#tb-title-"+id);if(t)t.textContent=title;WIN_BY_ID[id].title=title}
-function focusWin(id){
+function focusWin(id,moveFocus){
 activeId=id;
 WINDOWS.forEach(function(w){
 var on=w.id===id;
@@ -477,7 +492,8 @@ w.el.classList.toggle("inactive",!on);
 if(on)w.el.style.zIndex=++zTop;
 });
 $("#menu-appname").textContent=WIN_BY_ID[id].app;
-updateDock();
+updateDock();refreshWindowTabbables();
+if(moveFocus&&!WIN_BY_ID[id].el.contains(document.activeElement))WIN_BY_ID[id].el.focus({preventScroll:true});
 }
 function dockReserve(){
 var d=$("#dockwrap");
@@ -497,6 +513,7 @@ w.el.style.left=left+"px";w.el.style.top=top+"px";
 }
 function openWin(id){
 var w=WIN_BY_ID[id];if(!w)return;
+if(document.activeElement&&document.activeElement!==document.body&&!w.el.contains(document.activeElement))lastOpener=document.activeElement;
 var wasOpen=winState[id].open;
 winState[id].open=true;winState[id].min=false;
 w.el.classList.remove("minimising");
@@ -504,7 +521,7 @@ w.el.style.transform="";w.el.style.opacity="";
 w.el.classList.add("open");
 if(!wasOpen){w.el.classList.remove("opening");void w.el.offsetWidth;w.el.classList.add("opening");bounceDock(id)}
 clampWin(w);
-focusWin(id);
+focusWin(id,true);
 document.body.classList.add("app-open");
 if(id==="terminal")startTerminal();
 if(id==="resume"){var rf=$("#resume-frame");if(rf&&!rf.getAttribute("src"))rf.src=rf.dataset.src}
@@ -518,8 +535,8 @@ WIN_BY_ID[id].el.classList.remove("open","maxed");
 if(activeId===id){
 var rest=WINDOWS.filter(function(w){return winState[w.id].open&&!winState[w.id].min})
 .sort(function(a,b){return(+b.el.style.zIndex||0)-(+a.el.style.zIndex||0)});
-if(rest.length)focusWin(rest[0].id);
-else{activeId=null;$("#menu-appname").textContent="Finder";document.body.classList.remove("app-open")}
+if(rest.length)focusWin(rest[0].id,true);
+else{activeId=null;$("#menu-appname").textContent="Finder";document.body.classList.remove("app-open");refreshWindowTabbables();if(lastOpener&&document.contains(lastOpener))lastOpener.focus({preventScroll:true})}
 }
 clearHashIf(id==="tool"?currentToolId:id);
 updateDock();savePrefs();
@@ -534,13 +551,13 @@ if(dockItem){var dr=dockItem.getBoundingClientRect();dx=(dr.left+dr.width/2)-(r.
 w.el.classList.add("minimising");
 w.el.style.transform="translate("+dx+"px,"+dy+"px)scale(.08,.28)";
 w.el.style.opacity="0";
-winState[id].min=true;
+winState[id].min=true;refreshWindowTabbables();
 setTimeout(function(){
 if(winState[id].min){w.el.classList.remove("open","minimising");w.el.style.transform="";w.el.style.opacity=""}
 },430);
 var rest=WINDOWS.filter(function(x){return x.id!==id&&winState[x.id].open&&!winState[x.id].min})
 .sort(function(a,b){return(+b.el.style.zIndex||0)-(+a.el.style.zIndex||0)});
-if(rest.length)focusWin(rest[0].id);else{activeId=null;$("#menu-appname").textContent="Finder"}
+if(rest.length)focusWin(rest[0].id,true);else{activeId=null;$("#menu-appname").textContent="Finder";refreshWindowTabbables();if(lastOpener&&document.contains(lastOpener))lastOpener.focus({preventScroll:true})}
 updateDock();
 }
 function zoomWin(id){
@@ -680,7 +697,7 @@ item.style.margin="";
 });
 });
 var DESK=[
-{id:"finder",icon:"folder",label:"Tools(11)",size:62},
+{id:"finder",icon:"folder",label:"Tools ("+TOOLS.length+")",size:62},
 {id:"about",icon:"doc",label:"About Balaji.txt",size:52},
 {id:"notes",icon:"doc",label:"Story.pages",size:52},
 {id:"finder",icon:"hd",label:"Balaji HD",size:62}
@@ -690,12 +707,13 @@ DESK.forEach(function(d,i){
 var b=document.createElement("button");
 b.className="dicon";b.dataset.open=d.id;
 b.innerHTML=appIcon(d.icon,d.size)+"<span>"+esc(d.label)+"</span>";
-b.setAttribute("aria-label",d.label+" — double-click to open");
+b.setAttribute("aria-label",d.label+" — press Enter or double-click to open");
 b.addEventListener("click",function(){
 $$(".dicon").forEach(function(x){x.classList.remove("sel")});
 b.classList.add("sel");
 });
 b.addEventListener("dblclick",function(){openWin(d.id)});
+b.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openWin(d.id)}});
 deskEl.appendChild(b);
 });
 function istNow(){return new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Kolkata"}))}
@@ -705,17 +723,17 @@ var wday=new Intl.DateTimeFormat("en-IN",{weekday:"long"}).format(now);
 var day=new Intl.DateTimeFormat("en-IN",{day:"numeric"}).format(now);
 var mon=new Intl.DateTimeFormat("en-IN",{month:"long"}).format(now);
 $("#widgets").innerHTML=
-'<button class="widget" data-open="notes" style="text-align:left">'+
+'<button class="widget" data-open="notes" style="text-align: left">'+
 '<div class="wday">'+wday+'</div><div class="wdate">'+day+'</div>'+
 '<div class="wsub">'+mon+' · Mumbai</div></button>'+
-'<div class="widget"><h4>Now</h4><ul>'+
+'<div class="widget"><h2>Now</h2><ul>'+
 '<li class="done"><i></i><span>Ship 12 tools live</span></li>'+
 '<li><i></i><span>Jira Admin → ACP-120</span></li>'+
 '<li><i></i><span>Agile Coach ropes</span></li>'+
-'<li><i></i><span>Next squad:unblock it</span></li></ul>'+
-'<div class="whint">Currently researching:AI agents + vibe-coding workflows · streaming / creator culture. Drag the yellow sticky.</div></div>'+
-'<button class="widget metrics" data-open="notes" style="text-align:left"><h4>Last squad,in numbers</h4>'+
-'<div class="wmetric">68% → 88%+<small>sprint predictability,3 UK BFSI squads</small></div>'+
+'<li><i></i><span>Next squad: unblock it</span></li></ul>'+
+'<div class="whint">Currently researching: AI agents + vibe-coding workflows · streaming / creator culture. Drag the yellow sticky.</div></div>'+
+'<button class="widget metrics" data-open="notes" style="text-align: left"><h2>Last squad, in numbers</h2>'+
+'<div class="wmetric">68% → 88%+<small>sprint predictability, 3 UK BFSI squads</small></div>'+
 '<div class="wmetric" style="margin-top:8px">Impediments −40%<small>95%+ of blockers cleared inside 48 hours</small></div></button>';
 $$("#widgets [data-open]").forEach(function(b){b.addEventListener("click",function(){openWin(b.dataset.open)})});
 }
@@ -746,9 +764,9 @@ var dstr=new Intl.DateTimeFormat("en-IN",{day:"numeric",month:"long"}).format(no
 $("#ios-home").innerHTML=
 '<button class="ios-widget" data-ios-open="about"><img width="480" height="480" loading="lazy" decoding="async" src="'+IMG_PROFILE+'" alt="">'+
 '<span><span class="wday">'+wday+' '+dstr+'</span><h1>Balaji Palani</h1>'+
-'<p>Senior Scrum Master &amp;Agile Delivery Lead · Mumbai · 12 tools live</p></span></button>'+
-'<button class="ios-metrics" data-ios-open="notes"><h4>Last squad,in numbers</h4>'+
-'<span class="mrow"><span class="wmetric">68% → 88%+<small>sprint predictability,3 UK BFSI squads</small></span>'+
+'<p>Senior Scrum Master &amp; Agile Delivery Lead · Mumbai · 12 tools live</p></span></button>'+
+'<button class="ios-metrics" data-ios-open="notes"><h2>Last squad, in numbers</h2>'+
+'<span class="mrow"><span class="wmetric">68% → 88%+<small>sprint predictability, 3 UK BFSI squads</small></span>'+
 '<span class="wmetric">Impediments −40%<small>95%+ of blockers cleared inside 48 hours</small></span></span></button>'+
 '<div class="ios-grid">'+IOS_APPS.map(function(a){return iosAppBtn(a,60)}).join("")+'</div>'+
 '<div class="ios-spacer"></div>'+
@@ -792,10 +810,10 @@ $("#menu-clock").textContent=date.replace(/,/g,"")+" "+time;
 $("#ios-clock").textContent=new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"numeric",minute:"2-digit",hour12:true}).format(now).replace(/\s?[AaPp][Mm]\s*$/,"");
 }
 tickClock();setInterval(function(){tickClock();if($("#sleep").classList.contains("on"))updateLockClock()},10000);
-var finderView="grid",finderSide="tools",finderSel="specforge",finderQuery="";
-function repoLinkHTML(t,cls){return t.repo?'<a class="'+(cls||"btn secondary")+'" data-live href="'+t.repo+'" target="_blank" rel="noopener" aria-label="View '+esc(t.name)+' code on GitHub(opens in a new tab)">Code \u2197</a>':"";}
+var finderView="grid",finderSide="tools",finderSel="apex",finderQuery="";
+function repoLinkHTML(t,cls){return t.repo?'<a class="'+(cls||"btn secondary")+'" data-live href="'+t.repo+'" target="_blank" rel="noopener" aria-label="View '+esc(t.name)+' code on GitHub (opens in a new tab)">Code \u2197</a>':"";}
 function liveLinkHTML(t,cls){
-return t.live?'<a class="'+(cls||"live-link")+'" data-live href="'+t.live+'" target="_blank" rel="noopener" aria-label="Open '+esc(t.name)+' live app(opens in a new tab)">Open live app \u2197</a>':"";
+return t.live?'<a class="'+(cls||"live-link")+'" data-live href="'+t.live+'" target="_blank" rel="noopener" aria-label="Open '+esc(t.name)+' live app (opens in a new tab)">Open live app \u2197</a>':"";
 }
 function toolPreviewHTML(t){
 return(t.shot?'<img class="shot" width="1024" height="640" loading="lazy" decoding="async" src="'+thumbOf(t.shot,"-512")+'" srcset="'+shotSrcset(t.shot)+'" sizes="242px" alt="'+esc(t.name)+' screenshot">':'<div class="pic">'+appIcon(t.icon,96)+'</div>')+
@@ -807,7 +825,9 @@ return(t.shot?'<img class="shot" width="1024" height="640" loading="lazy" decodi
 function renderFinder(){
 var content=$("#finder-content"),preview=$("#finder-preview"),status=$("#finder-status");
 $$("#finder-sidebar .side-row").forEach(function(r){
-r.classList.toggle("on",r.dataset.fside===finderSide);
+var on=r.dataset.fside===finderSide;
+r.classList.toggle("on",on);
+if(on)r.setAttribute("aria-current","true");else r.removeAttribute("aria-current");
 });
 var titles={tools:"Applications",home:"balaji",hd:"Balaji HD",recents:"Recents",documents:"Documents",downloads:"Downloads"};
 setTitle("finder",titles[finderSide]||"Finder");
@@ -817,32 +837,32 @@ var list=TOOLS.filter(function(t){return!q||(t.name+" "+t.kind+" "+t.desc).toLow
 if(finderSide==="recents")list=list.slice().sort(function(a,b){return b.seq-a.seq}).slice(0,4);
 if(finderView==="grid"){
 content.innerHTML='<div class="filegrid">'+list.map(function(t){
-return '<div class="fileitem'+(t.id===finderSel?" sel":"")+'"><button class="filemain" data-tool="'+t.id+'">'+appIcon(t.icon,56)+
+return '<div class="fileitem'+(t.id===finderSel?" sel":"")+'"><button class="filemain" data-tool="'+t.id+'" aria-pressed="'+(t.id===finderSel)+'">'+appIcon(t.icon,56)+
 '<span class="fname-label">'+esc(t.name)+'</span><span class="kind">'+esc(t.kind)+'</span></button>'+(liveLinkHTML(t)||'<span class="live-slot" aria-hidden="true"></span>')+"</div>";
-}).join("")+(list.length?"":'<div class="spot-empty">No results for \u201C'+esc(finderQuery)+'\u201D</div>')+"</div>";
+}).join("")+(list.length?"":'<div class="spot-empty">No results for \u201C'+esc(finderQuery)+'\u201D<br><button class="btn secondary" data-clear-finder style="margin-top:12px">Clear search</button></div>')+"</div>";
 }else{
 content.innerHTML='<table class="listview tools-list"><tr><th>Name</th><th>Shipped</th><th>Kind</th><th>Live</th></tr>'+
 list.map(function(t,i){
-return '<tr class="row'+(t.id===finderSel?" sel":"")+'" data-tool="'+t.id+'"><td><span class="fname">'+appIcon(t.icon,20)+'<span class="fname-text">'+esc(t.name)+"</span>"+
-'</span></td><td class="dim">'+esc(t.shipped)+'</td><td class="dim">'+esc(t.kind)+'</td><td>'+(liveLinkHTML(t)||'<span class="dim">—</span>')+"</td></tr>";
-}).join("")+"</table>";
+return '<tr class="row'+(t.id===finderSel?" sel":"")+'"><td><button class="row-btn" data-tool="'+t.id+'" aria-pressed="'+(t.id===finderSel)+'"><span class="fname">'+appIcon(t.icon,20)+'<span class="fname-text">'+esc(t.name)+"</span>"+
+'</span></button></td><td class="dim">'+esc(t.shipped)+'</td><td class="dim">'+esc(t.kind)+'</td><td>'+(liveLinkHTML(t)||'<span class="dim">—</span>')+"</td></tr>";
+}).join("")+(list.length?"":'<tr><td colspan="4"><div class="spot-empty">No results for \u201C'+esc(finderQuery)+'\u201D<br><button class="btn secondary" data-clear-finder style="margin-top:12px">Clear search</button></div></td></tr>')+"</table>";
 }
 if(!list.some(function(t){return t.id===finderSel}))finderSel=list.length?list[0].id:null;
 $$("#finder-content [data-tool]").forEach(function(el){el.closest(".fileitem,tr").classList.toggle("sel",el.dataset.tool===finderSel)});
 var sel=finderSel?TOOLS_BY_ID[finderSel]:null;
 preview.style.display="";
 preview.innerHTML=sel?toolPreviewHTML(sel):'<div class="spot-empty">No tool selected</div>';
-status.textContent=list.length+" item"+(list.length===1?"":"s")+",12 of 12 tools live";
+status.textContent=finderSide==="recents"?list.length+" recent · "+TOOLS.length+" tools live":list.length+" item"+(list.length===1?"":"s")+", "+TOOLS.length+" of "+TOOLS.length+" tools live";
 }else{
 var files={
-home:[["About Balaji.txt","doc","about","Text document"],["Story.pages","doc","notes","Pages document"],["Tools","folder","finder","Folder · 11 items"],["Off Duty","folder","photos","Folder · 11 items"],["beats + old school","doc","music","Playlist"],["Following","doc","twitch","Twitch list"],["Kind Words","folder","messages","Folder · 2 items"],[".board-was-here.txt","doc","stickies","Hidden file"]],
+home:[["About Balaji.txt","doc","about","Text document"],["Story.pages","doc","notes","Pages document"],["Tools","folder","finder","Folder · "+TOOLS.length+" items"],["Off Duty","folder","photos","Folder · "+PHOTOS.length+" items"],["beats + old school","doc","music","Playlist"],["Following","doc","twitch","Twitch list"],["Kind Words","folder","messages","Folder · 2 items"],[".board-was-here.txt","doc","stickies","Hidden file"]],
 documents:[["Story.pages","doc","notes","Pages document"],["Sprint checkpoints.md","doc","notes","Markdown"],["WIP limits — notes.txt","doc","notes","Text document"]],
-downloads:[["Balaji_Palani_Resume.pdf","doc","https://layyzee.github.io/resume.html","PDF document · contact blurred"],["ACP-120 study plan.txt","doc","notes","Text document"],["Jira admin cheatsheet.txt","doc","settings","Text document"]]
+downloads:[["Balaji_Palani_Resume.html","doc","https://layyzee.github.io/resume.html","Web résumé · contact blurred"],["ACP-120 study plan.txt","doc","notes","Text document"],["Jira admin cheatsheet.txt","doc","settings","Text document"]]
 }[finderSide==="hd"?"home":finderSide]||[];
 content.innerHTML='<table class="listview files-list"><tr><th>Name</th><th>Date Modified</th><th>Kind</th></tr>'+
 files.map(function(f){
-return '<tr class="row" data-open="'+f[2]+'"><td><span class="fname">'+appIcon(f[1],20)+'<span class="fname-text">'+esc(f[0])+"</span>"+
-'</span></td><td class="dim">28 Dec 2026</td><td class="dim">'+esc(f[3])+"</td></tr>";
+return '<tr class="row"><td><button class="row-btn" data-open="'+f[2]+'"><span class="fname">'+appIcon(f[1],20)+'<span class="fname-text">'+esc(f[0])+"</span>"+
+'</span></button></td><td class="dim">28 Dec 2026</td><td class="dim">'+esc(f[3])+"</td></tr>";
 }).join("")+"</table>";
 preview.style.display="none";
 status.textContent=files.length+" items";
@@ -858,6 +878,8 @@ el.addEventListener("dblclick",function(e){e.stopPropagation()});
 $$("#finder-content [data-open]").forEach(function(el){
 el.addEventListener("click",function(){if(el.dataset.open.indexOf("http")===0)window.open(el.dataset.open,"_blank","noopener");else openWin(el.dataset.open)});
 });
+var clearBtn=$("#finder-content [data-clear-finder]");
+if(clearBtn)clearBtn.addEventListener("click",function(){finderQuery="";$("#finder-search").value="";renderFinder();$("#finder-search").focus()});
 var openBtn=$("#finder-preview [data-tool-open]");
 if(openBtn)openBtn.addEventListener("click",function(){openTool(openBtn.dataset.toolOpen)});
 }
@@ -867,7 +889,7 @@ r.addEventListener("click",function(){finderSide=r.dataset.fside;renderFinder()}
 $$("[data-fview]").forEach(function(b){
 b.addEventListener("click",function(){
 finderView=b.dataset.fview;
-$$("[data-fview]").forEach(function(x){x.classList.toggle("on",x===b)});
+$$("[data-fview]").forEach(function(x){x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});
 renderFinder();
 });
 });
@@ -878,8 +900,8 @@ currentToolId=id;
 setTitle("tool",t.name);
 WIN_BY_ID.tool.app=t.name;
 $("#tool-detail-page").innerHTML=
-(t.shot?'<div class="hero" style="height:auto"><img width="1024" height="640" loading="lazy" decoding="async" src="'+t.shot+'" srcset="'+shotSrcset(t.shot)+'" sizes="(max-width:760px)92vw,820px" alt="'+esc(t.name)+' screenshot" style="height:auto"></div>'
-:'<div class="hero" style="background:linear-gradient(145deg,'+t.grad[0]+","+t.grad[1]+');height:190px">'+appIcon(t.icon,104)+"</div>")+
+(t.shot?'<div class="hero" style="height: auto"><img width="1024" height="640" loading="lazy" decoding="async" src="'+t.shot+'" srcset="'+shotSrcset(t.shot)+'" sizes="(max-width:760px)92vw, 820px" alt="'+esc(t.name)+' screenshot" style="height: auto"></div>'
+:'<div class="hero" style="background: linear-gradient (145deg,'+t.grad[0]+","+t.grad[1]+');height:190px">'+appIcon(t.icon,104)+"</div>")+
 "<h2>"+esc(t.name)+'</h2><div class="when">'+esc(t.kind)+(t.featured?" · Featured":"")+" · "+esc(t.status)+"</div>"+
 "<p>"+esc(t.desc)+"</p>"+
 '<p class="btnrow">'+liveLinkHTML(t,"btn")+repoLinkHTML(t)+'<button class="btn secondary" data-open="finder">Back to Applications</button></p>'+
@@ -951,7 +973,7 @@ $("#photos-back").disabled=!photoSel;
 if(!photoSel){
 setTitle("photos","Library");
 content.innerHTML='<div class="photo-grid">'+PHOTOS.map(function(p){
-var inner=p.img?'<img loading="lazy" decoding="async" src="'+photoThumb(p.img)+'" srcset="'+photoSrcset(p.img)+'" sizes="(max-width:760px)33vw,220px" alt="'+esc(p.alt||p.title)+(p.credit?" — "+esc(p.credit):"")+'">'
+var inner=p.img?'<img loading="lazy" decoding="async" src="'+photoThumb(p.img)+'" srcset="'+photoSrcset(p.img)+'" sizes="(max-width:760px)33vw, 220px" alt="'+esc(p.alt||p.title)+(p.credit?" — "+esc(p.credit):"")+'">'
 :'<span class="scene" style="background:'+p.bg+'">'+glyph(p.glyph,54,1.35)+"</span>";
 return '<button class="photo-tile" data-photo-open="'+p.id+'" aria-label="'+esc(p.title)+'">'+inner+'<span class="cap">'+esc(p.title)+(p.credit?'<small>'+esc(p.credit)+"</small>":"")+"</span></button>";
 }).join("")+"</div>";
@@ -963,7 +985,7 @@ b.addEventListener("click",function(){photoSel=b.dataset.photoOpen;renderPhotos(
 var p=PHOTOS.filter(function(x){return x.id===photoSel})[0];
 setTitle("photos",p.title);
 content.innerHTML='<div class="photo-detail">'+
-(p.img?'<div class="hero"><img loading="lazy" decoding="async" src="'+p.img+'" srcset="'+photoSrcset(p.img)+'" sizes="(max-width:760px)92vw,760px" alt="'+esc(p.alt||p.title)+(p.credit?" — "+esc(p.credit):"")+'"></div>'+(p.credit?'<div class="photo-credit">'+esc(p.credit)+"</div>":"")
+(p.img?'<div class="hero"><img loading="lazy" decoding="async" src="'+p.img+'" srcset="'+photoSrcset(p.img)+'" sizes="(max-width:760px)92vw, 760px" alt="'+esc(p.alt||p.title)+(p.credit?" — "+esc(p.credit):"")+'"></div>'+(p.credit?'<div class="photo-credit">'+esc(p.credit)+"</div>":"")
 :'<div class="hero" style="background:'+p.bg+'">'+glyph(p.glyph,84,1.15)+"</div>")+
 "<h2>"+esc(p.title)+'</h2><div class="when">'+esc(p.when)+"</div>"+p.body+"</div>";
 $("#photos-status").textContent=p.when;
@@ -978,24 +1000,24 @@ r.addEventListener("click",function(){photoSel=null;renderPhotos()});
 $("#photos-back").addEventListener("click",function(){photoSel=null;renderPhotos()});
 renderPhotos();
 var PLAYLISTS={
-beats:{title:"beats + old school",sub:"Making beats,then studying the masters. Some nights in that order,some nights reversed.",art:"linear-gradient(145deg,#2b0714,#a4133c 55%,#fa2d48)",
+beats:{title:"beats + old school",sub:"Making beats, then studying the masters. Some nights in that order, some nights reversed.",art:"linear-gradient (145deg,#2b0714,#a4133c 55%,#fa2d48)",
 tracks:[
-["Loop until it knocks","Making beats · drums first,ego second",88,55],
-["Old school,drums first","Hip hop rotation · no skips allowed",92,49],
+["Loop until it knocks","Making beats · drums first, ego second",88,55],
+["Old school, drums first","Hip hop rotation · no skips allowed",92,49],
 ["Study the masters","Then steal like a student",85,58.27],
-["Documentary score energy","Real people,real mess",80,43.65]]},
-underground:{title:"SoundCloud underground",sub:"Rappers with 400 plays and more hunger than the charts. Digging,not scrolling.",art:"linear-gradient(145deg,#101010,#3a3a3c 55%,#8e8e93)",
+["Documentary score energy","Real people, real mess",80,43.65]]},
+underground:{title:"SoundCloud underground",sub:"Rappers with 400 plays and more hunger than the charts. Digging, not scrolling.",art:"linear-gradient (145deg,#101010,#3a3a3c 55%,#8e8e93)",
 tracks:[
-["400 plays,all hunger","SoundCloud digging",90,51.91],
-["No label,no problem","Underground rotation",94,55],
+["400 plays, all hunger","SoundCloud digging",90,51.91],
+["No label, no problem","Underground rotation",94,55],
 ["Rent-is-due energy","Verses over everything",87,46.25],
-["Found it before the algorithm","Backlog refinement,better drums",83,49]]},
-loops:{title:"loop folder(mine)",sub:"Unfinished on purpose. A loop is done when it knocks,not when it's long.",art:"linear-gradient(145deg,#17082e,#6441a5 55%,#bf5af2)",
+["Found it before the algorithm","Backlog refinement, better drums",83,49]]},
+loops:{title:"loop folder (mine)",sub:"Unfinished on purpose. A loop is done when it knocks, not when it's long.",art:"linear-gradient (145deg,#17082e,#6441a5 55%,#bf5af2)",
 tracks:[
-["loop_07_final_FINAL","Mine · the name is a lie,there are more",88,55],
-["Knock test","If the head doesn't move,delete it",91,58.27],
+["loop_07_final_FINAL","Mine · the name is a lie, there are more",88,55],
+["Knock test","If the head doesn't move, delete it",91,58.27],
 ["1am in Dombivli","Neighbours have been notified",84,43.65],
-["Standup at 10,loop at 9:58","Priorities",89,51.91]]}
+["Standup at 10, loop at 9:58","Priorities",89,51.91]]}
 };
 var curPlaylist="beats",curTrackIdx=0,playing=false;
 var actx=null,masterGain=null,noiseBuf=null,seqTimer=0,seqStep=0,nextNoteTime=0;
@@ -1065,16 +1087,16 @@ $("#music-content").innerHTML=
 '<div class="music-head"><div class="music-art" style="background:'+pl.art+'">'+glyph("music",58,1.5)+"</div>"+
 '<div><div class="kick">Playlist</div><h2>'+esc(pl.title)+"</h2><p>"+esc(pl.sub)+"</p>"+
 '<div class="music-actions"><button class="play-btn" id="music-play" aria-label="'+(playing?"Pause":"Play")+'">'+glyph(playing?"pause":"play",20)+"</button>"+
-"<span style=\"font-size:12.5px;color:var(--text2)\">"+pl.tracks.length+" loops · generated live,no samples harmed</span></div></div></div>"+
+"<span style=\"font-size:12.5px; color: var(--text2)\">"+pl.tracks.length+" loops · generated live, no samples harmed</span></div></div></div>"+
 '<div class="tracks'+(playing?" playing":"")+'">'+pl.tracks.map(function(t,i){
 return '<button class="track'+(i===curTrackIdx?" on":"")+'" data-track="'+i+'"><span class="no">'+(i+1)+'</span>'+
 '<span class="tm"><b>'+esc(t[0])+"</b><span>"+esc(t[1])+"</span></span>"+
 (i===curTrackIdx?'<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>':"")+
 '<span class="bpm">'+t[2]+" BPM</span></button>";
 }).join("")+"</div>"+
-'<div class="nowbar"><button class="play-btn" id="music-play2" style="width:34px;height:34px" aria-label="'+(playing?"Pause":"Play")+'">'+glyph(playing?"pause":"play",16)+"</button>"+
+'<div class="nowbar"><button class="play-btn" id="music-play2" style="width:34px; height:34px" aria-label="'+(playing?"Pause":"Play")+'">'+glyph(playing?"pause":"play",16)+"</button>"+
 "<b>"+esc(tr[0])+"</b><span>"+(playing?"looping":"paused")+" · "+tr[2]+" BPM</span></div>";
-$("#music-status").textContent=(playing?"Now looping:":"Paused:")+tr[0]+" · "+pl.title;
+$("#music-status").textContent=(playing?"Now looping: ":"Paused: ")+tr[0]+" · "+pl.title;
 function toggle(){setPlaying(!playing)}
 $("#music-play").addEventListener("click",toggle);
 $("#music-play2").addEventListener("click",toggle);
@@ -1097,25 +1119,25 @@ renderMusic();
 });
 renderMusic();
 var CHANNELS=[
-{id:"max",name:"PlaqueBoyMax",init:"P",color:"#9146ff",grad:"linear-gradient(140deg,#17082e,#6441a5 58%,#9146ff)",
-line:"Chaos,but make it a format.",
+{id:"max",name:"PlaqueBoyMax",init:"P",color:"#9146ff",grad:"linear-gradient (140deg,#17082e,#6441a5 58%,#9146ff)",
+line:"Chaos, but make it a format.",
 copy:"The main event in my rotation. Unpredictable in a way no sprint plan survives — and somehow that\u2019s the format working as intended."},
-{id:"faze",name:"FaZe",init:"F",color:"#e91916",grad:"linear-gradient(140deg,#1c0505,#7a0d0d 58%,#e91916)",
+{id:"faze",name:"FaZe",init:"F",color:"#e91916",grad:"linear-gradient (140deg,#1c0505,#7a0d0d 58%,#e91916)",
 line:"The crew-energy blueprint.",
 copy:"Crew energy at scale — a group that turned hanging out into a content engine. My squads could learn things here. They will not be told which things."},
-{id:"amp",name:"AMP",init:"A",color:"#0e9594",grad:"linear-gradient(140deg,#04211f,#0b5f5e 58%,#0e9594)",
+{id:"amp",name:"AMP",init:"A",color:"#0e9594",grad:"linear-gradient (140deg,#04211f,#0b5f5e 58%,#0e9594)",
 line:"Group chemistry as content.",
-copy:"Everyone has a role,nobody reads the agenda,it ships anyway. Familiar,honestly. The retro would be incredible."},
-{id:"core",name:"CORE",init:"C",color:"#d97706",grad:"linear-gradient(140deg,#211203,#8a4d08 58%,#d97706)",
-line:"In the rotation,staying there.",
-copy:"The following list is short on purpose — same rule as a backlog:if everything is priority,nothing is."}
+copy:"Everyone has a role, nobody reads the agenda, it ships anyway. Familiar, honestly. The retro would be incredible."},
+{id:"core",name:"CORE",init:"C",color:"#d97706",grad:"linear-gradient (140deg,#211203,#8a4d08 58%,#d97706)",
+line:"In the rotation, staying there.",
+copy:"The following list is short on purpose — same rule as a backlog: if everything is priority, nothing is."}
 ];
 var channelSel="max";
 function renderTwitch(){
 var c=CHANNELS.filter(function(x){return x.id===channelSel})[0];
 $("#tw-side-list").innerHTML=CHANNELS.map(function(x){
 return '<button class="side-row'+(x.id===channelSel?" on":"")+'" data-channel="'+x.id+'">'+
-'<span class="sic"><span style="width:20px;height:20px;border-radius:50%;background:'+x.color+';color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700">'+x.init+"</span></span>"+
+'<span class="sic"><span style="width:20px; height:20px; border-radius:50%; background:'+x.color+';color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700">'+x.init+"</span></span>"+
 '<span class="side-label">'+esc(x.name)+"</span></button>";
 }).join("");
 $("#tw-main").innerHTML=
@@ -1123,7 +1145,7 @@ $("#tw-main").innerHTML=
 '<button class="tw-play" id="tw-play" aria-label="About this channel">'+glyph("play",26)+"</button>"+
 '<div class="tw-meta"><span class="follow-pill">Following</span><b>'+esc(c.name)+"</b><span>"+esc(c.line)+"</span></div></div>"+
 '<p class="tw-copy">'+esc(c.copy)+"</p>"+
-'<p class="tw-copy">I watch<b>PlaqueBoyMax,FaZe,AMP and CORE</b>the way other people watch sport. Chat moves faster than any standup I\u2019ve run and the content still ships daily. There\u2019s a delivery lesson in there — I choose to ignore it at 1am.</p>'+
+'<p class="tw-copy">I watch <b>PlaqueBoyMax, FaZe, AMP and CORE</b> the way other people watch sport. Chat moves faster than any standup I\u2019ve run and the content still ships daily. There\u2019s a delivery lesson in there — I choose to ignore it at 1am.</p>'+
 '<div class="tw-grid">'+CHANNELS.map(function(x){
 return '<button class="tw-card'+(x.id===channelSel?" on":"")+'" data-channel="'+x.id+'">'+
 '<span class="face" style="background:'+x.color+'">'+x.init+"</span><b>"+esc(x.name)+"</b><span>"+esc(x.line)+"</span></button>";
@@ -1137,10 +1159,10 @@ toast("No fake stream here — this is the following list. The real thing lives 
 }
 renderTwitch();
 var MSGS={
-john:{name:"John Waterhouse",role:"Head of Development,Mutual Vision · Feb 2026",color:"#0a84ff",initials:"JW",
-text:"He brought a deep,practical understanding of agile that is genuinely rare. He assessed each team's maturity,clearly presenting where they were and how he'd support them,then executed on his plan."},
-jamie:{name:"Jamie Kirk",role:"Lead Product Manager,Singlify · Mar 2026",color:"#bf5af2",initials:"JK",
-text:"He facilitated Scrum events in a way that kept them focused and engaging,brought real clarity through strong documentation and stakeholder communication… the best Scrum Master I've worked with."}
+john:{name:"John Waterhouse",role:"Head of Development, Mutual Vision · Feb 2026",color:"#0a84ff",initials:"JW",
+text:"He brought a deep, practical understanding of agile that is genuinely rare. He assessed each team's maturity, clearly presenting where they were and how he'd support them, then executed on his plan."},
+jamie:{name:"Jamie Kirk",role:"Lead Product Manager, Singlify · Mar 2026",color:"#bf5af2",initials:"JK",
+text:"He facilitated Scrum events in a way that kept them focused and engaging, brought real clarity through strong documentation and stakeholder communication… the best Scrum Master I've worked with."}
 };
 function renderMsg(id){
 var m=MSGS[id];
@@ -1161,16 +1183,17 @@ $("#trash-content").innerHTML=trashFull
 TRASH_ITEMS.map(function(t,i){
 return '<tr class="row" data-trash="'+i+'" tabindex="0"><td><span class="fname">'+appIcon("doc",20)+'<span class="fname-text">'+esc(t[0])+"</span>"+'</span></td><td class="dim">'+esc(t[1])+'</td><td class="size">'+esc(t[2])+"</td></tr>";
 }).join("")+"</table>"
-:'<div class="spot-empty" style="padding-top:70px">Trash is empty.<br><span style="font-size:12.5px">Unlike my backlog,which I keep ruthlessly prioritised.</span></div>';
-$("#trash-status").textContent=trashFull?TRASH_ITEMS.length+" items · click one,go on":"0 items";
+:'<div class="spot-empty" style="padding-top:70px">Trash is empty.<br><span style="font-size:12.5px">Unlike my backlog, which I keep ruthlessly prioritised.</span></div>';
+$("#trash-status").textContent=trashFull?TRASH_ITEMS.length+" items · click one, go on":"0 items";
 $$("#trash-content [data-trash]").forEach(function(row){
+row.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();row.click()}});
 row.addEventListener("click",function(){
 var jokes=[
 "45 minutes. The standup had one blocker and eleven opinions about it.",
-"Recurring,obviously. It even had its own pre-meeting.",
+"Recurring, obviously. It even had its own pre-meeting.",
 "\u201CQuick sync\u201D is never quick and rarely a sync.",
-"Velocity is a forecasting tool,not a report card. Burned with intent.",
-"We did not,in fact,fix it in the retro."
+"Velocity is a forecasting tool, not a report card. Burned with intent.",
+"We did not, in fact, fix it in the retro."
 ];
 toast(jokes[+row.dataset.trash]||"Gone for a reason.");
 foundEgg("trash");
@@ -1182,7 +1205,7 @@ $("#trash-empty").addEventListener("click",function(){trashFull=!trashFull;rende
 renderTrash();
 var EMAIL="balajinia@gmail.com";
 function copyEmail(){
-function done(){toast(EMAIL+" copied. Go on,say hi.")}
+function done(){toast(EMAIL+" copied. Go on, say hi.")}
 function fallback(){
 var ta=document.createElement("textarea");
 ta.value=EMAIL;ta.style.position="fixed";ta.style.opacity="0";
@@ -1211,12 +1234,12 @@ out.innerHTML+=html+"\n";
 var body=$("#term-body");body.scrollTop=body.scrollHeight;
 }
 function termPromptEcho(cmd){
-termPrint('<span class="host">balaji@Balajis-MacBook-Pro</span><span class="path">~</span>% '+esc(cmd));
+termPrint('<span class="host">balaji@Balajis-MacBook-Pro</span><span class="path">~</span>%  '+esc(cmd));
 }
 var TERM_INTRO=[
-["whoami","balaji_palani — senior scrum master & agile delivery lead,ex-react/aws dev"],
-["uptime","7.5+ years in IT · 4.5+ years unblocking squads · load average:calm"],
-["ls Applications | wc -l","11"],
+["whoami","balaji_palani — senior scrum master & agile delivery lead, ex-react/aws dev"],
+["uptime","7.5+ years in IT · 4.5+ years unblocking squads · load average: calm"],
+["ls Applications | wc -l",String(TOOLS.length)],
 ["cat now.txt","building tools · jira admin → ACP-120 · agile coach ropes"],
 ["echo $STATUS",'<span class="ok">available immediately — 0 days notice</span>']
 ];
@@ -1225,7 +1248,7 @@ var input=$("#term-input");
 setTimeout(function(){if(!isMobile())input.focus()},60);
 if(termStarted)return;
 termStarted=true;
-termPrint('<span class="dim">Last login:'+new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date())+" IST on ttys000</span>");
+termPrint('<span class="dim">Last login: '+new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date())+" IST on ttys000</span>");
 var reduced=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
 if(reduced){
 TERM_INTRO.forEach(function(pair){termPromptEcho(pair[0]);termPrint(pair[1])});
@@ -1237,7 +1260,7 @@ var i=0;
 if(i>=TERM_INTRO.length){termPrint('<span class="dim">Type "help" for commands.</span>');return}
 var pair=TERM_INTRO[i++],typed=0;
 var line=document.createElement("div");
-line.innerHTML='<span class="host">balaji@Balajis-MacBook-Pro</span><span class="path">~</span>%<span class="typing"></span>';
+line.innerHTML='<span class="host">balaji@Balajis-MacBook-Pro</span><span class="path">~</span>% <span class="typing"></span>';
 $("#term-out").appendChild(line);
 var span=line.querySelector(".typing");
 var iv=setInterval(function(){
@@ -1259,33 +1282,33 @@ if(!raw)return;
 var parts=raw.split(/\s+/),cmd=parts[0].toLowerCase(),arg=parts.slice(1).join(" ").toLowerCase();
 var openMap={finder:"finder",files:"finder",tools:"finder",applications:"finder",about:"about",notes:"notes",story:"notes",settings:"settings",skills:"settings",photos:"photos",music:"music",twitch:"twitch",messages:"messages",mail:"mail",trash:"trash",terminal:"terminal",stickies:"stickies"};
 if(cmd==="help"){
-termPrint("Commands:about · tools · skills · story · contact · email · offduty · whoami · date · open &lt;app&gt;· clear");
-termPrint('<span class="dim">Apps:finder,about,notes,stickies,settings,photos,music,twitch,messages,mail,trash</span>');
+termPrint("Commands: about · tools · skills · story · contact · email · offduty · whoami · date · open &lt; app&gt; · clear");
+termPrint('<span class="dim">Apps: finder, about, notes, stickies, settings, photos, music, twitch, messages, mail, trash</span>');
 }else if(cmd==="about"||cmd==="whoami"){
-termPrint("Balaji Palani — Senior Scrum Master & Agile Delivery Lead,Mumbai.");
-termPrint("7.5+ years in IT,4.5+ as Scrum Master. CSM® · SAFe® 6 SSM. Ex-React/AWS.");
+termPrint("Balaji Palani — Senior Scrum Master & Agile Delivery Lead, Mumbai.");
+termPrint("7.5+ years in IT, 4.5+ as Scrum Master. CSM® · SAFe® 6 SSM. Ex-React/AWS.");
 termPrint("Predictability 68% → 88%+ · impediments −40% · 3 squads / 25+ engineers.");
 }else if(cmd==="tools"||cmd==="ls"){
-TOOLS.forEach(function(t){termPrint(" "+esc(t.name)+" — "+esc(t.kind)+(t.live?' ·<a href="'+t.live+'" target="_blank" rel="noopener">'+t.live.replace("https://","")+"</a>":""))});
-termPrint('<span class="dim">12 tools,all 12 live. Opening Applications…</span>');
+TOOLS.forEach(function(t){termPrint(" "+esc(t.name)+" — "+esc(t.kind)+(t.live?' · <a href="'+t.live+'" target="_blank" rel="noopener">'+t.live.replace("https://","")+"</a>":""))});
+termPrint('<span class="dim">12 tools, all 12 live. Opening Applications…</span>');
 setTimeout(function(){openWin("finder")},450);
 }else if(cmd==="skills"){
-termPrint("CSM® · SAFe® 6 SSM · flow metrics & WIP limits · Jira admin(ACP-120 track)");
+termPrint("CSM® · SAFe® 6 SSM · flow metrics & WIP limits · Jira admin (ACP-120 track)");
 termPrint("Confluence · Miro · FigJam · Azure DevOps · Power BI · React · AWS");
 }else if(cmd==="story"){
-termPrint("MITS Global(UK BFSI)→ Verizon ART → CDP360 → Azure Soft. Opening Notes…");
+termPrint("MITS Global (UK BFSI)→ Verizon ART → CDP360 → Azure Soft. Opening Notes…");
 setTimeout(function(){openWin("notes")},450);
 }else if(cmd==="contact"){
-termPrint("Email:balajinia@gmail.com");
-termPrint("LinkedIn:https://www.linkedin.com/in/balajipalani92");
-termPrint("GitHub:https://github.com/layyzee");
-termPrint("Live site:https://layyzee.github.io/ · Mumbai · 0 days' notice");
+termPrint("Email: balajinia@gmail.com");
+termPrint("LinkedIn: https://www.linkedin.com/in/balajipalani92");
+termPrint("GitHub: https://github.com/layyzee");
+termPrint("Live site: https://layyzee.github.io/ · Mumbai · 0 days' notice");
 }else if(cmd==="email"){
 termPrint("balajinia@gmail.com — copying it for you.");
 copyEmail();
 }else if(cmd==="offduty"||cmd==="off-duty"){
-termPrint("vibe coding · PS5 + BGMI · movies,all kinds · documentaries · making beats");
-termPrint("old-school hip hop · SoundCloud underground · Twitch:PlaqueBoyMax,FaZe,AMP,CORE");
+termPrint("vibe coding · PS5 + BGMI · movies, all kinds · documentaries · making beats");
+termPrint("old-school hip hop · SoundCloud underground · Twitch: PlaqueBoyMax, FaZe, AMP, CORE");
 termPrint('<span class="dim">Opening Photos — the off-duty shelf…</span>');
 setTimeout(function(){openWin("photos")},450);
 }else if(cmd==="date"){
@@ -1294,19 +1317,19 @@ termPrint(new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",weekday:"shor
 $("#term-out").innerHTML="";
 }else if(cmd==="open"){
 if(openMap[arg]){termPrint("Opening "+arg+"…");setTimeout(function(){openWin(openMap[arg])},350)}
-else termPrint("open:no such app:"+esc(arg||"(nothing)")+' — try "help"');
+else termPrint("open: no such app: "+esc(arg||"(nothing)")+' — try "help"');
 }else if(cmd==="sticky"||cmd==="stickies"||cmd==="board"){
 termPrint("The board lives on. Opening Stickies…");
 foundEgg("terminal");
 setTimeout(function(){openWin("stickies")},400);
 }else if(cmd==="eggs"){
-termPrint("Eggs found:"+eggsFound.size+" of 4. Hints live on a yellow sticky,in the Trash,in a hidden file,and in an old cheat code.");
+termPrint("Eggs found: "+eggsFound.size+" of 4. Hints live on a yellow sticky, in the Trash, in a hidden file, and in an old cheat code.");
 }else if(cmd==="sudo"){
 termPrint("balaji is not in the sudoers file. This incident will be raised in the retro.");
 }else if(cmd==="exit"){
 termPrint("logout");setTimeout(function(){closeWin("terminal")},400);
 }else{
-termPrint("zsh:command not found:"+esc(cmd)+' — try "help"');
+termPrint("zsh: command not found: "+esc(cmd)+' — try "help"');
 }
 var body=$("#term-body");body.scrollTop=body.scrollHeight;
 });
@@ -1326,7 +1349,7 @@ function toggleDark(force){
 var on=typeof force==="boolean"?force:!document.body.classList.contains("dark");
 document.body.classList.toggle("dark",on);
 var tile=$('[data-cc="dark"]');
-if(tile){tile.classList.toggle("on",on);tile.querySelector("span span").textContent=on?"On":"Off"}
+if(tile){tile.classList.toggle("on",on);tile.setAttribute("aria-pressed",on);tile.querySelector("span span").textContent=on?"On":"Off"}
 savePrefs();
 }
 var ACTIONS={
@@ -1341,8 +1364,8 @@ close:function(){if(activeId)closeWin(activeId)},
 hide:function(){if(activeId)minimiseWin(activeId)},
 quit:function(){if(activeId)closeWin(activeId)},
 sayhi:function(){openWin("mail")},
-viewgrid:function(){finderView="grid";$$("[data-fview]").forEach(function(x){x.classList.toggle("on",x.dataset.fview==="grid")});renderFinder();openWin("finder")},
-viewlist:function(){finderView="list";$$("[data-fview]").forEach(function(x){x.classList.toggle("on",x.dataset.fview==="list")});renderFinder();openWin("finder")},
+viewgrid:function(){finderView="grid";$$("[data-fview]").forEach(function(x){x.classList.toggle("on",x.dataset.fview==="grid");x.setAttribute("aria-pressed",x.dataset.fview==="grid")});renderFinder();openWin("finder")},
+viewlist:function(){finderView="list";$$("[data-fview]").forEach(function(x){x.classList.toggle("on",x.dataset.fview==="list");x.setAttribute("aria-pressed",x.dataset.fview==="list")});renderFinder();openWin("finder")},
 wallpaper:changeWallpaper,
 dark:function(){toggleDark()},
 fullscreen:function(){if(activeId)zoomWin(activeId)},
@@ -1399,28 +1422,45 @@ if(name==="help")return[
 ["Spotlight Search","⌘K","shortcuts"]];
 return[];
 }
-var openMenu=null;
-function hideMenus(){
-openMenu=null;
+var openMenu=null,menuOpener=null;
+function hideMenus(restore){
+var was=openMenu;openMenu=null;
 $("#menus").innerHTML="";
-$$("#menubar .mitem").forEach(function(b){b.classList.remove("open")});
+$$("#menubar .mitem").forEach(function(b){b.classList.remove("open");b.setAttribute("aria-expanded","false")});
+if(restore&&was&&menuOpener&&document.contains(menuOpener))menuOpener.focus({preventScroll:true});
 }
 function showMenu(btn){
 var name=btn.dataset.menu;
 if(openMenu===name){hideMenus();return}
 hideMenus();hideCC();
-openMenu=name;
-btn.classList.add("open");
+openMenu=name;menuOpener=btn;
+btn.classList.add("open");btn.setAttribute("aria-expanded","true");
 var dd=document.createElement("div");
-dd.className="dropdown show";
+dd.className="dropdown show";dd.setAttribute("role","menu");dd.setAttribute("aria-label",btn.textContent.trim()+" menu");
 dd.style.left=Math.max(6,btn.getBoundingClientRect().left-4)+"px";
 dd.innerHTML=menuItems(name).map(function(item){
 if(item[0]==="-")return "<hr>";
-return '<button data-menu-act="'+(item[2]||"")+'"'+(item[3]?" disabled":"")+'>'+
+return '<button role="menuitem" data-menu-act="'+(item[2]||"")+'"'+(item[3]?" disabled":"")+'>'+
 '<span>'+(item[4]?'<span class="check">✓</span>':"")+esc(item[0])+'</span>'+
 (item[1]?'<span class="sc">'+item[1]+"</span>":"")+"</button>";
 }).join("");
 $("#menus").appendChild(dd);
+var menuBtns=$$("button[data-menu-act]:not(:disabled)",dd);
+dd.addEventListener("keydown",function(e){
+var idx=menuBtns.indexOf(document.activeElement);
+if(e.key==="ArrowDown"){e.preventDefault();menuBtns[(idx+1)%menuBtns.length].focus()}
+else if(e.key==="ArrowUp"){e.preventDefault();menuBtns[(idx-1+menuBtns.length)%menuBtns.length].focus()}
+else if(e.key==="Home"){e.preventDefault();menuBtns[0].focus()}
+else if(e.key==="End"){e.preventDefault();menuBtns[menuBtns.length-1].focus()}
+else if(e.key==="Escape"){e.preventDefault();hideMenus(true)}
+else if(e.key==="Tab"){hideMenus(true)}
+else if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+e.preventDefault();
+var items=$$("#menubar .mitem"),at=items.indexOf(btn);
+var next=items[(at+(e.key==="ArrowRight"?1:-1)+items.length)%items.length];
+showMenu(next);
+}});
+if(menuBtns.length)menuBtns[0].focus({preventScroll:true});
 $$("button[data-menu-act]",dd).forEach(function(b){
 b.addEventListener("click",function(){
 var act=b.dataset.menuAct;
@@ -1448,6 +1488,7 @@ dot.innerHTML=glyph(tile.dataset.cc==="dark"?"sliders":icons[tile.dataset.cc],17
 tile.addEventListener("click",function(){
 if(tile.dataset.cc==="dark"){toggleDark();return}
 tile.classList.toggle("on");
+tile.setAttribute("aria-pressed",tile.classList.contains("on"));
 var label=tile.querySelector("span span");
 if(tile.dataset.cc==="wifi")label.textContent=tile.classList.contains("on")?"Dombivli-5G":"Off";
 else label.textContent=tile.classList.contains("on")?"On":"Off";
@@ -1476,14 +1517,22 @@ if(e.target.closest(".win")||isMobile())return;
 e.preventDefault();
 hideMenus();hideCC();
 ctxEl.innerHTML=
-'<button data-ctx="folder">New Folder</button><hr>'+
-'<button data-ctx="wallpaper">Change Wallpaper…</button>'+
-'<button data-ctx="dark">Toggle Dark Mode</button><hr>'+
-'<button data-ctx="spotlight">Spotlight Search</button>'+
-'<button data-ctx="about">About This Balaji</button>';
+'<button role="menuitem" data-ctx="folder">New Folder</button><hr>'+
+'<button role="menuitem" data-ctx="wallpaper">Change Wallpaper…</button>'+
+'<button role="menuitem" data-ctx="dark">Toggle Dark Mode</button><hr>'+
+'<button role="menuitem" data-ctx="spotlight">Spotlight Search</button>'+
+'<button role="menuitem" data-ctx="about">About This Balaji</button>';
 ctxEl.classList.add("show");
 ctxEl.style.left=Math.min(e.clientX,window.innerWidth-246)+"px";
 ctxEl.style.top=Math.min(e.clientY,window.innerHeight-230)+"px";
+var ctxBtns=$$("[data-ctx]",ctxEl);
+ctxEl.onkeydown=function(e){
+var idx=ctxBtns.indexOf(document.activeElement);
+if(e.key==="ArrowDown"){e.preventDefault();ctxBtns[(idx+1)%ctxBtns.length].focus()}
+else if(e.key==="ArrowUp"){e.preventDefault();ctxBtns[(idx-1+ctxBtns.length)%ctxBtns.length].focus()}
+else if(e.key==="Escape"){e.preventDefault();hideCtx()}
+};
+if(ctxBtns.length)ctxBtns[0].focus({preventScroll:true});
 $$("[data-ctx]",ctxEl).forEach(function(b){
 b.addEventListener("click",function(){
 hideCtx();
@@ -1498,7 +1547,7 @@ var f=document.createElement("button");
 f.className="dicon";
 f.innerHTML=appIcon("folder",62)+"<span>untitled folder"+(folderCount>1?" "+folderCount:"")+"</span>";
 f.addEventListener("click",function(){$$(".dicon").forEach(function(x){x.classList.remove("sel")});f.classList.add("sel")});
-f.addEventListener("dblclick",function(){openWin("finder")});
+f.setAttribute("aria-label","untitled folder — press Enter or double-click to open");f.addEventListener("dblclick",function(){openWin("finder")});f.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openWin("finder")}});
 deskEl.appendChild(f);
 }
 });
@@ -1515,8 +1564,8 @@ WINDOWS.filter(function(w){return w.id!=="tool"}).forEach(function(w){
 SPOT_INDEX.push({cat:"Applications",name:w.label,sub:w.app+" — "+w.title,icon:w.icon,act:function(){openWin(w.id)}});
 });
 TOOLS.forEach(function(t){
-SPOT_INDEX.push({cat:"Tools(11)",name:t.name,sub:t.kind,icon:t.icon,act:function(){openTool(t.id)}});
-if(t.live)SPOT_INDEX.push({cat:"Tools(11)",name:"Open "+t.name+" live app",sub:t.live.replace("https://","")+" — opens in a new tab",icon:t.icon,act:function(){window.open(t.live,"_blank","noopener")}});
+SPOT_INDEX.push({cat:"Tools ("+TOOLS.length+")",name:t.name,sub:t.kind,icon:t.icon,act:function(){openTool(t.id)}});
+if(t.live)SPOT_INDEX.push({cat:"Tools ("+TOOLS.length+")",name:"Open "+t.name+" live app",sub:t.live.replace("https://","")+" — opens in a new tab",icon:t.icon,act:function(){window.open(t.live,"_blank","noopener")}});
 });
 CHAPTERS.forEach(function(c){
 SPOT_INDEX.push({cat:"Story",name:c.title,sub:c.when,icon:"notes",act:function(){noteSel=c.id;renderNotes();openWin("notes")}});
@@ -1529,7 +1578,7 @@ SPOT_INDEX.push({cat:"Off duty",name:p.title,sub:p.when,icon:"photos",act:functi
 });
 SPOT_INDEX.push({cat:"Contact",name:"Email Balaji",sub:"balajinia@gmail.com — copy or send",icon:"mail",act:function(){openWin("mail")}});
 SPOT_INDEX.push({cat:"Contact",name:"Copy email address",sub:"balajinia@gmail.com",icon:"mail",act:function(){copyEmail()}});
-var spotSel=0,spotResults=[];
+var spotSel=0,spotResults=[],spotOpener=null,lpOpener=null,missionOpener=null;
 function renderSpot(){
 var q=$("#spot-input").value.trim().toLowerCase();
 spotResults=SPOT_INDEX.filter(function(item){
@@ -1556,12 +1605,13 @@ item.act();
 function toggleSpotlight(show){
 var el=$("#spotlight");
 var on=typeof show==="boolean"?show:!el.classList.contains("show");
+if(on&&!el.classList.contains("show"))spotOpener=document.activeElement;
 el.classList.toggle("show",on);
 if(on){
 hideMenus();hideCC();hideCtx();
 $("#spot-input").value="";spotSel=0;renderSpot();
 setTimeout(function(){$("#spot-input").focus()},40);
-}
+}else if(spotOpener&&document.contains(spotOpener)&&spotOpener!==document.body){spotOpener.focus({preventScroll:true});spotOpener=null}
 }
 $("#spot-btn").addEventListener("click",function(e){e.stopPropagation();toggleSpotlight(true)});
 $("#spotlight").addEventListener("click",function(e){if(e.target.id==="spotlight")toggleSpotlight(false)});
@@ -1575,14 +1625,17 @@ function toggleMission(show){
 var el=$("#mission");
 var on=typeof show==="boolean"?show:!el.classList.contains("show");
 if(on&&isMobile()){toast("Mission Control lives on the desktop view.");return}
+if(on&&!el.classList.contains("show"))missionOpener=document.activeElement;
 el.classList.toggle("show",on);
-if(on){hideMenus();hideCC();toggleLaunchpad(false);toggleSpotlight(false);dismissRecruiterNote();renderMission()}
+if(on){hideMenus();hideCC();toggleLaunchpad(false);toggleSpotlight(false);dismissRecruiterNote();renderMission();
+var first=$("#mc-grid .mc-card");if(first)first.focus({preventScroll:true});else{$("#mission").tabIndex=-1;$("#mission").focus({preventScroll:true})}}
+else if(missionOpener&&document.contains(missionOpener)&&missionOpener!==document.body){missionOpener.focus({preventScroll:true});missionOpener=null}
 }
 function renderMission(){
 var open=WINDOWS.filter(function(w){return winState[w.id].open&&!winState[w.id].min})
 .sort(function(a,b){return(+b.el.style.zIndex||0)-(+a.el.style.zIndex||0)});
 var grid=$("#mc-grid");
-if(!open.length){grid.innerHTML='<div class="mc-empty">No open windows.<br>Open an app from the Dock,then press F3.</div>';return}
+if(!open.length){grid.innerHTML='<div class="mc-empty">No open windows.<br>Open an app from the Dock, then press F3.</div>';return}
 grid.innerHTML="";
 open.forEach(function(w){
 var card=document.createElement("div");card.className="mc-card";card.setAttribute("role","button");card.tabIndex=0;
@@ -1637,12 +1690,13 @@ LP_ITEMS[+b.dataset.lp].act();
 function toggleLaunchpad(show){
 var el=$("#launchpad");
 var on=typeof show==="boolean"?show:!el.classList.contains("show");
+if(on&&!el.classList.contains("show"))lpOpener=document.activeElement;
 el.classList.toggle("show",on);
 if(on){
 hideMenus();hideCC();
 $("#lp-input").value="";renderLaunchpad();
 setTimeout(function(){if(!isMobile())$("#lp-input").focus()},40);
-}
+}else if(lpOpener&&document.contains(lpOpener)&&lpOpener!==document.body){lpOpener.focus({preventScroll:true});lpOpener=null}
 }
 $("#launchpad").addEventListener("click",function(e){
 if(e.target.id==="launchpad"||e.target.classList.contains("lp-grid"))toggleLaunchpad(false);
@@ -1663,7 +1717,7 @@ eggsFound.add(id);
 setTimeout(function(){
 toast(eggsFound.size>=4
 ?"That's all 4 hidden things found. You'd fit right in on my squad — thorough."
-:"Hidden thing found("+eggsFound.size+" of 4). There are more.");
+:"Hidden thing found ("+eggsFound.size+" of 4). There are more.");
 },650);
 }
 document.addEventListener("click",function(e){
@@ -1737,7 +1791,7 @@ clearTimeout(rnTimer);rnTimer=setTimeout(dismissRecruiterNote,ms);
 }
 function dismissRecruiterNote(){
 var el=$("#recruiter-note");if(!el)return;
-el.classList.remove("show");clearTimeout(rnTimer);rnTimer=null;
+el.classList.remove("show");document.body.classList.remove("rn-visible");clearTimeout(rnTimer);rnTimer=null;
 }
 function scheduleRecruiterNote(){
 var hash=(location.hash||"").replace(/^#/,"").toLowerCase();
@@ -1750,7 +1804,7 @@ var h=(location.hash||"").replace(/^#/,"").toLowerCase();
 if(h==="resume"||h==="mail")return;
 var el=$("#recruiter-note");if(!el)return;
 try{sessionStorage.setItem("balaji-os-recruiter-note","1")}catch(e){}
-rnShown=true;el.classList.add("show");rnArm(12000);
+rnShown=true;el.classList.add("show");document.body.classList.add("rn-visible");rnArm(isMobile()?7000:12000);
 },750);
 }
 (function(){
@@ -1772,7 +1826,7 @@ if(mod&&(e.key.toLowerCase()==="k"||e.code==="Space")){
 e.preventDefault();toggleSpotlight();
 }else if(e.key==="Escape"){
 if($("#mission").classList.contains("show")){toggleMission(false);return}
-hideMenus();hideCC();hideCtx();toggleSpotlight(false);toggleLaunchpad(false);
+hideMenus(true);if(ccEl.classList.contains("show")){hideCC();$("#cc-toggle").focus({preventScroll:true})}hideCtx();toggleSpotlight(false);toggleLaunchpad(false);
 $("#hint").classList.remove("show");dismissRecruiterNote();
 }else if(mod&&e.key.toLowerCase()==="w"&&activeId&&!isMobile()){
 e.preventDefault();closeWin(activeId);
