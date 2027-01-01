@@ -236,6 +236,9 @@ meta:[["Models","Groq cloud · Ollama local"],["Labels","Honest cloud / local"],
 {id:"saireader",status:"In production",shipped:"29 Dec 2026",seq:6,repo:"https://github.com/layyzee/sai-satcharitra-reader",name:"Sai Satcharitra Reader",icon:"tool-saireader",glyph:"book",grad:["#ff9f0a","#c75000"],kind:"Daily reader",live:"https://layyzee.github.io/sai-satcharitra-reader/",
 desc:"My daily Sai Satcharitra reader:today\u2019s chapter with streak and bookmarks,daily darshan with real archival photographs of Baba,his quotes and aarti times. Pairing-code sync is built for my Mac and tablet;re-pairing the tablet is still on my list,so treat exact continue-where-I-left-off as in progress,not proven.",
 meta:[["Reads","A chapter a day"],["Darshan","Archival photographs"],["Sync","Pairing code · re-pair pending"],["Live","layyzee.github.io"],["Status","In production"]]},
+{id:"jirasetuplab",status:"In production",shipped:"1 Jan 2027",seq:11,repo:"https://github.com/layyzee/scrum-master-career-portal/tree/main/jira-setup-lab",name:"Jira Setup Lab",icon:"tool-jirasetuplab",glyph:"sliders",grad:["#0b5cad","#0747a6"],kind:"Jira setup,validated",live:"https://layyzee.github.io/scrum-master-career-portal/jira-setup-lab/",
+desc:"Design a Jira project setup before you configure it:workflow,board,fields,permissions,notifications,JQL and automation on one canvas,with a validator that pins the classic admin mistakes on the exact node that's wrong. Export the blueprint,build it in real Jira in that order. My ACP-120 study,turned into a tool.",
+meta:[["Designs","Workflow · board · fields"],["Validator","14 checks, fault pins"],["Live","layyzee.github.io"],["Status","In production"]]},
 {id:"slotcraft",status:"In production",shipped:"Dec 2026",seq:0,repo:"https://github.com/layyzee/slotcraft",name:"SlotCraft Queue SaaS",icon:"tool-slotcraft",glyph:"ticket",grad:["#ffd60a","#ff9f0a"],kind:"Clinic queues,thermal slips",live:"https://slotcraft-eight.vercel.app",
 desc:"Queue management for clinics,thermal-printer slips and all — live on Vercel. Proof my tools escape the sprint board and go touch the real world.",
 meta:[["For","Clinics"],["Prints","Thermal slips"],["Live","slotcraft-eight.vercel.app"],["Status","In production"]]}
@@ -251,8 +254,8 @@ body:"<p>I had the opportunity to work in a SAFe setup for a PI cycle,managing o
 body:"<p>Eight engineers and QA across timezones — e-commerce,EdTech and FinTech clients,<b>six international releases on schedule</b>.</p><p>Spillover went from 10 stories a sprint to under 3,mostly by making acceptance criteria boring in the best possible way. Standardised Jira/Trello workflows and acceptance-criteria templates cut mid-sprint scope creep by 30%.</p>"},
 {id:"azure",title:"First,I shipped the code myself",when:"Dec 2018 – May 2022 · Azure Soft Tech",preview:"15+ React apps,10+ AWS pipelines.",
 body:"<p><b>15+ React and React Native apps</b>shipped,<b>10+ AWS CI/CD pipelines</b>automated. B.E. Computer Science,Anna University — the degree is real,the sleep schedule during it was not.</p><p>Somewhere in there I noticed the tickets were the bottleneck,not the typing. That observation quietly became a career. It's also why I still read the ticket before facilitating the meeting about the ticket.</p>"},
-{id:"now",title:"The gap year that isn't",when:"Mar 2026 – now · Mumbai",preview:"11 tools,ACP-120,Agile Coach ropes.",
-body:"<p>Since March 2026 I've been building tools for squad problems — eleven in the Applications folder,all of them live — deepening Jira administration toward<b>ACP-120</b>,and developing Agile Coach skills.</p><p>Available immediately,0 days' notice. Mumbai-based;happy with Pune,Bengaluru,Chennai or remote. The board has an empty column with your name on it.</p>"}
+{id:"now",title:"The gap year that isn't",when:"Mar 2026 – now · Mumbai",preview:"12 tools,ACP-120,Agile Coach ropes.",
+body:"<p>Since March 2026 I've been building tools for squad problems — twelve in the Applications folder,all of them live — deepening Jira administration toward<b>ACP-120</b>,and developing Agile Coach skills.</p><p>Available immediately,0 days' notice. Mumbai-based;happy with Pune,Bengaluru,Chennai or remote. The board has an empty column with your name on it.</p>"}
 ];
 var SETTINGS=[
 {id:"general",name:"General",icon:"settings",color:"#8e8e93",sub:"This device remembers your setup — nothing leaves the browser.",
@@ -289,7 +292,7 @@ body:"<p>Pretty much every movie,all kinds — thrillers,dramas,comedies,the wei
 {id:"mumbai",title:"Mumbai",when:"Off duty · Marine Drive,sea link,local trains",glyph:"photo",bg:"linear-gradient(145deg,#082f3a,#0e7490 55%,#38bdf8)",img:"assets/photo-mumbai.webp",credit:"Photo:Satyajeet Mazumdar / Unsplash",alt:"Marine Drive promenade and Mumbai skyline by the sea",
 body:"<p>Mumbai is home base — Dombivli side,Marine Drive when the city needs to slow down. Sea on one side,skyline on the other,and everyone walking like they have somewhere better to be. They do not.</p><p>Same energy as a good squad,honestly:crowded,loud,and somehow it ships every single day.</p>"},
 {id:"apexshot",title:"Apex Agile — sprint board",when:"Screenshot · from layyzee.github.io",img:IMG_APEX_SHOT,
-body:"<p>The Apex Agile active sprint board:JQL filter bar,Kanban columns,live flow analytics. One of the 11 live tools in the Applications folder.</p>"},
+body:"<p>The Apex Agile active sprint board:JQL filter bar,Kanban columns,live flow analytics. One of the 12 live tools in the Applications folder.</p>"},
 {id:"specshot",title:"SpecForge — INVEST scoring",when:"Screenshot · from layyzee.github.io",img:IMG_SPEC_SHOT,
 body:"<p>SpecForge evaluating a user story against INVEST criteria before it reaches sprint planning.</p>"}
 ];
@@ -337,7 +340,7 @@ body:'<div class="content"><div class="about-wrap">'+
 '<p>Last role:three UK banking squads at once,25+ people. We took sprint predictability from<b>68% to 88%+</b>and cut mid-sprint impediments by<b>40%</b>— mostly boring stuff done consistently:ready stories,WIP limits,blockers cleared inside 48 hours.</p>'+
 '<p>When my tools weren\'t good enough,I built my own —<b>11 of them,all live</b>,in Applications. Poke around:this desktop works,and things are hidden in it.</p>'+
 '<p>Off duty is less corporate:vibe coding,PS5 and BGMI,movies of every kind,documentaries,making beats,old-school hip hop and SoundCloud underground,and a Twitch rotation I defend like a roadmap.</p>'+
-'<p><button class="btn" data-open="notes">More Info…</button><button class="btn secondary" data-open="finder">See the 11 tools</button><button class="btn secondary" data-open="photos">Off duty</button></p>'+
+'<p><button class="btn" data-open="notes">More Info…</button><button class="btn secondary" data-open="finder">See the 12 tools</button><button class="btn secondary" data-open="photos">Off duty</button></p>'+
 '</div></div></div>',
 status:"BalajiOS 26.1 · Mumbai build"},
 {id:"notes",app:"Notes",title:"Notes",icon:"notes",dock:true,label:"Notes",w:900,h:606,x:200,y:36,sidebar:true,
@@ -706,7 +709,7 @@ $("#widgets").innerHTML=
 '<div class="wday">'+wday+'</div><div class="wdate">'+day+'</div>'+
 '<div class="wsub">'+mon+' · Mumbai</div></button>'+
 '<div class="widget"><h4>Now</h4><ul>'+
-'<li class="done"><i></i><span>Ship 11 tools live</span></li>'+
+'<li class="done"><i></i><span>Ship 12 tools live</span></li>'+
 '<li><i></i><span>Jira Admin → ACP-120</span></li>'+
 '<li><i></i><span>Agile Coach ropes</span></li>'+
 '<li><i></i><span>Next squad:unblock it</span></li></ul>'+
@@ -743,7 +746,7 @@ var dstr=new Intl.DateTimeFormat("en-IN",{day:"numeric",month:"long"}).format(no
 $("#ios-home").innerHTML=
 '<button class="ios-widget" data-ios-open="about"><img width="480" height="480" loading="lazy" decoding="async" src="'+IMG_PROFILE+'" alt="">'+
 '<span><span class="wday">'+wday+' '+dstr+'</span><h1>Balaji Palani</h1>'+
-'<p>Senior Scrum Master &amp;Agile Delivery Lead · Mumbai · 11 tools live</p></span></button>'+
+'<p>Senior Scrum Master &amp;Agile Delivery Lead · Mumbai · 12 tools live</p></span></button>'+
 '<button class="ios-metrics" data-ios-open="notes"><h4>Last squad,in numbers</h4>'+
 '<span class="mrow"><span class="wmetric">68% → 88%+<small>sprint predictability,3 UK BFSI squads</small></span>'+
 '<span class="wmetric">Impediments −40%<small>95%+ of blockers cleared inside 48 hours</small></span></span></button>'+
@@ -829,7 +832,7 @@ $$("#finder-content [data-tool]").forEach(function(el){el.closest(".fileitem,tr"
 var sel=finderSel?TOOLS_BY_ID[finderSel]:null;
 preview.style.display="";
 preview.innerHTML=sel?toolPreviewHTML(sel):'<div class="spot-empty">No tool selected</div>';
-status.textContent=list.length+" item"+(list.length===1?"":"s")+",11 of 11 tools live";
+status.textContent=list.length+" item"+(list.length===1?"":"s")+",12 of 12 tools live";
 }else{
 var files={
 home:[["About Balaji.txt","doc","about","Text document"],["Story.pages","doc","notes","Pages document"],["Tools","folder","finder","Folder · 11 items"],["Off Duty","folder","photos","Folder · 11 items"],["beats + old school","doc","music","Playlist"],["Following","doc","twitch","Twitch list"],["Kind Words","folder","messages","Folder · 2 items"],[".board-was-here.txt","doc","stickies","Hidden file"]],
@@ -1264,7 +1267,7 @@ termPrint("7.5+ years in IT,4.5+ as Scrum Master. CSM® · SAFe® 6 SSM. Ex-Reac
 termPrint("Predictability 68% → 88%+ · impediments −40% · 3 squads / 25+ engineers.");
 }else if(cmd==="tools"||cmd==="ls"){
 TOOLS.forEach(function(t){termPrint(" "+esc(t.name)+" — "+esc(t.kind)+(t.live?' ·<a href="'+t.live+'" target="_blank" rel="noopener">'+t.live.replace("https://","")+"</a>":""))});
-termPrint('<span class="dim">11 tools,all 11 live. Opening Applications…</span>');
+termPrint('<span class="dim">12 tools,all 12 live. Opening Applications…</span>');
 setTimeout(function(){openWin("finder")},450);
 }else if(cmd==="skills"){
 termPrint("CSM® · SAFe® 6 SSM · flow metrics & WIP limits · Jira admin(ACP-120 track)");
