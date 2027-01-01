@@ -42,8 +42,8 @@
 @keyframes bootFill{0%{width:0}55%{width:68%}100%{width:100%}}
 @media (prefers-reduced-motion:reduce){#boot.run .mark,#boot.run #bootbar i{animation:none}#bootbar i{width:100%}}
 </style>
-<link rel="preload" as="style" href="assets/app.css?v=cbe9897a" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="assets/app.css?v=cbe9897a"></noscript>
+<link rel="preload" as="style" href="assets/app.css?v=f77cabcb" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="assets/app.css?v=f77cabcb"></noscript>
 </head>
 <body>
 <script>window.__prefs=null;try{window.__prefs=JSON.parse(localStorage.getItem("balaji-os-prefs-v1")||"null");if(window.__prefs&&window.__prefs.dark)document.body.classList.add("dark")}catch(e){}</script>
@@ -157,8 +157,26 @@
   </span>
   <button class="rn-close" id="rn-close" type="button" aria-label="Dismiss notification">×</button>
 </div>
+
+<div id="recruiter-card" role="dialog" aria-labelledby="rc-title" aria-describedby="rc-sub" hidden>
+  <button class="rc-close" id="rc-close" type="button" aria-label="Close introduction">×</button>
+  <p class="rc-eyebrow">Senior Scrum Master · Immediate joiner</p>
+  <h2 id="rc-title" tabindex="-1">Hi, I&rsquo;m Balaji.<br>I build tools teams wish Jira had.</h2>
+  <p id="rc-sub">7.5+ years in IT · CSM · SAFe 6.0 SSM<br>Mumbai / Pune / Bengaluru · Remote open</p>
+  <p class="rc-chips"><span>12 live tools</span><span>Apex Agile suite connected</span><span>Jira Admin · ACP-120 path</span></p>
+  <p class="rc-suite">SpecForge + IncidentOps push into Apex.<br>Dependency Radar + Flow Pulse read from it.</p>
+  <div class="rc-actions">
+    <button class="rc-primary" id="rc-resume" type="button">View résumé</button>
+    <button class="rc-secondary" id="rc-tour" type="button">60-second tour →</button>
+  </div>
+</div>
+<div id="tour-bar" role="status" hidden>
+  <span id="tour-text"></span>
+  <button id="tour-next" type="button">Next</button>
+  <button id="tour-end" type="button">End tour</button>
+</div>
 <div id="hint" role="note"><span id="hint-text">This desktop works. Press <kbd>⌘K</kbd> to search, Enter opens icons, drag windows.</span><button id="hint-ok" type="button">Got it</button></div>
 
-<script src="assets/app.js?v=cbe9897a" defer></script>
+<script src="assets/app.js?v=f77cabcb" defer></script>
 </body>
 </html>

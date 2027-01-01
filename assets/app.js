@@ -513,6 +513,7 @@ w.el.style.left=left+"px";w.el.style.top=top+"px";
 }
 function openWin(id){
 var w=WIN_BY_ID[id];if(!w)return;
+if(typeof closeRecruiterCard==="function")closeRecruiterCard(false,false);
 if(document.activeElement&&document.activeElement!==document.body&&!w.el.contains(document.activeElement))lastOpener=document.activeElement;
 var wasOpen=winState[id].open;
 winState[id].open=true;winState[id].min=false;
@@ -1333,10 +1334,10 @@ termPrint("zsh: command not found: "+esc(cmd)+' — try "help"');
 }
 var body=$("#term-body");body.scrollTop=body.scrollHeight;
 });
-var WALLPAPERS=[{id:"silk",name:"Silk"},{id:"aurora",name:"Aurora"},{id:"original",name:"Original"}];
+var WALLPAPERS=[{id:"golden",name:"Golden Gate"},{id:"silk",name:"Silk"},{id:"aurora",name:"Aurora"},{id:"original",name:"Original"}];
 var wpIndex=0;
 function applyWallpaper(){
-document.body.classList.remove("wp-aurora","wp-original");
+document.body.classList.remove("wp-silk","wp-aurora","wp-original");
 if(wpIndex>0)document.body.classList.add("wp-"+WALLPAPERS[wpIndex].id);
 }
 function changeWallpaper(){
@@ -1825,6 +1826,8 @@ if(e.key==="F3"||(e.ctrlKey&&e.key==="ArrowUp")){e.preventDefault();toggleMissio
 if(mod&&(e.key.toLowerCase()==="k"||e.code==="Space")){
 e.preventDefault();toggleSpotlight();
 }else if(e.key==="Escape"){
+if(!$("#recruiter-card").hidden){closeRecruiterCard(true);return}
+if(tourStep>=0){endTour(true);return}
 if($("#mission").classList.contains("show")){toggleMission(false);return}
 hideMenus(true);if(ccEl.classList.contains("show")){hideCC();$("#cc-toggle").focus({preventScroll:true})}hideCtx();toggleSpotlight(false);toggleLaunchpad(false);
 $("#hint").classList.remove("show");dismissRecruiterNote();
@@ -1847,14 +1850,107 @@ sticky.style.left=Math.min(Math.max(parseFloat(sticky.style.left)||4,4),maxLeft)
 window.addEventListener("resize",refit);
 window.addEventListener("orientationchange",function(){setTimeout(refit,60)});
 if(window.visualViewport)window.visualViewport.addEventListener("resize",refit);
+
+/* Recruiter card: first-open glass introduction, once per session.
+   Desktop: card replaces the auto-opened welcome (About/restored windows
+   are deferred until close) and sits centre, clear of the left widgets.
+   Mobile: compact bottom sheet above Search/dock, aligned to an icon-row
+   boundary so no home-icon row is half-covered.
+   Suppressed on deep links. Tour is a real 3-step sequence. */
+var rcReturnFocus=null,tourStep=-1,rcDeferredWelcome=false,rcPending=false;
+function recruiterCardEligible(){
+var hash=(location.hash||"").replace(/^#/,"").toLowerCase();
+if(hash)return false;
+try{if(sessionStorage.getItem("balaji-os-recruiter-card"))return false}catch(e){}
+return true;
+}
+function revealDeferredWelcome(){
+var saved=prefs.windows||null,active=prefs.active,restored=false;
+if(saved){
+WINDOWS.forEach(function(w){
+var g=saved[w.id];
+if(g&&g.open){openWin(w.id);if(g.min)minimiseWin(w.id);restored=true}
+});
+if(restored&&active&&winState[active]&&winState[active].open&&!winState[active].min)focusWin(active,true);
+}
+if(!restored)openWin("about");
+}
+function closeRecruiterCard(restore,reveal){
+var el=$("#recruiter-card");if(!el||el.hidden)return;
+el.hidden=true;document.body.classList.remove("rc-visible");
+if(reveal!==false&&rcDeferredWelcome){
+rcDeferredWelcome=false;revealDeferredWelcome();return;
+}
+if(reveal===false)rcDeferredWelcome=false;
+if(restore!==false&&rcReturnFocus&&document.contains(rcReturnFocus))rcReturnFocus.focus({preventScroll:true});
+}
+function positionRecruiterCard(){
+var el=$("#recruiter-card");if(!el||el.hidden)return;
+el.style.bottom="";
+if(!isMobile())return;
+var card=el.getBoundingClientRect(),top=card.top,shift=0;
+$$("#ios-home .ios-app").forEach(function(a){
+var r=a.getBoundingClientRect();
+if(r.top<top-1&&r.bottom>top+1)shift=Math.max(shift,top-r.top+2);
+});
+if(shift>0)el.style.bottom="calc(var(--safe-b) + "+Math.ceil(162+shift)+"px)";
+}
+function scheduleRecruiterCard(){
+if(!rcPending)return;
+setTimeout(function(){
+rcPending=false;
+if(!recruiterCardEligible()){rcDeferredWelcome=false;return}
+if(WINDOWS.some(function(w){return winState[w.id]&&winState[w.id].open})){rcDeferredWelcome=false;return}
+var el=$("#recruiter-card");if(!el){rcDeferredWelcome=false;return}
+try{sessionStorage.setItem("balaji-os-recruiter-card","1")}catch(e){}
+rcReturnFocus=document.activeElement;
+el.hidden=false;document.body.classList.add("rc-visible");
+dismissRecruiterNote();
+positionRecruiterCard();
+requestAnimationFrame(positionRecruiterCard);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(positionRecruiterCard);
+setTimeout(positionRecruiterCard,400);
+$("#rc-title").focus({preventScroll:true});
+},750);
+}
+window.addEventListener("resize",positionRecruiterCard);
+var TOUR=[
+{text:"Tour 1 of 3 · Apex Agile — the flagship. SpecForge and IncidentOps push work in; Radar and Flow Pulse read it back.",run:function(){openTool("apex")}},
+{text:"Tour 2 of 3 · All 12 live tools. Apex is selected; double-click any tool to open its story and live link.",run:function(){finderSide="tools";finderSel="apex";renderFinder();openWin("finder")}},
+{text:"Tour 3 of 3 · Résumé, contact blurred. That is the tour — the desktop is yours to explore.",run:function(){openWin("resume")}}
+];
+function showTourStep(){
+var bar=$("#tour-bar");
+if(tourStep<0||tourStep>=TOUR.length){bar.hidden=true;tourStep=-1;return}
+bar.hidden=false;
+$("#tour-text").textContent=TOUR[tourStep].text;
+$("#tour-next").textContent=tourStep===TOUR.length-1?"Finish":"Next";
+TOUR[tourStep].run();
+$("#tour-next").focus({preventScroll:true});
+}
+function endTour(restore){
+tourStep=-1;$("#tour-bar").hidden=true;
+if(restore&&rcReturnFocus&&document.contains(rcReturnFocus))rcReturnFocus.focus({preventScroll:true});
+}
+(function(){
+var el=$("#recruiter-card");if(!el)return;
+$("#rc-close").addEventListener("click",function(){closeRecruiterCard(true,true)});
+$("#rc-resume").addEventListener("click",function(){closeRecruiterCard(false,false);openWin("resume")});
+$("#rc-tour").addEventListener("click",function(){closeRecruiterCard(false,false);tourStep=0;showTourStep()});
+$("#tour-next").addEventListener("click",function(){tourStep++;showTourStep()});
+$("#tour-end").addEventListener("click",function(){endTour(true)});
+el.addEventListener("keydown",function(e){if(e.key==="Escape"){e.preventDefault();closeRecruiterCard(true,true)}});
+})();
 var bootDone=false;
 function finishBoot(){
 if(bootDone)return;bootDone=true;
 var bootEl=$("#boot");
 bootEl.classList.add("gone");
 setTimeout(function(){bootEl.style.display="none"},480);
-var routed=routeFromHash();
-if(!routed&&!isMobile()){
+rcPending=recruiterCardEligible();
+var routed=rcPending?false:routeFromHash();
+if(rcPending&&!isMobile()){rcDeferredWelcome=true}
+else if(!routed&&!isMobile()){
 var restored=false;
 if(prefs.windows){
 WINDOWS.forEach(function(w){
@@ -1867,7 +1963,7 @@ if(!restored)openWin("about");
 }
 hashSyncEnabled=true;
 showHint();
-scheduleRecruiterNote();
+scheduleRecruiterCard();
 }
 function boot(full){
 bootDone=false;
@@ -1896,7 +1992,7 @@ function applyMode(){
 }
 (function(){var mq=window.matchMedia("(max-width:760px)");if(mq.addEventListener)mq.addEventListener("change",applyMode);else if(mq.addListener)mq.addListener(applyMode)})();
 window.addEventListener("resize",applyMode);
-if(typeof prefs.wpName==="string"){var _wpi=WALLPAPERS.findIndex(function(w){return w.id===prefs.wpName});wpIndex=_wpi>=0?_wpi:0}else if(typeof prefs.wp==="number"&&prefs.wp>0){wpIndex=2} applyWallpaper();
+if(typeof prefs.wpName==="string"){var _wpi=WALLPAPERS.findIndex(function(w){return w.id===prefs.wpName});wpIndex=_wpi>=0?_wpi:0}else if(typeof prefs.wp==="number"&&prefs.wp>0){wpIndex=3} applyWallpaper();
 if(prefs.dark)toggleDark(true);
 updateDock();
 bootDone=false;setTimeout(finishBoot,window.matchMedia("(prefers-reduced-motion:reduce)").matches?60:(window.__bootDur||920));
