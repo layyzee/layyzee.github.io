@@ -154,3 +154,4 @@ body.rc-visible .ios-app .ic{width:52px;height:52px}
 .rc-primary,.rc-secondary{font-size:12.5px;padding:9px 4px}
 }
 @media (prefers-reduced-motion:reduce){#recruiter-card,#tour-bar{transition:none}}
+.trash-real{object-fit:contain;border-radius:0!important;filter:drop-shadow(0 4px 7px rgba(0,0,0,.34)) contrast(1.05)}
