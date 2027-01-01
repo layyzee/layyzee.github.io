@@ -2,8 +2,8 @@
    navigations are network-first (fresh HTML wins, cache is fallback),
    static assets are cache-first under a versioned cache name.
    Bump happens automatically via the content-hash version below. */
-var CACHE="balaji-os-da21b899";
-var CORE=["./","index.html","assets/app.css?v=da21b899","assets/app.js?v=da21b899",
+var CACHE="balaji-os-1fce1c9e";
+var CORE=["./","index.html","assets/app.css?v=1fce1c9e","assets/app.js?v=1fce1c9e",
 "manifest.webmanifest","assets/wallpaper-golden.webp","assets/wallpaper-golden-mobile.webp","assets/wallpaper-silk.webp","assets/wallpaper-silk-mobile.webp",
 "assets/wallpaper-aurora.webp","assets/wallpaper-aurora-mobile.webp","assets/wallpaper.webp",
 "assets/profile.webp","assets/icon-192.png","assets/icon-512.png",
